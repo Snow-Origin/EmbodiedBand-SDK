@@ -9,13 +9,14 @@
 | 第一次使用 | [快速开始](docs/quick-start.md) · [佩戴指南](docs/sop/wearing.md) · [打开 Viewer](tools/viewer/README.md) |
 | 看懂手环反馈 | [按键、灯显与振动](docs/sop/buttons-leds.md) · [充电与关机](docs/sop/charging.md) |
 | 连接并保存数据 | [连接方式](docs/sop/connection.md) · [录制与导出](docs/sop/recording.md) · [CSV 字段](docs/data-files.md) |
+| 更新腕带或 Dongle 固件 | [USB 固件烧录指南](docs/sop/firmware.md) · [烧录界面预览](docs/assets/viewer-flash.png) |
 | 在自己的程序中采集 | [Python SDK](sdk/python/README.md) · [四个示例](examples/python/README.md) · [测试数据](samples/README.md) |
 | 自行实现接收端 | [通信协议](docs/protocol/README.md) · [数据和时间定义](docs/protocol/data-model.md) |
 | 遇到问题 | [故障排查](docs/sop/troubleshooting.md) · [兼容范围](docs/compatibility.md) · [更新记录](CHANGELOG.md) |
 
 ## 用 V1.68 Viewer 采集
 
-在 Windows 上安装 Python 3.12，在仓库根目录打开 PowerShell。首次运行第一条命令安装 Viewer 依赖，以后只需第二条。
+在 Windows 上安装 Python 3.12，在仓库根目录打开 PowerShell。首次使用或从仅含采集功能的版本升级时，先运行第一条命令安装依赖，以后只需第二条。
 
 ```powershell
 py -3.12 tools/viewer/EMGIMUViewer.py --install-deps
@@ -27,6 +28,10 @@ py -3.12 tools/viewer/EMGIMUViewer.py
 ![V1.68 Viewer 肌电波形页，使用合成数据展示 16 通道](docs/assets/viewer.png)
 
 上图使用合成数据演示界面。无设备启动时会等待连接。[查看九轴 IMU 页面](docs/assets/viewer-imu.png)
+
+## 用 Viewer 烧录固件
+
+停止录制并断开采集，保持 USB 插线，点击顶部「固件烧录」。选择单独获取的 V1.68 `.sofw` 固件包，核对设备与目标版本后，按[烧录指南](docs/sop/firmware.md)操作。日常采集可以跳过此步骤。
 
 ## 用 Python SDK 离线回放
 

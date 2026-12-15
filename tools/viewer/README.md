@@ -2,7 +2,7 @@
 
 [快速开始](../../docs/quick-start.md) · [连接方式](../../docs/sop/connection.md) · [录制和导出](../../docs/sop/recording.md)
 
-这里提供 XJ002 V1.68 的 Qt Quick 采集上位机。使用原有单文件入口，默认选择「USB 有线」。本版面向采集用户，未打包固件烧录、产测工站和身份写入工具。
+XJ002 V1.68 的 Qt Quick 上位机提供「实时采集」和「固件烧录」两个页面。采集默认选择「USB 有线」。公开版不包含产测工站、擦除序列号或写入左右手标识的功能。
 
 ## 运行
 
@@ -14,8 +14,8 @@ py -3.12 tools/viewer/EMGIMUViewer.py --selftest
 py -3.12 tools/viewer/EMGIMUViewer.py
 ```
 
-- 首次安装需要联网，程序会在脚本旁创建 `.emgimuviewer-venv`，安装 PySide6、NumPy、Bleak 和 pySerial。已有兼容环境时可直接运行脚本。
-- 自检加载 QML、连接方式、配网和 USB 模式工具，不会连接腕带。
+- 首次安装需要联网，程序会在脚本旁创建 `.emgimuviewer-venv`，安装 PySide6、NumPy、Bleak、pySerial 和 esptool 4.13.0。旧版用户请重新执行第一条命令补齐烧录依赖。
+- 自检加载 QML、连接方式、配网、USB 模式工具和固件烧录页，不连接或写入设备。
 - 后续可直接双击 [EMGIMUViewer.cmd](EMGIMUViewer.cmd)。单独复制 [EMGIMUViewer.py](EMGIMUViewer.py) 到其他目录使用时，请重新安装依赖。Viewer 无需安装本仓库 Python SDK。
 
 ## 采集和分析
@@ -25,7 +25,13 @@ py -3.12 tools/viewer/EMGIMUViewer.py
 3. 在「设置」中确认目录，点击「开始录制」并在完成后停止。普通实时录制的肌电值以 µV 表示，IMU 保留原始值。[文件说明](../../docs/data-files.md)
 4. 在运行 SDK 示例前先断开 Viewer，避免占用同一串口。切换配网或开机模式可能改变设备下次启动时使用的链路，普通有线采集无需修改这些设置。
 
-## 界面预览
+## 固件烧录
+
+停止录制并断开采集，保持 USB 连接。点击顶部「固件烧录」，导入 V1.68 格式 2 的 `.sofw` 文件。腕带和 Dongle 分别选择设备、分别烧录。点击烧录按钮即开始任务，操作前请阅读[固件烧录指南](../../docs/sop/firmware.md)。
+
+![烧录页已载入固件包，尚未连接设备](../../docs/assets/viewer-flash.png)
+
+## 采集界面预览
 
 截图在原版界面中使用合成数据演示。实际启动后需先连接设备才会出现波形。
 

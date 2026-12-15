@@ -13,6 +13,7 @@ recordings/
 *.log
 *.sqlite*
 *.bin
+*.sofw
 *.pem
 .env
 .vscode/

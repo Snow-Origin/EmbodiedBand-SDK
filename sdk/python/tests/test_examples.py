@@ -1,7 +1,10 @@
 from pathlib import Path
 import ast
 from base64 import b85decode
-from io import BytesIO
+from contextlib import nullcontext, redirect_stdout
+from io import BytesIO, StringIO
+from types import ModuleType
+from unittest.mock import Mock, patch
 from zipfile import ZipFile
 import re
 import subprocess
@@ -10,6 +13,14 @@ from tempfile import TemporaryDirectory
 import unittest
 
 ROOT = Path(__file__).resolve().parents[3]
+
+
+def viewer_bundle():
+    launcher = ROOT / "tools/viewer/EMGIMUViewer.py"
+    tree = ast.parse(launcher.read_text(encoding="utf-8"))
+    payload = next(ast.literal_eval(node.value) for node in tree.body
+                   if isinstance(node, ast.Assign) and node.targets[0].id == "PAYLOAD")
+    return ZipFile(BytesIO(b85decode(payload)))
 
 
 class PublicFiles(unittest.TestCase):
@@ -29,24 +40,77 @@ class PublicFiles(unittest.TestCase):
 
     def test_v168_viewer_bundle(self):
         """Verify the standalone Viewer without requiring Qt or USB on SDK-only CI."""
-        launcher = ROOT / "tools/viewer/EMGIMUViewer.py"
-        tree = ast.parse(launcher.read_text(encoding="utf-8"))
-        payload = next(ast.literal_eval(node.value) for node in tree.body
-                       if isinstance(node, ast.Assign) and node.targets[0].id == "PAYLOAD")
-        with ZipFile(BytesIO(b85decode(payload))) as bundle:
+        with viewer_bundle() as bundle:
             self.assertIsNone(bundle.testzip())
             for path in bundle.namelist():
-                self.assertTrue(path.startswith("tools/host/") and ".." not in path)
+                self.assertTrue(path.startswith(("tools/host/", "tools/device/qml_flasher/"))
+                                and ".." not in path)
                 source = bundle.read(path).decode("utf-8")
                 if path.endswith(".py"):
                     compile(source, path, "exec")
-                self.assertNotRegex(source, r"qml_flasher|factory\.workstation|factory\.test|esptool")
+                self.assertNotRegex(source, r"factory\.workstation|factory\.test|erase_sn_worker|hand_worker|rewrite_hand_fields")
             prefix = "tools/host/qml_viewer/"
             qml = bundle.read(prefix + "Main.qml").decode("utf-8")
-            self.assertNotIn("openFlasherButton", qml)
-            for name in ("transportSelector", "imuTab", "spectrumTab", "recordButton"):
+            for name in ("transportSelector", "imuTab", "spectrumTab", "recordButton", "openFlasherButton"):
                 self.assertIn(name, qml)
             self.assertIn(b'self._transport = "wired"', bundle.read(prefix + "backend.py"))
+            flash = "tools/device/qml_flasher/"
+            page = bundle.read(flash + "FlashPage.qml").decode("utf-8")
+            for name in ("flashButton", "flashGatewayButton", "selectPackage", "flashProgress"):
+                self.assertIn(name, page)
+            for name in ("eraseSnButton", "writeLeftIdButton", "writeRightIdButton"):
+                self.assertNotIn(name, page)
+            for name in ("main.py", "job.py", "flash.py"):
+                self.assertIn(flash + name, bundle.namelist())
+
+    def test_flash_preflight(self):
+        """Run the bundled writer against a fake ROM and synthetic segments only."""
+        path = "tools/device/qml_flasher/flash.py"
+        flash = ModuleType("viewer_flash")
+        with viewer_bundle() as bundle, patch.dict(sys.modules, {flash.__name__: flash}):
+            exec(compile(bundle.read(path), path, "exec"), flash.__dict__)
+        mac = "020000000001"
+        flash.ports = Mock(return_value={"SIM": mac})
+        flash.detect_flash_size = Mock(return_value="8MB")
+        for role, chip in (("wristband", 1), ("gateway", 0)):
+            with self.subTest(role=role), redirect_stdout(StringIO()):
+                images = {offset: str(offset).encode() for offset in flash.SOFW_FILES[role]}
+                package = flash.Package(role, role, "test", "1", "", images,
+                                        sofw_format=2, package_sha256="expected")
+                flash.load_sofw = Mock(return_value={role: package})
+                rom = Mock(secure_download_mode=False, IMAGE_CHIP_ID=9)
+                rom.get_secure_boot_enabled.return_value = False
+                rom.get_flash_encryption_enabled.return_value = False
+                rom.get_chip_id.return_value = 9
+                rom.read_mac.return_value = bytes.fromhex(mac)
+                rom.get_flash_cap.return_value = 1
+                stub = rom.run_stub.return_value
+                flash.connect = Mock(return_value=nullcontext(rom))
+
+                def check_segments(args, device):
+                    self.assertIs(device, stub)
+                    for offset, data in images.items():
+                        self.assertEqual(Path(args[args.index(hex(offset)) + 1]).read_bytes(), data)
+
+                flash.write_flash = Mock(side_effect=check_segments)
+
+                def burn(digest="expected"):
+                    return flash.burn_factory(Path("test.sofw"), "SIM", mac, role, expected_sha256=digest)
+
+                with self.assertRaisesRegex(ValueError, "固件包已变化"):
+                    burn("old")
+                flash.connect.assert_not_called()
+                rom.get_pkg_version.return_value = rom.get_psram_cap.return_value = 1 - chip
+                with self.assertRaisesRegex(ValueError, "角色"):
+                    burn()
+                rom.get_pkg_version.return_value = rom.get_psram_cap.return_value = chip
+                stub.read_flash.return_value = bytes(4096)
+                with self.assertRaisesRegex(ValueError, "分区表"):
+                    burn()
+                flash.write_flash.assert_not_called()
+                stub.read_flash.return_value = images[0x8000].ljust(4096, b"\xff")
+                self.assertIs(burn(), package)
+                flash.write_flash.assert_called_once()
 
     def test_links(self):
         for doc in ROOT.rglob("*.md"):

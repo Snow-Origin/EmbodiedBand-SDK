@@ -16,6 +16,8 @@ py -3.12 tools/viewer/EMGIMUViewer.py
 
 前两条用于首次安装和界面自检。以后可直接双击 `tools/viewer/EMGIMUViewer.cmd`。没有手环时，查看[界面预览](../tools/viewer/README.md)或运行 [SDK 离线样例](../examples/python/README.md)。
 
+如需更新腕带或 Dongle，请先阅读[USB 固件烧录指南](sop/firmware.md)。日常采集无需烧录。
+
 ## 2. 插线并开机
 
 1. 按[佩戴指南](sop/wearing.md)核对左右手和电极方向。
