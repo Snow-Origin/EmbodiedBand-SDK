@@ -2,7 +2,7 @@
 
 [首页](../../README.md) · [数据定义](data-model.md) · [合成帧和预期输出](../../samples/README.md)
 
-| 接入方式 | 文档范围 | 本版 Python 接收端 |
+| 接入方式 | 文档范围 | 本版 Python SDK |
 | --- | --- | --- |
 | [USB 有线直连](usb.md) | 会话、帧头、EMG 与 IMU 负载、异常恢复 | 默认实现 |
 | [BLE](ble.md) | 服务、订阅与分片概要 | 未实现 |

@@ -1,21 +1,34 @@
-# XJ002 USB Viewer
+# EMG / IMU Viewer · V1.68
 
-[快速开始](../../docs/quick-start.md) · [录制指南](../../docs/sop/recording.md)
+[快速开始](../../docs/quick-start.md) · [连接方式](../../docs/sop/connection.md) · [录制和导出](../../docs/sop/recording.md)
 
-在仓库根目录运行 `python tools/viewer/viewer.py`。使用与 SDK 相同的 Python 环境并安装 Tkinter。无需额外下载可执行文件。
+这里提供 XJ002 V1.68 的 Qt Quick 采集上位机。使用原有单文件入口，默认选择「USB 有线」。本版面向采集用户，未打包固件烧录、产测工站和身份写入工具。
 
-- **离线样例** 显示合成帧的静态曲线。`python tools/viewer/viewer.py --check` 可在无显示器环境检查回放。
-- **USB 端口 → 连接** 选择直连腕带的串口。环形箭头可手动刷新列表。状态栏显示两路累计采样点数、序号不连续次数和拒收帧数。
-- **暂停显示** 冻结波形与图中读数，采集和正在进行的录制继续，顶部计数仍会更新。点击「继续显示」跳到最新数据。
-- **开始录制 → 停止录制** 记录接收线程读到的完整样本。界面只显示最近一段，刷新频率不等于采样率。请等到保存完成再断开。
-- **断开** 释放端口。断线后重新选择端口并连接，上一段记录单独保留。
+## 运行
 
-## 如何读图
+在装有 Python 3.12 的 Windows 电脑上打开仓库根目录，执行以下命令。
 
-左侧默认显示 16 路肌电。选「01 – 08」或「09 – 16」查看半组，点击波形可放大单路，再点一次恢复原分组。每路独立缩放，不能直接用波形高度比较通道幅值。
+```powershell
+py -3.12 tools/viewer/EMGIMUViewer.py --install-deps
+py -3.12 tools/viewer/EMGIMUViewer.py --selftest
+py -3.12 tools/viewer/EMGIMUViewer.py
+```
 
-右侧分别显示加速度、角速度和磁场。同一张图的三轴共用纵向刻度，青、蓝、橙依次代表 X、Y、Z。各图右上角是对应颜色的末点整数码值。
+- 首次安装需要联网，程序会在脚本旁创建 `.emgimuviewer-venv`，安装 PySide6、NumPy、Bleak 和 pySerial。已有兼容环境时可直接运行脚本。
+- 自检加载 QML、连接方式、配网和 USB 模式工具，不会连接腕带。
+- 后续可直接双击 [EMGIMUViewer.cmd](EMGIMUViewer.cmd)。单独复制 [EMGIMUViewer.py](EMGIMUViewer.py) 到其他目录使用时，请重新安装依赖。Viewer 无需安装本仓库 Python SDK。
 
-横轴单位为毫秒，EMG 和 IMU 各自以当前窗口的最新采样点为零。两图的零点未必对应同一时刻。检测到序号不连续时，对应波形从新数据开始绘制。
+## 采集和分析
 
-![合成波形预览](../../docs/assets/viewer.png)
+1. 用数据线将腕带接到电脑并开机，在「USB 有线」下点击「扫描」，选中目标腕带后连接。其他入口有 USB 蓝牙网关、BLE 直连、Wi-Fi UDP 和 Wi-Fi 私有协议。
+2. 在「肌电波形 · 16 通道」和「IMU · 九轴」之间切换。可选 3、5 或 10 秒窗口，按需调整纵轴。支持单通道频谱、16 通道频谱、信噪比测量及 3D 姿态查看。
+3. 在「设置」中确认目录，点击「开始录制」并在完成后停止。普通实时录制的肌电值以 µV 表示，IMU 保留原始值。[文件说明](../../docs/data-files.md)
+4. 在运行 SDK 示例前先断开 Viewer，避免占用同一串口。切换配网或开机模式可能改变设备下次启动时使用的链路，普通有线采集无需修改这些设置。
+
+## 界面预览
+
+截图在原版界面中使用合成数据演示。实际启动后需先连接设备才会出现波形。
+
+![16 通道肌电波形](../../docs/assets/viewer.png)
+
+![IMU 九轴波形](../../docs/assets/viewer-imu.png)

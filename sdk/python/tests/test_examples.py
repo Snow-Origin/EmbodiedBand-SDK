@@ -1,4 +1,8 @@
 from pathlib import Path
+import ast
+from base64 import b85decode
+from io import BytesIO
+from zipfile import ZipFile
 import re
 import subprocess
 import sys
@@ -23,8 +27,26 @@ class PublicFiles(unittest.TestCase):
             for name in ("emg.csv", "imu.csv"):
                 self.assertEqual((Path(tmp) / name).read_text(), (ROOT / "samples" / name).read_text())
 
-    def test_viewer(self):
-        self.assertIn(b"1024 / 410", self.run_script("tools/viewer/viewer.py", "--check"))
+    def test_v168_viewer_bundle(self):
+        """Verify the standalone Viewer without requiring Qt or USB on SDK-only CI."""
+        launcher = ROOT / "tools/viewer/EMGIMUViewer.py"
+        tree = ast.parse(launcher.read_text(encoding="utf-8"))
+        payload = next(ast.literal_eval(node.value) for node in tree.body
+                       if isinstance(node, ast.Assign) and node.targets[0].id == "PAYLOAD")
+        with ZipFile(BytesIO(b85decode(payload))) as bundle:
+            self.assertIsNone(bundle.testzip())
+            for path in bundle.namelist():
+                self.assertTrue(path.startswith("tools/host/") and ".." not in path)
+                source = bundle.read(path).decode("utf-8")
+                if path.endswith(".py"):
+                    compile(source, path, "exec")
+                self.assertNotRegex(source, r"qml_flasher|factory\.workstation|factory\.test|esptool")
+            prefix = "tools/host/qml_viewer/"
+            qml = bundle.read(prefix + "Main.qml").decode("utf-8")
+            self.assertNotIn("openFlasherButton", qml)
+            for name in ("transportSelector", "imuTab", "spectrumTab", "recordButton"):
+                self.assertIn(name, qml)
+            self.assertIn(b'self._transport = "wired"', bundle.read(prefix + "backend.py"))
 
     def test_links(self):
         for doc in ROOT.rglob("*.md"):

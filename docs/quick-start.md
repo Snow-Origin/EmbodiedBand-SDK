@@ -2,20 +2,19 @@
 
 [首页](../README.md) · [按键灯显速查](sop/buttons-leds.md) · [遇到问题](sop/troubleshooting.md)
 
-准备 XJ002 V1.68、支持数据传输的 Type-C 线和装有 Python 3.10+ 的电脑。默认流程不需要接收器、蓝牙配对或 Wi-Fi 配网。
+准备 XJ002 V1.68、支持数据传输的 Type-C 线和装有 Python 3.12 的 Windows 电脑。默认流程不需要接收器、蓝牙配对或 Wi-Fi 配网。
 
 ## 1. 安装并试运行
 
 下载并解压本仓库，在能看到 `sdk`、`examples` 和 `tools` 的目录打开 PowerShell。以下命令使用单独的环境，无需修改系统脚本执行策略。
 
 ```powershell
-python -m venv .venv
-.\.venv\Scripts\python.exe -m pip install ./sdk/python
-.\.venv\Scripts\python.exe examples/python/01_replay.py
-.\.venv\Scripts\python.exe tools/viewer/viewer.py
+py -3.12 tools/viewer/EMGIMUViewer.py --install-deps
+py -3.12 tools/viewer/EMGIMUViewer.py --selftest
+py -3.12 tools/viewer/EMGIMUViewer.py
 ```
 
-看到 `EMG 16 / IMU 10 samples OK`，说明当前环境可以读取示例。点击「离线样例」查看合成数据。后文示例中的 `python` 应使用同一环境的解释器。
+前两条用于首次安装和界面自检。以后可直接双击 `tools/viewer/EMGIMUViewer.cmd`。没有手环时，查看[界面预览](../tools/viewer/README.md)或运行 [SDK 离线样例](../examples/python/README.md)。
 
 ## 2. 插线并开机
 
@@ -25,10 +24,10 @@ python -m venv .venv
 
 ## 3. 看到两路数据
 
-在 Viewer 点击「USB 端口」，选中腕带对应的 COM 口，再点击「连接」。可用旁边的环形箭头刷新端口，比较插线前后的列表，避免选中其他串口设备。
+在左侧「设备」中保持「USB 有线」，点击「扫描」。核对设备列表里的腕带，选中后点击「连接」。如使用的是 USB 接收器，请先按[连接方式](sop/connection.md)选择对应入口。
 
-观察顶部 EMG 和 IMU 样本计数是否都增长。先静止，再轻握、放松，查看左侧肌电波形。转动手腕，观察右侧加速度、角速度和磁场的三轴曲线。点击任意肌电波形可以放大该通道，再次点击返回。
+观察左侧「采集状态」中 EMG 和 IMU 样本计数是否都增长。先静止，再轻握、放松，查看「肌电波形 · 16 通道」。切换到「IMU · 九轴」并转动手腕，观察三轴加速度、角速度和磁场的变化。
 
 ## 4. 保存第一份数据
 
-点击「开始录制」，约 10 秒后点击「停止录制」。等界面显示保存位置，打开该目录的 `emg.csv` 和 `imu.csv` 核对行数、时间范围及缺口，再点击「断开」。[录制与检查](sop/recording.md)
+点击「开始录制」，约 10 秒后点击「停止录制」。等待写入完成，从右上角「设置」打开录制目录，检查同一时间戳对应的 `emg_*.csv` 和 `emg_*.imu.csv`，再点击「断开」。[录制与检查](sop/recording.md)

@@ -13,22 +13,28 @@
 | 自行实现接收端 | [通信协议](docs/protocol/README.md) · [数据和时间定义](docs/protocol/data-model.md) |
 | 遇到问题 | [故障排查](docs/sop/troubleshooting.md) · [兼容范围](docs/compatibility.md) · [更新记录](CHANGELOG.md) |
 
-## 先试一次离线回放
+## 用 V1.68 Viewer 采集
+
+在 Windows 上安装 Python 3.12，在仓库根目录打开 PowerShell。首次运行第一条命令安装 Viewer 依赖，以后只需第二条。
+
+```powershell
+py -3.12 tools/viewer/EMGIMUViewer.py --install-deps
+py -3.12 tools/viewer/EMGIMUViewer.py
+```
+
+将手环用 Type-C 数据线直接接入电脑并开机。保持默认的「USB 有线」，点击「扫描」，选择目标腕带后点击「连接」。查看[操作步骤](docs/quick-start.md)和[录制文件说明](docs/sop/recording.md)。
+
+![V1.68 Viewer 肌电波形页，使用合成数据展示 16 通道](docs/assets/viewer.png)
+
+上图使用合成数据演示界面。无设备启动时会等待连接。[查看九轴 IMU 页面](docs/assets/viewer-imu.png)
+
+## 用 Python SDK 离线回放
 
 在仓库根目录使用 Python 3.10 或更新版本。建议在虚拟环境中运行。
 
 ```powershell
 python -m pip install ./sdk/python
 python examples/python/01_replay.py
-python tools/viewer/viewer.py
 ```
 
-看到 `EMG 16 / IMU 10 samples OK` 后，点击 Viewer 的「离线样例」。要看实时数据，请选择手环端口并点击「连接」。
-
-> 当前版本已用合成数据和模拟串口测试，实机兼容性待确认。Viewer 和 SDK 输出整数码值。无线方式仅提供协议参考。
-
-## Viewer 离线预览
-
-左侧可切换 16 路、8 路或单路肌电波形，右侧分别显示加速度、角速度和磁场。实时采集时可暂停显示，录制仍会继续。
-
-![Viewer 合成波形预览，左侧为肌电，右侧为按传感器分组的三轴曲线](docs/assets/viewer.png)
+看到 `EMG 16 / IMU 10 samples OK` 表示样例通过。Python SDK 的实时接口当前只提供 USB 直连。Viewer 另有 BLE、Wi-Fi UDP 和两种接收器入口。当前为开发预览，实机兼容范围待验证。
