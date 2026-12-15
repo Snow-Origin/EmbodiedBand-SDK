@@ -29,4 +29,6 @@ python tools/viewer/viewer.py
 
 ## Viewer 离线预览
 
-![Viewer 的合成波形。青色为 16 通道 EMG，橙色为 9 轴 IMU](docs/assets/viewer.png)
+左侧可切换 16 路、8 路或单路肌电波形，右侧分别显示加速度、角速度和磁场。实时采集时可暂停显示，录制仍会继续。
+
+![Viewer 合成波形预览，左侧为肌电，右侧为按传感器分组的三轴曲线](docs/assets/viewer.png)
