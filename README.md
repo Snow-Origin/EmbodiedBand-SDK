@@ -1,6 +1,8 @@
 # Snow Origin EmbodiedBand SDK
 
-**XJ002 具身手环 · V1.68　｜　USB 有线直连　｜　Python 开发预览**
+**XJ002 具身手环 · V1.68　｜　USB 有线直连　｜　Python SDK 0.2.0a1 预览**
+
+[下载 ZK 源码](https://github.com/Snow-Origin/EmbodiedBand-SDK/archive/refs/heads/ZK.zip) · [兼容矩阵](docs/compatibility.md) · [发布与验收](docs/release.md)
 
 用一根 Type-C 数据线将手环直接连接电脑，查看 16 通道表面肌电（EMG）和九轴运动数据（IMU），或把两路数据保存为 CSV。没有手环也可用合成样例回放。
 
@@ -12,7 +14,9 @@
 | 看懂手环反馈 | [按键、灯显与振动](docs/sop/buttons-leds.md) · [充电与关机](docs/sop/charging.md) |
 | 连接并保存数据 | [连接方式](docs/sop/connection.md) · [录制与导出](docs/sop/recording.md) · [CSV 字段](docs/data-files.md) |
 | 更新腕带或 Dongle 固件 | [USB 固件烧录指南](docs/sop/firmware.md) · [烧录界面预览](docs/assets/viewer-flash.png) |
-| 在自己的程序中采集 | [Python SDK](sdk/python/README.md) · [四个示例](examples/python/README.md) · [测试数据](samples/README.md) |
+| 在自己的程序中采集 | [Python SDK](sdk/python/README.md) · [七个示例](examples/python/README.md) · [测试数据](samples/README.md) |
+| 同时记录左右腕带 | [双腕带连接、身份核对与时间同步](docs/sop/dual-recording.md) |
+| 检查采集质量 | [质量报告字段](docs/data-files.md) · [动作对照示例](examples/python/README.md) |
 | 自行实现接收端 | [通信协议](docs/protocol/README.md) · [数据和时间定义](docs/protocol/data-model.md) |
 | 遇到问题 | [故障排查](docs/sop/troubleshooting.md) · [兼容范围](docs/compatibility.md) · [更新记录](CHANGELOG.md) |
 
@@ -42,6 +46,11 @@ py -3.12 tools/viewer/EMGIMUViewer.py
 ```powershell
 python -m pip install ./sdk/python
 python examples/python/01_replay.py
+python examples/python/07_motion.py --demo
 ```
 
 看到 `EMG 16 / IMU 10 samples OK` 表示样例通过。Python SDK 的实时接口当前只提供 USB 直连。Viewer 另有 BLE、Wi-Fi UDP 和两种接收器入口。当前为开发预览，实机兼容范围待验证。
+
+动作示例使用合成数据生成下图。连接腕带时可按提示完成四个动作，查看自己的对照结果。
+
+![合成动作对照，轻握阶段的肌电 RMS 和转腕阶段的角速度 RMS 分别升高](docs/assets/motion.svg)

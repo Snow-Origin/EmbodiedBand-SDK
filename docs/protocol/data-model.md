@@ -12,4 +12,6 @@
 
 ![合成样例的时间轴，圆点表示 EMG，方块表示 IMU，圈出的两点在 102500 微秒时重合](../assets/sample-time.svg)
 
-在[合成样例](../../samples/README.md)中，`device_time_us = 102500` 对应 EMG 的第 6 个点和 IMU 的第 3 个点。跨传感器分析时按采样时间关联，不能直接按 CSV 行号对齐。当前 SDK 未建立跨设备或主机绝对时间映射。
+在[合成样例](../../samples/README.md)中，`device_time_us = 102500` 对应 EMG 的第 6 个点和 IMU 的第 3 个点。同一设备内按采样时间关联，不能直接按 CSV 行号对齐。
+
+两台腕带同时录制时，各自的计时起点可能不同。启用 [USB 同步](usb.md)后，SDK 以同一台电脑的时间为参考，生成估算的 `host_time_us`。[双腕带指南](../sop/dual-recording.md)说明了如何检查有效区间。磁场的新鲜度仍需单独看 `mag_time_us` 和时间标志。

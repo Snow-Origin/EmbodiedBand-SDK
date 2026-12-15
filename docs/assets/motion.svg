@@ -1,0 +1,40 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="900" height="346" viewBox="0 0 900 346">
+<rect width="900" height="346" rx="16" fill="#f5f8fc"/>
+<g font-family="Segoe UI, Microsoft YaHei, sans-serif" fill="#162940" font-size="18">
+<text x="28" y="38" font-size="22" font-weight="700">动作对照 · 合成演示</text>
+<text x="872" y="38" text-anchor="end">各图独立缩放 · 原始码值</text>
+<text x="30" y="84" font-weight="700" fill="#00796b">16 路肌电 RMS（去均值）</text>
+<text x="30" y="126">静止</text>
+<rect x="115" y="105" width="205" height="28" fill="#e3eaf3" rx="4"/>
+<rect x="115" y="105" width="11.53" height="28" fill="#00796b" rx="4"/>
+<text x="432" y="126" text-anchor="end">3.581</text>
+<text x="30" y="182">轻握</text>
+<rect x="115" y="161" width="205" height="28" fill="#e3eaf3" rx="4"/>
+<rect x="115" y="161" width="205.0" height="28" fill="#00796b" rx="4"/>
+<text x="432" y="182" text-anchor="end">63.648</text>
+<text x="30" y="238">放松</text>
+<rect x="115" y="217" width="205" height="28" fill="#e3eaf3" rx="4"/>
+<rect x="115" y="217" width="11.53" height="28" fill="#00796b" rx="4"/>
+<text x="432" y="238" text-anchor="end">3.579</text>
+<text x="30" y="294">缓慢转腕</text>
+<rect x="115" y="273" width="205" height="28" fill="#e3eaf3" rx="4"/>
+<rect x="115" y="273" width="11.53" height="28" fill="#00796b" rx="4"/>
+<text x="432" y="294" text-anchor="end">3.581</text>
+<text x="475" y="84" font-weight="700" fill="#6844bc">三轴角速度向量 RMS</text>
+<text x="475" y="126">静止</text>
+<rect x="560" y="105" width="205" height="28" fill="#e3eaf3" rx="4"/>
+<rect x="560" y="105" width="4.96" height="28" fill="#6844bc" rx="4"/>
+<text x="877" y="126" text-anchor="end">2.925</text>
+<text x="475" y="182">轻握</text>
+<rect x="560" y="161" width="205" height="28" fill="#e3eaf3" rx="4"/>
+<rect x="560" y="161" width="4.82" height="28" fill="#6844bc" rx="4"/>
+<text x="877" y="182" text-anchor="end">2.843</text>
+<text x="475" y="238">放松</text>
+<rect x="560" y="217" width="205" height="28" fill="#e3eaf3" rx="4"/>
+<rect x="560" y="217" width="4.77" height="28" fill="#6844bc" rx="4"/>
+<text x="877" y="238" text-anchor="end">2.817</text>
+<text x="475" y="294">缓慢转腕</text>
+<rect x="560" y="273" width="205" height="28" fill="#e3eaf3" rx="4"/>
+<rect x="560" y="273" width="205.0" height="28" fill="#6844bc" rx="4"/>
+<text x="877" y="294" text-anchor="end">120.97</text>
+</g></svg>

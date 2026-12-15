@@ -30,3 +30,20 @@
 | imu.csv | `ax ay az gx gy gz mx my mz` | 加速度、角速度、磁场的 XYZ 整数码值 |
 
 导入 WPS 表格时请把 `status_hex` 列指定为文本，保留前导零。只收到一种信号时仅生成一份文件。录制目录可能包含个人运动数据，提交问题时建议用合成数据复现。
+
+启用同步录制时，CSV 额外保存 `host_time_us` 和 `sync_rtt_us`。详见[双腕带录制](sop/dual-recording.md)。
+
+## 如何检查采集质量
+
+示例 03 写入 `quality.json`。示例 06 在 `session.json` 中按左右分别记录。先检查 `complete`，再查看每路指标。
+
+| 字段 | 含义 |
+| --- | --- |
+| `state`、`age_s` | 尚未收到 missing、持续更新 updating、超过 3 秒未收到 stalled。age_s 为距最近一次收到样本的秒数 |
+| `samples`、`sample_rate_hz` | 样本数、按设备时间跨度计算的平均收到样本率。时间异常或不足两点时为 null |
+| `interruptions`、`gaps`、`time_errors` | 至少 3 秒无数据的事件数、序号不连续次数、时间重复或反向次数。已考虑正常计数回绕 |
+| `rejected` | 当前会话被拒绝的候选帧数，无法可靠归属某一路 |
+| `emg.rms` | CH1–CH16 全段去均值 RMS，使用整数码值计算 |
+| `emg.flat_channels`、`emg.rail_channels` | 至少两个样本且全段数值相同的通道、曾出现有符号 24 位极值的通道，编号从 1 开始 |
+
+只要有一路缺失、停更、序号或时间异常，或存在拒收，完整性检查就会提示异常。单路停更时保留另一路，全部所选信号超时则结束采集。即使 `complete` 为真，也需单独查看平直和触及量程边界的通道，按[佩戴指南](sop/wearing.md)复查接触。短记录和静止片段可能出现平直，不能据此直接判定硬件故障。

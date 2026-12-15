@@ -4,9 +4,10 @@ permissions:
   contents: read
 jobs:
   test:
-    runs-on: windows-latest
+    runs-on: ${{ matrix.os }}
     strategy:
       matrix:
+        os: [windows-latest, ubuntu-latest]
         python: ["3.10", "3.12"]
     steps:
       - uses: actions/checkout@v4
@@ -17,3 +18,29 @@ jobs:
           python-version: ${{ matrix.python }}
       - run: python -m pip install ./sdk/python
       - run: python -m unittest discover -s sdk/python/tests -v
+  package:
+    if: github.event_name == 'push' && (github.ref == 'refs/heads/ZK' || github.ref == 'refs/heads/main' || startsWith(github.ref, 'refs/tags/v'))
+    needs: test
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Build release from the tested commit
+        run: |
+          if [[ "$GITHUB_REF_TYPE" == tag ]]; then
+            python tools/build_release.py --tag "$GITHUB_REF_NAME"
+          else
+            python tools/build_release.py
+          fi
+          (cd dist/release && sha256sum -c SHA256SUMS.txt)
+          python -m pip install dist/release/*.whl
+          python examples/python/01_replay.py
+      - uses: actions/upload-artifact@v4
+        with:
+          name: EmbodiedBand-SDK-${{ github.sha }}
+          path: dist/release/
+          if-no-files-found: error

@@ -1,0 +1,40 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 253" width="900" height="253" role="img" aria-labelledby="title desc" font-family="Segoe UI, Microsoft YaHei, PingFang SC, Noto Sans CJK SC, sans-serif">
+  <title id="title">双腕带有线录制</title>
+  <desc id="desc">两台腕带各占用一个原生 USB 串口，按手别分开录制，共用主机时钟。只对齐有同步结果的样本。</desc>
+  <rect x="1" y="1" width="898" height="251" rx="15" fill="#f5f8fc" stroke="#cbd9e7"/>
+  <rect x="22" y="22" width="169" height="79" rx="9" fill="#dcf5ef" stroke="none"/>
+  <text x="106.5" y="53" text-anchor="middle" font-size="20" font-weight="700" fill="#00796b">左腕带 · ID 3</text>
+  <text x="106.5" y="81" text-anchor="middle" font-size="17" font-weight="500" fill="#415874">端口 A</text>
+  <path d="M201 61L244 61" stroke="#415874" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+  <path d="M237 56L244 61L237 66" stroke="#415874" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+  <rect x="258" y="22" width="170" height="79" rx="9" fill="#dcf5ef" stroke="none"/>
+  <text x="343" y="53" text-anchor="middle" font-size="20" font-weight="700" fill="#00796b">核对设备身份</text>
+  <text x="343" y="81" text-anchor="middle" font-size="17" font-weight="500" fill="#415874">独立采集与授时</text>
+  <path d="M439 61L487 61" stroke="#415874" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+  <path d="M480 56L487 61L480 66" stroke="#415874" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+  <rect x="500" y="22" width="169" height="79" rx="9" fill="#dcf5ef" stroke="none"/>
+  <text x="584.5" y="53" text-anchor="middle" font-size="20" font-weight="700" fill="#00796b">left/</text>
+  <text x="584.5" y="81" text-anchor="middle" font-size="17" font-weight="500" fill="#415874">EMG / IMU CSV</text>
+  <path d="M680 61L715 61" stroke="#415874" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+  <path d="M708 56L715 61L708 66" stroke="#415874" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+  <rect x="22" y="134" width="169" height="79" rx="9" fill="#efeafe" stroke="none"/>
+  <text x="106.5" y="165" text-anchor="middle" font-size="20" font-weight="700" fill="#6844bc">右腕带 · ID 4</text>
+  <text x="106.5" y="193" text-anchor="middle" font-size="17" font-weight="500" fill="#415874">端口 B</text>
+  <path d="M201 173L244 173" stroke="#415874" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+  <path d="M237 168L244 173L237 178" stroke="#415874" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+  <rect x="258" y="134" width="170" height="79" rx="9" fill="#efeafe" stroke="none"/>
+  <text x="343" y="165" text-anchor="middle" font-size="20" font-weight="700" fill="#6844bc">核对设备身份</text>
+  <text x="343" y="193" text-anchor="middle" font-size="17" font-weight="500" fill="#415874">独立采集与授时</text>
+  <path d="M439 173L487 173" stroke="#415874" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+  <path d="M480 168L487 173L480 178" stroke="#415874" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+  <rect x="500" y="134" width="169" height="79" rx="9" fill="#efeafe" stroke="none"/>
+  <text x="584.5" y="165" text-anchor="middle" font-size="20" font-weight="700" fill="#6844bc">right/</text>
+  <text x="584.5" y="193" text-anchor="middle" font-size="17" font-weight="500" fill="#415874">EMG / IMU CSV</text>
+  <path d="M680 173L715 173" stroke="#415874" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+  <path d="M708 168L715 173L708 178" stroke="#415874" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+  <rect x="728" y="22" width="148" height="191" rx="9" fill="#e5efff" stroke="none"/>
+  <text x="802" y="82" text-anchor="middle" font-size="19" font-weight="700" fill="#1e57c6">共同时间轴</text>
+  <text x="802" y="117" text-anchor="middle" font-size="17" font-weight="500" fill="#415874">仅用已对齐</text>
+  <text x="802" y="143" text-anchor="middle" font-size="17" font-weight="500" fill="#415874">的样本</text>
+  <text x="802" y="186" text-anchor="middle" font-size="16" font-weight="600" fill="#1e57c6" font-family="Consolas, Menlo, monospace">session.json</text>
+</svg>

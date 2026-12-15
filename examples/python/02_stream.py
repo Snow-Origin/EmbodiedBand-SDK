@@ -19,5 +19,10 @@ with Band.connect(port=args.port) as band:
         counts[block.kind] += len(block.values)
         gaps += int(block.gap_before)
         if monotonic() >= next_report:
-            print(counts, "gaps", gaps, "rejected", band.rejected, "latest", block.kind, block.values[-1])
+            health = band.health()
+            for kind in counts:
+                data = health[kind]
+                print(kind, data["state"], data["samples"], "Hz", data["sample_rate_hz"],
+                      "gaps", data["gaps"], "age (s)", data["age_s"])
+            print("rejected", band.rejected, "latest", block.kind, block.values[-1])
             next_report = monotonic() + 1

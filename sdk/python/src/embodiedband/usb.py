@@ -23,6 +23,10 @@ class Block:
     mag_time_us: tuple[int, ...] = ()
     time_flags: tuple[int, ...] = ()
     status: tuple[str, ...] = ()
+    battery_mv: int | None = None
+    battery_percent: float | None = None
+    host_time_us: tuple[int, ...] = ()
+    sync_rtt_us: int | None = None
 
 
 def _emg_blocks(payload):
@@ -58,11 +62,16 @@ def _imu_block(payload):
     if times[0] != start or any(v & 192 or v & 9 == 9 or v & 18 == 18 for v in flags):
         raise ValueError("Invalid IMU timing")
     rows = tuple(struct.unpack_from("<9h", f, header + 20*i) for i in range(n))
-    return Block("imu", seq, times, rows, mag_time_us=mag, time_flags=flags)
+    mv = int.from_bytes(f[10:12], "little")
+    soc = int.from_bytes(f[14:16], "little") if header == 20 else 65535
+    return Block("imu", seq, times, rows, mag_time_us=mag, time_flags=flags,
+                 battery_mv=mv if 0 < mv < 65535 else None,
+                 battery_percent=soc / 10 if 0 < mv < 65535 and soc <= 1000 else None)
 
 
 class Decoder:
-    def __init__(self, *, probe=False):
+    def __init__(self, *, probe=False, on_control=None):
+        self.on_control = on_control
         self.buffer = bytearray()
         self.rejected = 0
         self.device = None
@@ -91,9 +100,14 @@ class Decoder:
             body = bytes(buf[UP.size:end])
             if self.device is None and self._probe:
                 del buf[:end]
-                if stream == 4 and size == 64 and body[:2] == b"\x01\x01" and device != bytes(6):
+                if (stream == 4 and size == 64 and body[:2] == b"\x01\x01"
+                        and device != bytes(6) and not device[0] & 1):
                     self.device = device
                     return  # Leave coalesced data for the first stream read.
+                continue
+            if stream in (3, 10) and self.device == device and self.on_control:
+                del buf[:end]
+                self.on_control(stream, body)
                 continue
             if stream not in (1, 2) or self.device not in (None, device):
                 del buf[:end]
