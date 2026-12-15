@@ -1,5 +1,7 @@
 # 版本发布与验收
 
+**简体中文** · [English](release_EN.md)
+
 [首页](../README.md) · [更新记录](../CHANGELOG.md) · [兼容矩阵](compatibility.md)
 
 ![核对版本、离线测试、打包校验和硬件验收](assets/release.svg)

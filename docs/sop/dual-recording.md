@@ -1,5 +1,7 @@
 # 左右腕带同时录制
 
+**简体中文** · [English](dual-recording_EN.md)
+
 [Python SDK](../../sdk/python/README.md) · [设备佩戴](wearing.md) · [数据文件](../data-files.md)
 
 ![两台腕带分别核对设备身份、独立采集和同步，左右按目录保存](../assets/dual-recording.svg)

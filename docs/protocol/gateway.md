@@ -1,5 +1,7 @@
 # USB 接收器参考
 
+**简体中文** · [English](gateway_EN.md)
+
 [协议索引](README.md) · [直连帧头](usb.md)
 
 ![BLE 或 ESP-NOW 接收器先接收无线数据，再通过 USB 转发到电脑](../assets/gateway.svg)

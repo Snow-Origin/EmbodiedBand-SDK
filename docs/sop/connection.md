@@ -1,5 +1,7 @@
 # 选择连接方式
 
+**简体中文** · [English](connection_EN.md)
+
 [快速开始](../quick-start.md) · [按键速查](buttons-leds.md) · [可选链路协议](../protocol/README.md)
 
 ## 默认 USB 有线直连

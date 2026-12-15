@@ -1,5 +1,7 @@
 # 充电、低电和关机
 
+**简体中文** · [English](charging_EN.md)
+
 [灯显速查](buttons-leds.md) · [保存文件](recording.md)
 
 ![电池供电时长按至约 1.5 秒白灯慢闪，到约 3 秒灯灭就松手。关机后插线，绿灯慢闪表示充电待机](../assets/power.svg)

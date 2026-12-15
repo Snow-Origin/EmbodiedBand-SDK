@@ -1,5 +1,7 @@
 # 按现象排查
 
+**简体中文** · [English](troubleshooting_EN.md)
+
 [返回首页](../../README.md) · [灯显速查](buttons-leds.md)
 
 ![从开机、端口、连接、信号到录制，按最先出现异常的环节排查](../assets/troubleshooting.svg)

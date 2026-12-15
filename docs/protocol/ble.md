@@ -1,5 +1,7 @@
 # BLE 直连参考
 
+**简体中文** · [English](ble_EN.md)
+
 [协议索引](README.md) · [有线接入](usb.md)
 
 以下用于理解配套 BLE 客户端的接收流程。当前 Python SDK 只提供 USB 传输。

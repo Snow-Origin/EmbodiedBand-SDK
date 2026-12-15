@@ -1,5 +1,7 @@
 # 通过 USB 烧录腕带或 Dongle
 
+**简体中文** · [English](firmware_EN.md)
+
 [首页](../../README.md) · [安装 Viewer](../../tools/viewer/README.md) · [兼容范围](../compatibility.md)
 
 日常采集无需烧录。更新前请从产品支持渠道获取适配目标设备的 XJ002 V1.68 格式 2 `.sofw` 文件，并核对发布版本。仓库不附带固件。页面中的「固件包已校验」表示通过文件检查，仍需确认文件来源。

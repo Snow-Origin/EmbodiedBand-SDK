@@ -1,5 +1,7 @@
 # 录制和导出
 
+**简体中文** · [English](recording_EN.md)
+
 [文件字段](../data-files.md) · [Viewer 使用说明](../../tools/viewer/README.md)
 
 ![Viewer 试录流程，开始录制约 10 秒后停止，再从设置打开录制目录](../assets/recording.svg)

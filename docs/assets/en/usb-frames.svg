@@ -1,0 +1,48 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 275" width="900" height="275" role="img" aria-labelledby="title desc" font-family="Segoe UI, Microsoft YaHei, PingFang SC, Noto Sans CJK SC, sans-serif">
+  <title id="title">USB header offsets</title>
+  <desc id="desc">Uplink NBU1 · 28 B header · Byte offset · Ver / stream · Source · Seq · Submit · USB time · Size · Payload · Downlink NBC1 · 14 B header · Byte offset · Ver / stream · Target · Size · Payload</desc>
+  <rect x="1" y="1" width="898" height="273" rx="15" fill="#f5f8fc" stroke="#cbd9e7"/>
+  <text x="24" y="35" text-anchor="start" font-size="17" font-weight="700" fill="#00796b">Uplink NBU1 · 28 B header</text>
+  <text x="870" y="35" text-anchor="end" font-size="14" font-weight="500" fill="#415874">Byte offset</text>
+  <rect x="25" y="50" width="95" height="42" rx="4" fill="#dcf5ef" stroke="none"/>
+  <text x="72.5" y="78" text-anchor="middle" font-size="17" font-weight="600" fill="#00796b">NBU1</text>
+  <text x="72.5" y="118" text-anchor="middle" font-size="17" font-weight="600" fill="#415874" font-family="Consolas, Menlo, monospace">0–3</text>
+  <rect x="124" y="50" width="116" height="42" rx="4" fill="#dcf5ef" stroke="none"/>
+  <text x="182" y="78" text-anchor="middle" font-size="15" font-weight="600" fill="#00796b">Ver / stream</text>
+  <text x="182" y="118" text-anchor="middle" font-size="17" font-weight="600" fill="#415874" font-family="Consolas, Menlo, monospace">4–5</text>
+  <rect x="244" y="50" width="106" height="42" rx="4" fill="#dcf5ef" stroke="none"/>
+  <text x="297" y="78" text-anchor="middle" font-size="15" font-weight="600" fill="#00796b">Source</text>
+  <text x="297" y="118" text-anchor="middle" font-size="17" font-weight="600" fill="#415874" font-family="Consolas, Menlo, monospace">6–11</text>
+  <rect x="354" y="50" width="76" height="42" rx="4" fill="#dcf5ef" stroke="none"/>
+  <text x="392" y="78" text-anchor="middle" font-size="15" font-weight="600" fill="#00796b">Seq</text>
+  <text x="392" y="118" text-anchor="middle" font-size="17" font-weight="600" fill="#415874" font-family="Consolas, Menlo, monospace">12–13</text>
+  <rect x="434" y="50" width="113" height="42" rx="4" fill="#dcf5ef" stroke="none"/>
+  <text x="490.5" y="78" text-anchor="middle" font-size="15" font-weight="600" fill="#00796b">Submit</text>
+  <text x="490.5" y="118" text-anchor="middle" font-size="17" font-weight="600" fill="#415874" font-family="Consolas, Menlo, monospace">14–17</text>
+  <rect x="551" y="50" width="113" height="42" rx="4" fill="#dcf5ef" stroke="none"/>
+  <text x="607.5" y="78" text-anchor="middle" font-size="15" font-weight="600" fill="#00796b">USB time</text>
+  <text x="607.5" y="118" text-anchor="middle" font-size="17" font-weight="600" fill="#415874" font-family="Consolas, Menlo, monospace">18–25</text>
+  <rect x="668" y="50" width="74" height="42" rx="4" fill="#dcf5ef" stroke="none"/>
+  <text x="705" y="78" text-anchor="middle" font-size="15" font-weight="600" fill="#00796b">Size</text>
+  <text x="705" y="118" text-anchor="middle" font-size="17" font-weight="600" fill="#415874" font-family="Consolas, Menlo, monospace">26–27</text>
+  <rect x="746" y="50" width="125" height="42" rx="4" fill="#162940" stroke="none"/>
+  <text x="808.5" y="78" text-anchor="middle" font-size="15" font-weight="600" fill="#ffffff">Payload</text>
+  <text x="808.5" y="118" text-anchor="middle" font-size="17" font-weight="600" fill="#415874" font-family="Consolas, Menlo, monospace">28+</text>
+  <text x="24" y="164" text-anchor="start" font-size="17" font-weight="700" fill="#1e57c6">Downlink NBC1 · 14 B header</text>
+  <text x="870" y="164" text-anchor="end" font-size="14" font-weight="500" fill="#415874">Byte offset</text>
+  <rect x="25" y="179" width="125" height="42" rx="4" fill="#e5efff" stroke="none"/>
+  <text x="87.5" y="207" text-anchor="middle" font-size="17" font-weight="600" fill="#1e57c6">NBC1</text>
+  <text x="87.5" y="247" text-anchor="middle" font-size="17" font-weight="600" fill="#415874" font-family="Consolas, Menlo, monospace">0–3</text>
+  <rect x="154" y="179" width="146" height="42" rx="4" fill="#e5efff" stroke="none"/>
+  <text x="227" y="207" text-anchor="middle" font-size="15" font-weight="600" fill="#1e57c6">Ver / stream</text>
+  <text x="227" y="247" text-anchor="middle" font-size="17" font-weight="600" fill="#415874" font-family="Consolas, Menlo, monospace">4–5</text>
+  <rect x="304" y="179" width="195" height="42" rx="4" fill="#e5efff" stroke="none"/>
+  <text x="401.5" y="207" text-anchor="middle" font-size="15" font-weight="600" fill="#1e57c6">Target</text>
+  <text x="401.5" y="247" text-anchor="middle" font-size="17" font-weight="600" fill="#415874" font-family="Consolas, Menlo, monospace">6–11</text>
+  <rect x="503" y="179" width="121" height="42" rx="4" fill="#e5efff" stroke="none"/>
+  <text x="563.5" y="207" text-anchor="middle" font-size="15" font-weight="600" fill="#1e57c6">Size</text>
+  <text x="563.5" y="247" text-anchor="middle" font-size="17" font-weight="600" fill="#415874" font-family="Consolas, Menlo, monospace">12–13</text>
+  <rect x="628" y="179" width="243" height="42" rx="4" fill="#162940" stroke="none"/>
+  <text x="749.5" y="207" text-anchor="middle" font-size="15" font-weight="600" fill="#ffffff">Payload</text>
+  <text x="749.5" y="247" text-anchor="middle" font-size="17" font-weight="600" fill="#415874" font-family="Consolas, Menlo, monospace">14+</text>
+</svg>

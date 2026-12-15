@@ -1,5 +1,7 @@
 # 普通 Wi-Fi 实时传输参考
 
+**简体中文** · [English](wifi_EN.md)
+
 [协议索引](README.md) · [专用接收器](gateway.md)
 
 普通 Wi-Fi 需要腕带与客户端在可互通的局域网内。此处只列实时模式，间歇上传的数据到达时间和会话行为不同。Viewer 提供「Wi-Fi 配网」及「Wi-Fi UDP」入口，Python SDK 暂未实现网络采集。

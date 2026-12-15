@@ -1,0 +1,47 @@
+# EMG / IMU Viewer · V1.68
+
+[简体中文](README.md) · **English**
+
+[Quick start](../../docs/quick-start_EN.md) · [Connections](../../docs/sop/connection_EN.md) · [Recording](../../docs/sop/recording_EN.md)
+
+The Qt Quick Viewer has **Live** and **Firmware** tabs. Direct USB is selected initially. The public build excludes the factory workstation, serial-number erasure and hand identity writes.
+
+## Run in English
+
+Use Windows and Python 3.12. From the repository root, run the following commands.
+
+```powershell
+py -3.12 tools/viewer/EMGIMUViewer.py --install-deps
+py -3.12 tools/viewer/EMGIMUViewer.py --lang en --selftest
+py -3.12 tools/viewer/EMGIMUViewer.py --lang en
+```
+
+- The first command needs internet access and creates `.emgimuviewer-venv` next to the launcher. It installs PySide6, NumPy, Bleak, pySerial and esptool 4.13.0. Rerun it when upgrading from a capture-only version.
+- Self-test loads the interface, connection modes, network setup, USB settings and firmware page without accessing hardware.
+- Later, double-click [EMGIMUViewer_EN.cmd](EMGIMUViewer_EN.cmd). [EMGIMUViewer.cmd](EMGIMUViewer.cmd) defaults to Chinese. The [standalone script](EMGIMUViewer.py) works without the SDK. Reinstall dependencies if you move it to a new folder.
+- Logs, device-provided strings, some diagnostics and native dialogs may retain the original or system language.
+
+## Capture and inspect
+
+![Viewer control locations](../../docs/assets/en/viewer-guide.svg)
+
+The diagram combines two tabs for reference.
+
+1. Power on the band, select **USB wired**, click **Scan**, choose your device, then **Connect**. Other options include USB BLE gateway, Direct BLE, Wi-Fi UDP and Wi-Fi private.
+2. Switch between **EMG · 16 ch** and **IMU · 9 axes**. Set a 3, 5 or 10 second window and adjust the vertical scale. Explore single-channel or all-channel spectra, SNR and 3D pose.
+3. Check the recording folder in **Settings**. Click **Record** and then **Stop recording**. Normal live EMG recordings use µV. IMU values remain raw. [File details](../../docs/data-files_EN.md)
+4. Disconnect before running an SDK example. Network provisioning and USB startup settings can change the next boot mode. Leave them unchanged for routine USB capture.
+
+## Update firmware
+
+Stop capture, disconnect in the Viewer and leave USB plugged in. Read the [firmware guide](../../docs/sop/firmware_EN.md) before selecting **Firmware**. Use a compatible V1.68 format 2 `.sofw` package. Each role has a separate button that starts writing immediately.
+
+![Firmware page with a verified package](../../docs/assets/en/viewer-flash.png)
+
+## Preview
+
+Screenshots use synthetic signals. A normal session needs a connected band to display waveforms.
+
+![Sixteen EMG channels](../../docs/assets/en/viewer.png)
+
+![Nine IMU axes](../../docs/assets/en/viewer-imu.png)

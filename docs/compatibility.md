@@ -1,5 +1,7 @@
 # 兼容范围
 
+**简体中文** · [English](compatibility_EN.md)
+
 [首页](../README.md) · [USB 协议](protocol/usb.md)
 
 ![Viewer 提供五个连接入口，Python SDK 的实时接口目前只实现 USB 直连](assets/paths.svg)

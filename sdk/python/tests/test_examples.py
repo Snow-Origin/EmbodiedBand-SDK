@@ -120,3 +120,29 @@ class PublicFiles(unittest.TestCase):
                 if "://" not in link:
                     target = (doc.parent / link.split("#")[0]).resolve()
                     self.assertTrue(target.is_relative_to(ROOT) and target.exists(), (doc, link))
+
+    def test_english_guides(self):
+        for doc in ROOT.rglob("*.md"):
+            if any(p.startswith(".") for p in doc.relative_to(ROOT).parts[:-1]):
+                continue
+            if doc.stem.endswith("_EN"):
+                continue
+            english = doc.with_name(doc.stem + "_EN.md")
+            self.assertTrue(english.exists(), doc)
+            self.assertIn(f"({english.name})", doc.read_text(encoding="utf-8"))
+            body = english.read_text(encoding="utf-8")
+            self.assertIn(f"({doc.name})", body)
+            for target in re.findall(r"\]\(([^):]+\.md)\)", body):
+                if target != doc.name:
+                    self.assertTrue(target.endswith("_EN.md"), (english, target))
+            for image in re.findall(r"!\[.*?\]\(([^)]+)\)", body):
+                if not image.endswith("wearing.png"):
+                    self.assertIn("assets/en/", image)
+
+    def test_english_controls(self):
+        self.assertIn(b"--lang", self.run_script("tools/viewer/EMGIMUViewer.py", "--help"))
+        with TemporaryDirectory() as tmp:
+            self.run_script("examples/python/07_motion.py", "--demo", "--lang", "en", "--out", tmp)
+            chart = (Path(tmp) / "motion.svg").read_text(encoding="utf-8")
+            self.assertIn("Grip", chart)
+            self.assertNotRegex(chart, r"[\u4e00-\u9fff]")

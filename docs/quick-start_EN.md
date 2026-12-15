@@ -1,0 +1,43 @@
+# Your first USB recording
+
+[简体中文](quick-start.md) · **English**
+
+[Home](../README_EN.md) · [Button and LED reference](sop/buttons-leds_EN.md) · [Troubleshooting](sop/troubleshooting_EN.md)
+
+Use an XJ002 V1.68 band, a USB-C **data** cable and a Windows computer with Python 3.12. Direct USB needs no receiver, pairing or Wi-Fi.
+
+## 1. Install and launch
+
+Extract the [source ZIP](https://github.com/Snow-Origin/EmbodiedBand-SDK/archive/refs/heads/ZK.zip). Open PowerShell in the directory containing `sdk`, `tools` and `examples`.
+
+```powershell
+py -3.12 tools/viewer/EMGIMUViewer.py --install-deps
+py -3.12 tools/viewer/EMGIMUViewer.py --lang en --selftest
+py -3.12 tools/viewer/EMGIMUViewer.py --lang en
+```
+
+The first two commands install and test the Viewer. For later sessions, double-click [the English launcher](../tools/viewer/EMGIMUViewer_EN.cmd). Without a band, see the [Viewer screenshots](../tools/viewer/README_EN.md) or [offline examples](../examples/python/README_EN.md). Only use the [firmware guide](sop/firmware_EN.md) if you need an update.
+
+## 2. Connect and power on
+
+![Connect the band directly to the computer and hold the button for about one second](assets/en/usb-start.svg)
+
+1. Check [fit, side and orientation](sop/wearing_EN.md).
+2. Connect the band directly. A powered-off band may start charging only. Hold the button for about one second and release.
+3. Look for a fast yellow flash. For blue or white, see [switching modes](sop/connection_EN.md). Close any other program using the port.
+
+## 3. Check both streams
+
+![Select USB wired, scan, connect, check both counters and record](assets/en/viewer-guide.svg)
+
+The diagram shows both views together. The Viewer has separate [EMG](assets/en/viewer.png) and [IMU](assets/en/viewer-imu.png) tabs.
+
+Under **Device**, select **USB wired**, click **Scan**, select the band, then click **Connect**. For a receiver, choose the matching [connection](sop/connection_EN.md).
+
+Confirm that **EMG samples** and **IMU samples** both rise under **Stream status**. Rest, grip gently, then relax while watching **EMG · 16 ch**. Select **IMU · 9 axes** and turn your wrist to check acceleration, angular velocity and magnetic field.
+
+## 4. Save a short recording
+
+![Record for ten seconds, stop, then open the folder in Settings](assets/en/recording.svg)
+
+Click **Record**. After about ten seconds, click **Stop recording** and wait for writing to finish. Open **Settings → Open folder** under **Recording folder**. Check for `emg_*.csv` and `emg_*.imu.csv` with the same prefix, then click **Disconnect**. [Check the files](sop/recording_EN.md).

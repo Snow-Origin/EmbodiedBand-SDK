@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 136" width="900" height="136" role="img" aria-labelledby="title desc" font-family="Segoe UI, Microsoft YaHei, PingFang SC, Noto Sans CJK SC, sans-serif">
+  <title id="title">Release checks</title>
+  <desc id="desc">Versions · SDK and firmware · Offline tests · Verify files · Bench test · Results and limits</desc>
+  <rect x="1" y="1" width="898" height="134" rx="15" fill="#f5f8fc" stroke="#cbd9e7"/>
+  <rect x="20" y="28" width="175" height="79" rx="9" fill="#e5efff" stroke="none"/>
+  <text x="107.5" y="59" text-anchor="middle" font-size="18" font-weight="700" fill="#1e57c6">Versions</text>
+  <text x="107.5" y="87" text-anchor="middle" font-size="15" font-weight="500" fill="#415874">SDK and firmware</text>
+  <rect x="238" y="28" width="182" height="79" rx="9" fill="#e5efff" stroke="none"/>
+  <text x="329" y="59" text-anchor="middle" font-size="18" font-weight="700" fill="#1e57c6">Offline tests</text>
+  <text x="329" y="87" text-anchor="middle" font-size="17" font-weight="500" fill="#415874">Windows / Ubuntu</text>
+  <path d="M204 68L228 68" stroke="#415874" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+  <path d="M221 63L228 68L221 73" stroke="#415874" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+  <rect x="463" y="28" width="199" height="79" rx="9" fill="#dcf5ef" stroke="none"/>
+  <text x="562.5" y="59" text-anchor="middle" font-size="18" font-weight="700" fill="#00796b">Verify files</text>
+  <text x="562.5" y="87" text-anchor="middle" font-size="17" font-weight="500" fill="#415874">ZIP · wheel · SHA-256</text>
+  <path d="M429 68L453 68" stroke="#415874" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+  <path d="M446 63L453 68L446 73" stroke="#415874" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+  <rect x="704" y="28" width="175" height="79" rx="9" fill="#efeafe" stroke="none"/>
+  <text x="791.5" y="59" text-anchor="middle" font-size="18" font-weight="700" fill="#6844bc">Bench test</text>
+  <text x="791.5" y="87" text-anchor="middle" font-size="15" font-weight="500" fill="#415874">Results and limits</text>
+  <path d="M670 68L694 68" stroke="#415874" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+  <path d="M687 63L694 68L687 73" stroke="#415874" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+</svg>

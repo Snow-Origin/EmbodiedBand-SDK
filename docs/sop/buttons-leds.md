@@ -1,5 +1,7 @@
 # 按键、指示灯和振动速查
 
+**简体中文** · [English](buttons-leds_EN.md)
+
 [快速开始](../quick-start.md) · [连接模式](connection.md) · [充电](charging.md)
 
 先确认是否插线、是否已经开机，再看颜色和闪烁方式。以下为 V1.68 参考交互，具体表现见[兼容范围](../compatibility.md)。

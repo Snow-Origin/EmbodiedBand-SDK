@@ -1,10 +1,14 @@
 # EMG / IMU Viewer · V1.68
 
+**简体中文** · [English](README_EN.md)
+
 [快速开始](../../docs/quick-start.md) · [连接方式](../../docs/sop/connection.md) · [录制和导出](../../docs/sop/recording.md)
 
 XJ002 V1.68 的 Qt Quick 上位机提供「实时采集」和「固件烧录」两个页面。采集默认选择「USB 有线」。公开版不包含产测工站、擦除序列号或写入左右手标识的功能。
 
 ## 运行
+
+默认显示中文。安装后可用 [英文启动器](EMGIMUViewer_EN.cmd) 或 `py -3.12 tools/viewer/EMGIMUViewer.py --lang en` 打开英文界面。原始日志、设备回报、部分诊断和系统对话框可能保留原文或使用系统语言。
 
 在装有 Python 3.12 的 Windows 电脑上打开仓库根目录，执行以下命令。
 

@@ -1,5 +1,7 @@
 # Snow Origin EmbodiedBand SDK
 
+**简体中文** · [English](README_EN.md)
+
 **XJ002 具身手环 · V1.68　｜　USB 有线直连　｜　Python SDK 0.2.0a1 预览**
 
 [下载 ZK 源码](https://github.com/Snow-Origin/EmbodiedBand-SDK/archive/refs/heads/ZK.zip) · [兼容矩阵](docs/compatibility.md) · [发布与验收](docs/release.md)
@@ -21,6 +23,8 @@
 | 遇到问题 | [故障排查](docs/sop/troubleshooting.md) · [兼容范围](docs/compatibility.md) · [更新记录](CHANGELOG.md) |
 
 ## 用 V1.68 Viewer 采集
+
+中文为默认语言。英文界面可在安装依赖后双击 [EMGIMUViewer_EN.cmd](tools/viewer/EMGIMUViewer_EN.cmd)，或在启动命令后加 `--lang en`。
 
 在 Windows 上安装 Python 3.12，在仓库根目录打开 PowerShell。首次使用或从仅含采集功能的版本升级时，先运行第一条命令安装依赖，以后只需第二条。
 

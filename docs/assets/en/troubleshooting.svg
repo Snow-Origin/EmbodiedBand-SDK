@@ -1,0 +1,47 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 330" width="900" height="330" role="img" aria-labelledby="title desc" font-family="Segoe UI, Microsoft YaHei, PingFang SC, Noto Sans CJK SC, sans-serif">
+  <title id="title">USB troubleshooting</title>
+  <desc id="desc">Power · Charging only · Hold for 1 s, then release · Serial ports · No band port · Check the data cable and rescan · USB connection · Cannot connect · Check yellow LED and free the port · Signal quality · Irregular signal · Check skin contact and cable slack · Recording · No files · Record, then check Settings</desc>
+  <rect x="1" y="1" width="898" height="328" rx="15" fill="#f5f8fc" stroke="#cbd9e7"/>
+  <rect x="25" y="20" width="238" height="46" rx="7" fill="#ffffff" stroke="#cbd9e7"/>
+  <text x="144" y="50" text-anchor="middle" font-size="17" font-weight="700" fill="#1e57c6">Power</text>
+  <path d="M144 66L144 79" stroke="#415874" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+  <path d="M139 73l5 6 5 -6" stroke="#415874" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+  <path d="M278 43L323 43" stroke="#415874" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+  <path d="M316 38L323 43L316 48" stroke="#415874" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+  <text x="342" y="50" text-anchor="start" font-size="16" font-weight="600" fill="#995000">Charging only</text>
+  <text x="545" y="50" text-anchor="start" font-size="16" font-weight="500" fill="#162940">Hold for 1 s, then release</text>
+  <path d="M336 73L872 73" stroke="#cbd9e7" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+  <rect x="25" y="80" width="238" height="46" rx="7" fill="#ffffff" stroke="#cbd9e7"/>
+  <text x="144" y="110" text-anchor="middle" font-size="17" font-weight="700" fill="#1e57c6">Serial ports</text>
+  <path d="M144 126L144 139" stroke="#415874" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+  <path d="M139 133l5 6 5 -6" stroke="#415874" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+  <path d="M278 103L323 103" stroke="#415874" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+  <path d="M316 98L323 103L316 108" stroke="#415874" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+  <text x="342" y="110" text-anchor="start" font-size="16" font-weight="600" fill="#995000">No band port</text>
+  <text x="545" y="110" text-anchor="start" font-size="16" font-weight="500" fill="#162940">Check the data cable and rescan</text>
+  <path d="M336 133L872 133" stroke="#cbd9e7" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+  <rect x="25" y="140" width="238" height="46" rx="7" fill="#ffffff" stroke="#cbd9e7"/>
+  <text x="144" y="170" text-anchor="middle" font-size="17" font-weight="700" fill="#1e57c6">USB connection</text>
+  <path d="M144 186L144 199" stroke="#415874" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+  <path d="M139 193l5 6 5 -6" stroke="#415874" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+  <path d="M278 163L323 163" stroke="#415874" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+  <path d="M316 158L323 163L316 168" stroke="#415874" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+  <text x="342" y="170" text-anchor="start" font-size="16" font-weight="600" fill="#995000">Cannot connect</text>
+  <text x="545" y="170" text-anchor="start" font-size="16" font-weight="500" fill="#162940">Check yellow LED and free the port</text>
+  <path d="M336 193L872 193" stroke="#cbd9e7" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+  <rect x="25" y="200" width="238" height="46" rx="7" fill="#ffffff" stroke="#cbd9e7"/>
+  <text x="144" y="230" text-anchor="middle" font-size="17" font-weight="700" fill="#1e57c6">Signal quality</text>
+  <path d="M144 246L144 259" stroke="#415874" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+  <path d="M139 253l5 6 5 -6" stroke="#415874" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+  <path d="M278 223L323 223" stroke="#415874" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+  <path d="M316 218L323 223L316 228" stroke="#415874" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+  <text x="342" y="230" text-anchor="start" font-size="16" font-weight="600" fill="#995000">Irregular signal</text>
+  <text x="545" y="230" text-anchor="start" font-size="16" font-weight="500" fill="#162940">Check skin contact and cable slack</text>
+  <path d="M336 253L872 253" stroke="#cbd9e7" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+  <rect x="25" y="260" width="238" height="46" rx="7" fill="#ffffff" stroke="#cbd9e7"/>
+  <text x="144" y="290" text-anchor="middle" font-size="17" font-weight="700" fill="#1e57c6">Recording</text>
+  <path d="M278 283L323 283" stroke="#415874" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+  <path d="M316 278L323 283L316 288" stroke="#415874" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+  <text x="342" y="290" text-anchor="start" font-size="16" font-weight="600" fill="#995000">No files</text>
+  <text x="545" y="290" text-anchor="start" font-size="16" font-weight="500" fill="#162940">Record, then check Settings</text>
+</svg>

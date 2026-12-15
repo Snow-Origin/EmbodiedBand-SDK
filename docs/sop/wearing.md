@@ -1,5 +1,7 @@
 # 佩戴和信号检查
 
+**简体中文** · [English](wearing_EN.md)
+
 [快速开始](../quick-start.md) · [连接](connection.md)
 
 ## 佩戴位置

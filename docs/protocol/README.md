@@ -1,5 +1,7 @@
 # 通信协议
 
+**简体中文** · [English](README_EN.md)
+
 [首页](../../README.md) · [数据定义](data-model.md) · [合成帧和预期输出](../../samples/README.md)
 
 ![按连接路径选择协议，USB 直连腕带和通过 USB 接收器转发是两条不同路径](../assets/paths.svg)

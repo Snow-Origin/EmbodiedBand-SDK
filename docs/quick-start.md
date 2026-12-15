@@ -1,5 +1,7 @@
 # 第一次用 USB 采集
 
+**简体中文** · [English](quick-start_EN.md)
+
 [首页](../README.md) · [按键灯显速查](sop/buttons-leds.md) · [遇到问题](sop/troubleshooting.md)
 
 准备 XJ002 V1.68、支持数据传输的 Type-C 线和装有 Python 3.12 的 Windows 电脑。默认流程不需要接收器、蓝牙配对或 Wi-Fi 配网。
