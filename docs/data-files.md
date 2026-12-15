@@ -2,6 +2,8 @@
 
 [查看 EMG 样例](../samples/emg.csv) · [查看 IMU 样例](../samples/imu.csv) · [时间标志和单位](protocol/data-model.md)
 
+![Viewer 用相同前缀保存肌电、九轴和设备信息，SDK 在同一目录下生成 emg.csv 和 imu.csv](assets/data-files.svg)
+
 ## V1.68 Viewer 实时录制
 
 | 文件 | 内容 |

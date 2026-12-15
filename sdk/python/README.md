@@ -4,6 +4,8 @@
 
 在仓库根目录运行 `python -m pip install ./sdk/python`。使用 Python 3.10+ 和 pySerial 3.5。SDK 无需图形界面。
 
+![Band.replay 和 Band.connect 共用 band.stream 迭代接口，可按数据类型将采样块写入两份 CSV](../../docs/assets/sdk.svg)
+
 ## 无设备回放
 
 ```python

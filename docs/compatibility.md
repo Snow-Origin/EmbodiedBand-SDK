@@ -2,6 +2,8 @@
 
 [首页](../README.md) · [USB 协议](protocol/usb.md)
 
+![Viewer 提供五个连接入口，Python SDK 的实时接口目前只实现 USB 直连](assets/paths.svg)
+
 | 组合 | 当前范围 | 验证状态 |
 | --- | --- | --- |
 | Windows · Python 3.12 · pySerial 3.5 | 安装、回放、CSV、模拟串口 | 已离线测试 |

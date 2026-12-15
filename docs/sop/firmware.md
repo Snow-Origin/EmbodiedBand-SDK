@@ -6,6 +6,8 @@
 
 ## 准备设备
 
+![断开采集并保持插线，选择固件包后在腕带或 Dongle 栏核对端口和版本，只操作要更新的一栏](../assets/flash-target.svg)
+
 1. 首次使用或从旧版升级时，在仓库根目录运行 `py -3.12 tools/viewer/EMGIMUViewer.py --install-deps`。安装后双击 `tools/viewer/EMGIMUViewer.cmd`。
 2. 停止录制，在「实时采集」页点击「断开」，关闭其他占用串口的程序。用数据线将要更新的设备直接接到电脑。建议一次只接一台。
 3. 点击顶部「固件烧录」。点击「选择固件包」或将 `.sofw` 文件拖入页面。查看腕带和 Dongle 各自的目标版本。

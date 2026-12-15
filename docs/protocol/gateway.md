@@ -2,6 +2,8 @@
 
 [协议索引](README.md) · [直连帧头](usb.md)
 
+![BLE 或 ESP-NOW 接收器先接收无线数据，再通过 USB 转发到电脑](../assets/gateway.svg)
+
 先核对接收器类型及其固件版本，再匹配目标腕带。Viewer 中分别选择「USB 蓝牙网关」或「Wi-Fi 私有协议」。默认「USB 有线」和 SDK 的 USB 入口用于直连腕带。
 
 | 接收器 | 无线侧 | 电脑侧 |

@@ -1,0 +1,58 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 367" width="900" height="367" role="img" aria-labelledby="title desc" font-family="Segoe UI, Microsoft YaHei, PingFang SC, Noto Sans CJK SC, sans-serif">
+  <title id="title">Viewer 采集控件位置示意</title>
+  <desc id="desc">按顺序选择 USB 有线、扫描并选择腕带、连接并观察两路样本计数，最后点击右上角开始录制。图中省略了部分控件。</desc>
+  <rect x="1" y="1" width="898" height="365" rx="15" fill="#f5f8fc" stroke="#cbd9e7"/>
+  <rect x="22" y="22" width="525" height="322" rx="12" fill="#0c1321" stroke="none"/>
+  <rect x="35" y="32" width="498" height="42" rx="6" fill="#1c293c" stroke="none"/>
+  <text x="49" y="59" text-anchor="start" font-size="16" font-weight="700" fill="#ffffff">EMG / IMU</text>
+  <rect x="164" y="37" width="94" height="32" rx="5" fill="#7052ce" stroke="none"/>
+  <text x="211" y="59" text-anchor="middle" font-size="16" font-weight="600" fill="#ffffff">实时采集</text>
+  <text x="319" y="59" text-anchor="middle" font-size="16" font-weight="500" fill="#c8d5ed">固件烧录</text>
+  <text x="502" y="59" text-anchor="middle" font-size="16" font-weight="500" fill="#ffffff">设置</text>
+  <rect x="35" y="87" width="166" height="243" rx="7" fill="#152035" stroke="none"/>
+  <text x="46" y="111" text-anchor="start" font-size="17" font-weight="600" fill="#ffffff">设备</text>
+  <rect x="46" y="122" width="144" height="35" rx="4" fill="#22304a" stroke="none"/>
+  <text x="55" y="146" text-anchor="start" font-size="17" font-weight="500" fill="#ffffff">USB 有线</text>
+  <path d="M166 137l5 6 5 -6" stroke="#ffffff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+  <rect x="46" y="172" width="66" height="36" rx="6" fill="#283955" stroke="none"/>
+  <rect x="122" y="172" width="68" height="36" rx="6" fill="#7453cf" stroke="none"/>
+  <text x="79" y="196" text-anchor="middle" font-size="17" font-weight="500" fill="#ffffff">扫描</text>
+  <text x="156" y="196" text-anchor="middle" font-size="17" font-weight="500" fill="#ffffff">连接</text>
+  <text x="46" y="245" text-anchor="start" font-size="17" font-weight="600" fill="#ffffff">采集状态</text>
+  <text x="46" y="277" text-anchor="start" font-size="16" font-weight="500" fill="#d3e0f6">EMG 样本</text>
+  <text x="167" y="277" text-anchor="middle" font-size="20" font-weight="700" fill="#69e6c9">↑</text>
+  <text x="46" y="309" text-anchor="start" font-size="16" font-weight="500" fill="#d3e0f6">IMU 样本</text>
+  <text x="167" y="309" text-anchor="middle" font-size="20" font-weight="700" fill="#69e6c9">↑</text>
+  <rect x="408" y="87" width="125" height="35" rx="6" fill="#7453cf" stroke="none"/>
+  <text x="470" y="111" text-anchor="middle" font-size="17" font-weight="500" fill="#ffffff">开始录制</text>
+  <text x="220" y="158" text-anchor="start" font-size="17" font-weight="600" fill="#ffffff">肌电波形 · 16 通道</text>
+  <rect x="218" y="170" width="315" height="60" rx="4" fill="#19253b" stroke="none"/>
+  <path d="M229 200.0L231 212.1L233 189.0L235 195.6L237 216.8L239 190.2L241 189.8L243 219.7L245 194.1L247 184.1L249 219.8L251 199.8L253 180.1L255 216.7L257 205.9L259 179.0L261 211.4L263 210.6L265 181.0L267 205.4L269 212.8L271 185.3L273 200.3L275 212.2L277 190.6L279 197.1L281 209.5L283 195.3L285 196.2L287 206.1L289 198.4L291 196.9L293 203.2L295 199.9L297 197.8L299 201.6L301 200.5L303 198.0L305 201.3L307 201.4L309 196.9L311 201.2L313 203.4L315 194.8L317 200.2L319 207.0L321 193.0L323 197.5L325 211.4L327 192.6L329 192.8L331 215.3L333 194.7L335 187.1L337 217.3L339 199.1L341 181.8L343 216.5L345 205.1L347 178.6L349 212.8L351 211.0L353 178.3L355 207.1L357 215.1L359 181.1L361 201.0L363 216.4L365 186.2L367 196.3L369 214.9L371 191.8L373 193.8L375 211.3L377 196.6L379 193.7L381 207.1L383 199.6L385 195.2L387 203.6L389 200.8L391 197.0L393 201.5L395 201.1L397 198.0L399 200.7L401 201.5L403 197.7L405 200.2L407 203.2L409 196.5L411 198.9L413 206.2L415 195.5L417 195.9L419 209.8L421 196.0L423 191.3L425 212.9L427 198.8L429 185.9L431 214.0L433 203.7L435 181.2L437 212.3L439 209.7L441 178.7L443 207.9L445 215.3L447 179.3L449 201.9L451 218.7L453 182.9L455 196.0L457 219.2L459 188.4L461 191.8L463 216.8L465 194.2L467 190.1L469 212.4L471 198.9L473 190.9L475 207.5L477 201.5L479 193.4L481 203.6L483 202.2L485 196.0L487 201.2L489 201.9L491 197.8L493 200.2L495 201.7L497 198.3L499 199.6L501 202.7L503 197.9L505 198.2L507 205.0L509 197.7L511 195.2L513 207.8L515 198.9L517 190.8L519 209.9L521 202.2L523 185.9" stroke="#67d7c3" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+  <text x="220" y="255" text-anchor="start" font-size="17" font-weight="600" fill="#ffffff">IMU · 九轴</text>
+  <rect x="218" y="267" width="315" height="60" rx="4" fill="#19253b" stroke="none"/>
+  <path d="M229 297.0L231 298.3L233 299.7L235 301.0L237 302.2L239 303.5L241 304.7L243 305.8L245 306.9L247 307.9L249 308.8L251 309.7L253 310.5L255 311.1L257 311.7L259 312.2L261 312.6L263 312.8L265 313.0L267 313.0L269 312.9L271 312.7L273 312.5L275 312.1L277 311.5L279 310.9L281 310.2L283 309.4L285 308.6L287 307.6L289 306.6L291 305.5L293 304.3L295 303.1L297 301.9L299 300.6L301 299.3L303 297.9L305 296.6L307 295.3L309 294.0L311 292.7L313 291.4L315 290.2L317 289.0L319 287.9L321 286.8L323 285.8L325 284.9L327 284.1L329 283.3L331 282.7L333 282.1L335 281.7L337 281.4L339 281.1L341 281.0L343 281.0L345 281.1L347 281.3L349 281.7L351 282.1L353 282.6L355 283.3L357 284.0L359 284.8L361 285.7L363 286.7L365 287.7L367 288.9L369 290.0L371 291.3L373 292.5L375 293.8L377 295.1L379 296.5L381 297.8L383 299.1L385 300.4L387 301.7L389 303.0L391 304.2L393 305.4L395 306.5L397 307.5L399 308.5L401 309.4L403 310.2L405 310.9L407 311.5L409 312.0L411 312.4L413 312.7L415 312.9L417 313.0L419 313.0L421 312.8L423 312.6L425 312.2L427 311.8L429 311.2L431 310.5L433 309.8L435 308.9L437 308.0L439 307.0L441 305.9L443 304.8L445 303.6L447 302.4L449 301.1L451 299.8L453 298.5L455 297.1L457 295.8L459 294.5L461 293.2L463 291.9L465 290.6L467 289.4L469 288.3L471 287.2L473 286.2L475 285.2L477 284.4L479 283.6L481 282.9L483 282.3L485 281.9L487 281.5L489 281.2L491 281.0L493 281.0L495 281.1L497 281.2L499 281.5L501 281.9L503 282.4L505 283.0L507 283.7L509 284.5L511 285.3L513 286.3L515 287.3L517 288.4L519 289.6L521 290.8L523 292.0" stroke="#ad9cff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+  <circle cx="586" cy="52" r="14" fill="#1e57c6" stroke="none" stroke-width="1"/>
+  <text x="586" y="58" text-anchor="middle" font-size="17" font-weight="700" fill="#ffffff">1</text>
+  <text x="612" y="58" text-anchor="start" font-size="20" font-weight="700" fill="#162940">选连接方式</text>
+  <text x="612" y="86" text-anchor="start" font-size="17" font-weight="500" fill="#415874">左上方选择「USB 有线」</text>
+  <circle cx="586" cy="134" r="14" fill="#1e57c6" stroke="none" stroke-width="1"/>
+  <text x="586" y="140" text-anchor="middle" font-size="17" font-weight="700" fill="#ffffff">2</text>
+  <text x="612" y="140" text-anchor="start" font-size="20" font-weight="700" fill="#162940">扫描并连接</text>
+  <text x="612" y="168" text-anchor="start" font-size="17" font-weight="500" fill="#415874">在设备列表中选中腕带</text>
+  <circle cx="586" cy="216" r="14" fill="#1e57c6" stroke="none" stroke-width="1"/>
+  <text x="586" y="222" text-anchor="middle" font-size="17" font-weight="700" fill="#ffffff">3</text>
+  <text x="612" y="222" text-anchor="start" font-size="20" font-weight="700" fill="#162940">核对两路数据</text>
+  <text x="612" y="250" text-anchor="start" font-size="17" font-weight="500" fill="#415874">看左侧两路样本数是否递增</text>
+  <circle cx="586" cy="298" r="14" fill="#1e57c6" stroke="none" stroke-width="1"/>
+  <text x="586" y="304" text-anchor="middle" font-size="17" font-weight="700" fill="#ffffff">4</text>
+  <text x="612" y="304" text-anchor="start" font-size="20" font-weight="700" fill="#162940">开始录制</text>
+  <text x="612" y="332" text-anchor="start" font-size="17" font-weight="500" fill="#415874">右上角出现计时后再做动作</text>
+  <circle cx="193" cy="120" r="14" fill="#1e57c6" stroke="none" stroke-width="1"/>
+  <text x="193" y="126" text-anchor="middle" font-size="17" font-weight="700" fill="#ffffff">1</text>
+  <circle cx="193" cy="211" r="14" fill="#1e57c6" stroke="none" stroke-width="1"/>
+  <text x="193" y="217" text-anchor="middle" font-size="17" font-weight="700" fill="#ffffff">2</text>
+  <circle cx="193" cy="308" r="14" fill="#1e57c6" stroke="none" stroke-width="1"/>
+  <text x="193" y="314" text-anchor="middle" font-size="17" font-weight="700" fill="#ffffff">3</text>
+  <circle cx="405" cy="87" r="14" fill="#1e57c6" stroke="none" stroke-width="1"/>
+  <text x="405" y="93" text-anchor="middle" font-size="17" font-weight="700" fill="#ffffff">4</text>
+</svg>

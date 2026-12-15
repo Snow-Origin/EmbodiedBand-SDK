@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 224" width="900" height="224" role="img" aria-labelledby="title desc" font-family="Segoe UI, Microsoft YaHei, PingFang SC, Noto Sans CJK SC, sans-serif">
+  <title id="title">按有无设备选择 Python 示例</title>
+  <desc id="desc">无设备时使用回放和离线导出。连接腕带后可列出端口、实时接收、录制或测试重连。</desc>
+  <rect x="1" y="1" width="898" height="222" rx="15" fill="#f5f8fc" stroke="#cbd9e7"/>
+  <rect x="24" y="41" width="145" height="36" rx="7" fill="#efeafe" stroke="none"/>
+  <text x="96.5" y="66" text-anchor="middle" font-size="18" font-weight="700" fill="#6844bc">无设备回放</text>
+  <rect x="24" y="147" width="145" height="36" rx="7" fill="#e5efff" stroke="none"/>
+  <text x="96.5" y="172" text-anchor="middle" font-size="18" font-weight="700" fill="#1e57c6">有腕带直连</text>
+  <path d="M180 59L213 59" stroke="#415874" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+  <path d="M206 54L213 59L206 64" stroke="#415874" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+  <rect x="225" y="20" width="206" height="79" rx="8" fill="#ffffff" stroke="#cbd9e7"/>
+  <text x="328" y="51" text-anchor="middle" font-size="18" font-weight="600" fill="#6844bc" font-family="Consolas, Menlo, monospace">01_replay.py</text>
+  <text x="328" y="79" text-anchor="middle" font-size="17" font-weight="500" fill="#415874">核对样例</text>
+  <rect x="448" y="20" width="206" height="79" rx="8" fill="#ffffff" stroke="#cbd9e7"/>
+  <text x="551" y="51" text-anchor="middle" font-size="18" font-weight="600" fill="#6844bc" font-family="Consolas, Menlo, monospace">03_record.py</text>
+  <text x="551" y="79" text-anchor="middle" font-size="17" font-weight="500" fill="#415874">--replay 导出 CSV</text>
+  <path d="M180 165L213 165" stroke="#415874" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+  <path d="M206 160L213 165L206 170" stroke="#415874" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+  <rect x="225" y="126" width="206" height="79" rx="8" fill="#ffffff" stroke="#cbd9e7"/>
+  <text x="328" y="157" text-anchor="middle" font-size="18" font-weight="600" fill="#1e57c6" font-family="Consolas, Menlo, monospace">02_stream.py</text>
+  <text x="328" y="185" text-anchor="middle" font-size="17" font-weight="500" fill="#415874">列出端口或读数</text>
+  <rect x="448" y="126" width="206" height="79" rx="8" fill="#ffffff" stroke="#cbd9e7"/>
+  <text x="551" y="157" text-anchor="middle" font-size="18" font-weight="600" fill="#1e57c6" font-family="Consolas, Menlo, monospace">03_record.py</text>
+  <text x="551" y="185" text-anchor="middle" font-size="17" font-weight="500" fill="#415874">--port 实时录制</text>
+  <rect x="671" y="126" width="206" height="79" rx="8" fill="#ffffff" stroke="#cbd9e7"/>
+  <text x="774" y="157" text-anchor="middle" font-size="18" font-weight="600" fill="#1e57c6" font-family="Consolas, Menlo, monospace">04_reconnect.py</text>
+  <text x="774" y="185" text-anchor="middle" font-size="17" font-weight="500" fill="#415874">测试断线重连</text>
+  <path d="M23 112L877 112" stroke="#cbd9e7" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+</svg>

@@ -4,6 +4,8 @@
 
 用一根 Type-C 数据线将手环直接连接电脑，查看 16 通道表面肌电（EMG）和九轴运动数据（IMU），或把两路数据保存为 CSV。没有手环也可用合成样例回放。
 
+![XJ002 腕带与电脑通过 USB 直连，黄灯快闪表示等待有线连接](docs/assets/usb-start.svg)
+
 | 你想做什么 | 从这里开始 |
 | --- | --- |
 | 第一次使用 | [快速开始](docs/quick-start.md) · [佩戴指南](docs/sop/wearing.md) · [打开 Viewer](tools/viewer/README.md) |

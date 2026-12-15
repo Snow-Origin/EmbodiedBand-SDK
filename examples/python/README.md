@@ -2,6 +2,8 @@
 
 完成 [SDK 安装](../../sdk/python/README.md) 后，在仓库根目录运行。COM5 为示例，请替换为腕带端口。
 
+![无设备时可回放或离线导出，连接腕带后可实时读数、录制或测试重连](../../docs/assets/examples.svg)
+
 | 命令 | 结果 |
 | --- | --- |
 | `python examples/python/01_replay.py` | 校验合成 EMG、IMU 样本与时间 |
