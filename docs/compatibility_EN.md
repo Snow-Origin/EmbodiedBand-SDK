@@ -1,8 +1,8 @@
 # Compatibility
 
-[简体中文](compatibility.md) · **English**
+**English** · [简体中文](compatibility.md)
 
-[Home](../README_EN.md) · [USB protocol](protocol/usb_EN.md) · [Five protocol paths](protocol/README_EN.md)
+[Home](../README.md) · [USB protocol](protocol/usb_EN.md) · [Five protocol paths](protocol/README.md)
 
 ![Five transports in Viewer, Python and ROS 2](assets/en/paths.svg)
 
@@ -10,9 +10,9 @@ SDK **0.4.8** follows the communication protocol of XJ002 **V1.68** firmware **0
 
 | Configuration | Scope | Evidence |
 | --- | --- | --- |
-| [C / C++ SDK](../sdk/c/README_EN.md) · 0.4.8 | C99, C++11 caller, Linux USB and replay | Linux static/shared builds and simulated USB. Cortex-M4 compile only. Live devices pending |
+| [C / C++ SDK](../sdk/c/README.md) · 0.4.8 | C99, C++11 caller, Linux USB and replay | Linux static/shared builds and simulated USB. Cortex-M4 compile only. Live devices pending |
 | C SDK · radio | Linux UDP example, BLE notification decoder and gateway USB parsing | Manage connections and reordering in the application. Live verification pending |
-| [ROS 2 Jazzy](../ros2/README_EN.md) · Ubuntu 24.04 | Five topics, five transports and replay | Offline CI. Live throughput pending |
+| [ROS 2 Jazzy](../ros2/README.md) · Ubuntu 24.04 | Five topics, five transports and replay | Offline CI. Live throughput pending |
 | Windows, Python 3.12, pySerial 3.5 | Installation, replay, CSV, simulated serial | Offline tests |
 | One USB band | 69-byte status, hand and battery fields | Simulated serial |
 | Python / ROS 2 · Two ordinary Wi-Fi bands | Two STA addresses, shared UDP ports and separate timing and recording | Two-IP loopback tested. Live verification pending. Dual mode accepts USB pairs or Wi-Fi pairs only |
@@ -22,7 +22,7 @@ SDK **0.4.8** follows the communication protocol of XJ002 **V1.68** firmware **0
 | Viewer, Windows, Python 3.12, PySide6 6.8.3 | USB wired, BLE, Wi-Fi UDP and two receiver modes | Offline interface checks |
 | [Dual Viewer](sop/dual-recording_EN.md) | Two USB or two ordinary Wi-Fi UDP links, left/right or A/B recording | Simulated bands and two-IP loopback tested. Hardware pending. |
 | [Firmware](sop/firmware_EN.md), esptool 4.13.0 | V1.68 format 2 `.sofw` for band and dongle | Imported 0.3.7 USB package offline. Simulated writes and readback. |
-| Python / ROS 2 · BLE, Wi-Fi UDP and both receivers | [Wireless connections](../sdk/python/README_EN.md) | Simulated BLE and receivers, UDP loopback. Live tests pending |
+| Python / ROS 2 · BLE, Wi-Fi UDP and both receivers | [Wireless connections](../sdk/python/README.md) | Simulated BLE and receivers, UDP loopback. Live tests pending |
 
 Hardware, SDK and each firmware have separate version numbers. Some builds such as 0.3.6 may start in BLE. Saved settings can also change the boot mode. Check the actual LED pattern.
 

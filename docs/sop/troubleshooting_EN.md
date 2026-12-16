@@ -1,8 +1,8 @@
 # Troubleshooting
 
-[简体中文](troubleshooting.md) · **English**
+**English** · [简体中文](troubleshooting.md)
 
-[Home](../../README_EN.md) · [LED reference](buttons-leds_EN.md)
+[Home](../../README.md) · [LED reference](buttons-leds_EN.md)
 
 ![Check power, serial port, USB connection, fit and recording in order](../assets/en/troubleshooting.svg)
 

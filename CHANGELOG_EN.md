@@ -1,36 +1,36 @@
 # Change history
 
-[简体中文](CHANGELOG.md) · **English**
+**English** · [简体中文](CHANGELOG.md)
 
 ![Viewer live and firmware controls](docs/assets/en/viewer-guide.svg)
 
 ## 0.4.8 · Dual Viewer
 
-- [Dual mode](tools/viewer/README_EN.md) supports two USB bands or two ordinary Wi-Fi UDP bands on one computer. Each panel shows 16 EMG channels, input rate, sample count and sample loss. Single mode retains all five links and defaults to direct USB.
+- [Dual mode](tools/viewer/README.md) supports two USB bands or two ordinary Wi-Fi UDP bands on one computer. Each panel shows 16 EMG channels, input rate, sample count and sample loss. Single mode retains all five links and defaults to direct USB.
 - Choose display and recording scopes independently. Files use reported sides or device A/B when sides match or are unknown. Wi-Fi plots and CSVs handle delayed retransmissions independently.
 - Updated both languages, screenshots and the [recording guide](docs/sop/dual-recording_EN.md). Firmware updates can verify U8 over USB on compatible bands. Physical tests for two-band capture, clock accuracy and flashing are pending.
 
 ## 0.4.7 · Two bands on one computer
 
-- [Python dual recording](docs/sop/dual-recording_EN.md) and [ROS 2 dual launch](ros2/README_EN.md) support two ordinary Wi-Fi bands on one computer. Two USB ports remain the default.
+- [Python dual recording](docs/sop/dual-recording_EN.md) and [ROS 2 dual launch](ros2/README.md) support two ordinary Wi-Fi bands on one computer. Two USB ports remain the default.
 - One UDP listener routes by address. Verify hands before capture and track clocks, gaps and files per band. Use two USB bands or two Wi-Fi bands. Single-band mode retains all five transports.
 
 ## 0.4.6 · Wireless capture
 
 - Python and ROS 2 now support BLE, Wi-Fi UDP, BLE Dongle and ESP-NOW Dongle alongside direct USB. USB remains the default.
-- Added address-based discovery, wireless identity checks, F2/F3 reassembly, ER/BP1 decoding, loss recovery and per-link status. [Connection examples](sdk/python/README_EN.md)
+- Added address-based discovery, wireless identity checks, F2/F3 reassembly, ER/BP1 decoding, loss recovery and per-link status. [Connection examples](sdk/python/README.md)
 
 ## 0.4.5 · Unified SDK bundle
 
-- C/C++, Python and ROS 2 share version 0.4.5 with separate [SDK entry points](sdk/README_EN.md). One ZIP includes the Python wheel and checksums.
+- C/C++, Python and ROS 2 share version 0.4.5 with separate [SDK entry points](sdk/README.md). One ZIP includes the Python wheel and checksums.
 
-- Added [C / C++ SDK](sdk/c/README_EN.md), Linux USB capture and virtual serial testing. Python now exposes serials, full hand codes and optional Q15 recording. Default CSV columns are unchanged.
+- Added [C / C++ SDK](sdk/c/README.md), Linux USB capture and virtual serial testing. Python now exposes serials, full hand codes and optional Q15 recording. Default CSV columns are unchanged.
 
-- Expanded [USB, BLE, Wi-Fi, BLE Dongle and ESP-NOW Dongle protocols](docs/protocol/README_EN.md), shared controls and wire examples. Added wireless hand ID and full code parsing in C.
+- Expanded [USB, BLE, Wi-Fi, BLE Dongle and ESP-NOW Dongle protocols](docs/protocol/README.md), shared controls and wire examples. Added wireless hand ID and full code parsing in C.
 
 ## 0.2.0a2 · ROS 2 preview
 
-- Added the [Jazzy bridge](ros2/README_EN.md), raw blocks, SI topics, status and a dual launch file.
+- Added the [Jazzy bridge](ros2/README.md), raw blocks, SI topics, status and a dual launch file.
 - Added a [candidate electrode map](docs/protocol/electrodes_EN.md) and Python conversions. Existing CSV order is unchanged.
 - Added package checks and [firmware request instructions](docs/release_EN.md). Hardware checks remain pending.
 

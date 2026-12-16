@@ -1,8 +1,8 @@
 # Builds, releases and validation
 
-[简体中文](release.md) · **English**
+**English** · [简体中文](release.md)
 
-[Home](../README_EN.md) · [Changes](../CHANGELOG_EN.md) · [Compatibility](compatibility_EN.md)
+[Home](../README.md) · [Changes](../CHANGELOG_EN.md) · [Compatibility](compatibility_EN.md)
 
 ![Check versions, test offline, verify packages and document hardware results](assets/en/release.svg)
 
@@ -15,7 +15,7 @@ Choose the instructions that match your ZIP. Extract the whole archive before ru
 | [ZK preview source ZIP](https://github.com/Snow-Origin/EmbodiedBand-SDK/archive/refs/heads/ZK.zip) | Run `python -m pip install ./sdk/python`. Source archives contain no prebuilt wheel. |
 | `EmbodiedBand-SDK-0.4.8.zip` from [Releases](https://github.com/Snow-Origin/EmbodiedBand-SDK/releases) when published | Install the included wheel using the commands below. The installation also needs pySerial. |
 
-The preview branch can change. Record the commit and firmware for reproducible results. [SDK index](../sdk/README_EN.md) · [Viewer quick start](quick-start_EN.md)
+The preview branch can change. Record the commit and firmware for reproducible results. [SDK index](../sdk/README.md) · [Viewer quick start](quick-start_EN.md)
 
 ### Install the wheel from the packaged SDK
 

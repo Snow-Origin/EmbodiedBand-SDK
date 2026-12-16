@@ -1,8 +1,8 @@
 # 第一次用 USB 采集
 
-**简体中文** · [English](quick-start_EN.md)
+[English](quick-start_EN.md) · **简体中文**
 
-[首页](../README.md) · [全部文档](README.md) · [按键灯显速查](sop/buttons-leds.md) · [遇到问题](sop/troubleshooting.md)
+[首页](../README_ZH.md) · [全部文档](README_ZH.md) · [按键灯显速查](sop/buttons-leds.md) · [遇到问题](sop/troubleshooting.md)
 
 准备 XJ002 V1.68、支持数据传输的 Type-C 线和装有 Python 3.12 的 Windows 电脑。默认流程不需要接收器、蓝牙配对或 Wi-Fi 配网。
 
@@ -18,7 +18,7 @@ py -3.12 tools/viewer/EMGIMUViewer.py --selftest
 py -3.12 tools/viewer/EMGIMUViewer.py
 ```
 
-前两条用于首次安装和界面自检。安装依赖需要联网，无需提前安装 SDK。以后可直接双击 [EMGIMUViewer.cmd](../tools/viewer/EMGIMUViewer.cmd)。没有手环时，查看[界面预览](../tools/viewer/README.md#采集界面预览)或运行 [SDK 离线样例](../README.md#无设备回放)。
+前两条用于首次安装和界面自检。安装依赖需要联网，无需提前安装 SDK。以后可直接双击 [EMGIMUViewer.cmd](../tools/viewer/EMGIMUViewer.cmd)。没有手环时，查看[界面预览](../tools/viewer/README_ZH.md#采集界面预览)或运行 [SDK 离线样例](../README_ZH.md#无设备回放)。
 
 如需更新腕带或 Dongle，请先阅读[USB 固件烧录指南](sop/firmware.md)。日常采集无需烧录。
 

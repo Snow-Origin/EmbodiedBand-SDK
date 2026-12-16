@@ -1,8 +1,8 @@
 # Native wired USB protocol
 
-[简体中文](usb.md) · **English**
+**English** · [简体中文](usb.md)
 
-[Protocol index](README_EN.md) · [Python decoder](../../sdk/python/src/embodiedband/usb.py) · [Test vectors](../../samples/README_EN.md)
+[Protocol index](README.md) · [Python decoder](../../sdk/python/src/embodiedband/usb.py) · [Test vectors](../../samples/README.md)
 
 Connect the band directly using a USB-C data cable. Open its serial port at 115200, 8N1. Offsets start at zero. Multi-byte fields use little-endian order unless stated otherwise. There is no alignment padding.
 

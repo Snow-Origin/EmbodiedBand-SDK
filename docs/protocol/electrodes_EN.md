@@ -1,8 +1,8 @@
 # Electrodes and physical units
 
-[简体中文](electrodes.md) · **English**
+**English** · [简体中文](electrodes.md)
 
-[Fit](../sop/wearing_EN.md) · [Timing](data-model_EN.md) · [ROS 2](../../ros2/README_EN.md)
+[Fit](../sop/wearing_EN.md) · [Timing](data-model_EN.md) · [ROS 2](../../ros2/README.md)
 
 **Scope**　XJ002 V1.68 with reference firmware 0.3.7. The current Viewer supplies candidate electrode labels and nominal scales. Assembly orientation, continuity, P/N polarity, gain and positive axes on the wearer still need physical checks.
 
@@ -46,7 +46,7 @@ Each XYZ triple follows the device-reported positive axes. Reference firmware al
 
 ## Check against the synthetic sample
 
-Install the [Python SDK](../../sdk/python/README_EN.md) and run from the repository root.
+Install the [Python SDK](../../sdk/python/README.md) and run from the repository root.
 
 ```python
 from embodiedband import Band, v168

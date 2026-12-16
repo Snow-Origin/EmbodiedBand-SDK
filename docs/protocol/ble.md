@@ -1,8 +1,8 @@
 # BLE 直连与分片
 
-**简体中文** · [English](ble_EN.md)
+[English](ble_EN.md) · **简体中文**
 
-[协议索引](README.md) · [共享控制](controls.md) · [接收器](gateway.md)
+[协议索引](README_ZH.md) · [共享控制](controls.md) · [接收器](gateway.md)
 
 ![BLE GATT](../assets/ble.svg)
 

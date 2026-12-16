@@ -1,8 +1,8 @@
 # Choose a connection
 
-[简体中文](connection.md) · **English**
+**English** · [简体中文](connection.md)
 
-[Quick start](../quick-start_EN.md) · [Button](buttons-leds_EN.md) · [Protocols](../protocol/README_EN.md)
+[Quick start](../quick-start_EN.md) · [Button](buttons-leds_EN.md) · [Protocols](../protocol/README.md)
 
 ## Direct USB by default
 
@@ -25,4 +25,4 @@ Single mode offers all five connections. [Dual mode](dual-recording_EN.md) accep
 | Wi-Fi private | A matching ESP-NOW receiver and firmware are installed. This mode is outside the ordinary double-click cycle. |
 | Wi-Fi UDP | Band and computer can reach each other on the LAN. Distinguish live streaming from batch upload. |
 
-[Python](../../sdk/python/README_EN.md) and [ROS 2](../../ros2/README_EN.md) expose the same five transports.
+[Python](../../sdk/python/README.md) and [ROS 2](../../ros2/README.md) expose the same five transports.

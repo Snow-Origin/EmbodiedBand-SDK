@@ -55,12 +55,22 @@ def verify(path, tag, commit):
         for lang in ("", "_EN"):
             require(read(f"CHANGELOG{lang}.md").decode().split("## ", 1)[1].startswith(version + " "),
                     "Wrong latest changelog version")
-            for guide in ("README", "sdk/README", "sdk/c/README", "docs/compatibility", "docs/release"):
+            for guide in ("docs/compatibility", "docs/release"):
                 require(version in read(guide + lang + ".md").decode(), "Wrong guide version: " + guide)
-            for guide in ("ros2/README", "sdk/python/README", "docs/protocol/README",
-                          "docs/protocol/usb", "docs/protocol/wifi", "docs/protocol/ble",
+            for guide in ("docs/protocol/usb", "docs/protocol/wifi", "docs/protocol/ble",
                           "docs/protocol/gateway", "docs/protocol/electrodes", "docs/protocol/controls"):
                 bundle.getinfo(f"{root}/{guide}{lang}.md")
+        for folder in ("", "docs/", "docs/protocol/", "examples/python/", "ros2/", "samples/",
+                       "sdk/", "sdk/c/", "sdk/python/", "tools/viewer/"):
+            for name, switch in (("README.md", "**English** · [简体中文](README_ZH.md)"),
+                                 ("README_ZH.md", "[English](README.md) · **简体中文**")):
+                page = read(folder + name).decode()
+                require(switch in page, "Wrong language switch: " + folder + name)
+                if folder in ("", "sdk/", "sdk/c/"):
+                    require(version in page, "Wrong guide version: " + folder + name)
+                if not folder:
+                    require("](docs/assets/wearing.png)" in page, "Missing product image: " + name)
+        bundle.getinfo(f"{root}/docs/assets/wearing.png")
         for file in ("sdk/c/examples/replay.c", "sdk/c/examples/linux_capture.c",
                      "sdk/c/src/v168.c", "sdk/c/tests/vectors.h", "samples/session-01.hex",
                      "samples/protocol.json", "samples/check_protocol.py", "tools/viewer/EMGIMUViewer.py"):

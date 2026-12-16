@@ -1,8 +1,8 @@
 # USB gateways · BLE and ESP-NOW
 
-[简体中文](gateway.md) · **English**
+**English** · [简体中文](gateway.md)
 
-[Protocols](README_EN.md) · [USB headers](usb_EN.md) · [Controls and maintenance](controls_EN.md)
+[Protocols](README.md) · [USB headers](usb_EN.md) · [Controls and maintenance](controls_EN.md)
 
 ![BLE / ESP-NOW](../assets/en/gateway.svg)
 

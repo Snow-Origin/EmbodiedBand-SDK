@@ -1,6 +1,6 @@
 # CSV files and quality reports
 
-[简体中文](data-files.md) · **English**
+**English** · [简体中文](data-files.md)
 
 [EMG sample](../samples/emg.csv) · [IMU sample](../samples/imu.csv) · [Time and units](protocol/data-model_EN.md) · [Electrode map and units](protocol/electrodes_EN.md)
 

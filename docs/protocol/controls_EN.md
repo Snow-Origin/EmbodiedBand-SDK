@@ -1,8 +1,8 @@
 # Shared data formats and commands
 
-[简体中文](controls.md) · **English**
+**English** · [简体中文](controls.md)
 
-[Protocols](README_EN.md) · [USB](usb_EN.md) · [BLE](ble_EN.md) · [Wi-Fi](wifi_EN.md) · [Dongle](gateway_EN.md) · [Wire examples](../../samples/protocol.json)
+[Protocols](README.md) · [USB](usb_EN.md) · [BLE](ble_EN.md) · [Wi-Fi](wifi_EN.md) · [Dongle](gateway_EN.md) · [Wire examples](../../samples/protocol.json)
 
 These are XJ002 V1.68 application payloads. Check capabilities, session and destination first. Integers are little-endian unless specified. Command bytes are hexadecimal, streams and ports decimal. T is a nonzero u32 request ID. Match session, source, opcode, length and T before consuming a reply. Configuration, diagnostics and maintenance are optional during acquisition.
 

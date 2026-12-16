@@ -1,8 +1,8 @@
 # Wi-Fi live and batch capture
 
-[简体中文](wifi.md) · **English**
+**English** · [简体中文](wifi.md)
 
-[Protocols](README_EN.md) · [Shared controls](controls_EN.md) · [Gateways](gateway_EN.md)
+[Protocols](README.md) · [Shared controls](controls_EN.md) · [Gateways](gateway_EN.md)
 
 ![Wi-Fi UDP](../assets/en/wifi.svg)
 

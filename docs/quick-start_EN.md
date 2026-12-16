@@ -1,8 +1,8 @@
 # Your first USB recording
 
-[简体中文](quick-start.md) · **English**
+**English** · [简体中文](quick-start.md)
 
-[Home](../README_EN.md) · [Documentation](README_EN.md) · [Button and LED reference](sop/buttons-leds_EN.md) · [Troubleshooting](sop/troubleshooting_EN.md)
+[Home](../README.md) · [Documentation](README.md) · [Button and LED reference](sop/buttons-leds_EN.md) · [Troubleshooting](sop/troubleshooting_EN.md)
 
 Use an XJ002 V1.68 band, a USB-C **data** cable and a Windows computer with Python 3.12. Direct USB needs no receiver, pairing or Wi-Fi.
 
@@ -18,7 +18,7 @@ py -3.12 tools/viewer/EMGIMUViewer.py --lang en --selftest
 py -3.12 tools/viewer/EMGIMUViewer.py --lang en
 ```
 
-The first two commands install and test the Viewer. Installation requires internet access. You can skip the SDK. For later sessions, double-click [the English launcher](../tools/viewer/EMGIMUViewer_EN.cmd). Without a band, see the [Viewer screenshots](../tools/viewer/README_EN.md#preview) or [offline examples](../README_EN.md#replay-data-without-a-band). Only use the [firmware guide](sop/firmware_EN.md) if you need an update.
+The first two commands install and test the Viewer. Installation requires internet access. You can skip the SDK. For later sessions, double-click [the English launcher](../tools/viewer/EMGIMUViewer_EN.cmd). Without a band, see the [Viewer screenshots](../tools/viewer/README.md#preview) or [offline examples](../README.md#replay-data-without-a-band). Only use the [firmware guide](sop/firmware_EN.md) if you need an update.
 
 ## 2. Connect and power on
 

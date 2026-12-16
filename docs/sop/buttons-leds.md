@@ -1,6 +1,6 @@
 # 按键、指示灯和振动速查
 
-**简体中文** · [English](buttons-leds_EN.md)
+[English](buttons-leds_EN.md) · **简体中文**
 
 [快速开始](../quick-start.md) · [连接模式](connection.md) · [充电](charging.md)
 

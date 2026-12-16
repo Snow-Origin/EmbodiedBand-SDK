@@ -1,6 +1,6 @@
 # Data and time
 
-[简体中文](data-model.md) · **English**
+**English** · [简体中文](data-model.md)
 
 [USB format](usb_EN.md) · [CSV columns](../data-files_EN.md) · [Electrode map and units](electrodes_EN.md)
 
@@ -14,6 +14,6 @@
 
 ![EMG and IMU samples intersect at 102500 microseconds](../assets/en/sample-time.svg)
 
-In the [sample files](../../samples/README_EN.md), 102500 µs corresponds to the sixth EMG point and third IMU point. Match by sample time within the device, even when the row numbers differ.
+In the [sample files](../../samples/README.md), 102500 µs corresponds to the sixth EMG point and third IMU point. Match by sample time within the device, even when the row numbers differ.
 
 Separate bands have independent counters. [USB synchronization](usb_EN.md) estimates `host_time_us` on the same host timeline. Check [valid intervals](../sop/dual-recording_EN.md) before matching bands. Magnetic freshness still depends on the magnetic timestamp and flags.

@@ -1,8 +1,8 @@
 # 普通 Wi-Fi 实时与间歇上传
 
-**简体中文** · [English](wifi_EN.md)
+[English](wifi_EN.md) · **简体中文**
 
-[协议索引](README.md) · [共享控制](controls.md) · [专用网关](gateway.md)
+[协议索引](README_ZH.md) · [共享控制](controls.md) · [专用网关](gateway.md)
 
 ![Wi-Fi UDP](../assets/wifi.svg)
 

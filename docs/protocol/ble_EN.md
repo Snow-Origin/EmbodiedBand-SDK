@@ -1,8 +1,8 @@
 # Direct BLE and fragmentation
 
-[简体中文](ble.md) · **English**
+**English** · [简体中文](ble.md)
 
-[Protocols](README_EN.md) · [Shared controls](controls_EN.md) · [Gateways](gateway_EN.md)
+[Protocols](README.md) · [Shared controls](controls_EN.md) · [Gateways](gateway_EN.md)
 
 ![BLE GATT](../assets/en/ble.svg)
 

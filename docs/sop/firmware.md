@@ -1,8 +1,8 @@
 # 通过 USB 烧录腕带或 Dongle
 
-**简体中文** · [English](firmware_EN.md)
+[English](firmware_EN.md) · **简体中文**
 
-[首页](../../README.md) · [安装 Viewer](../../tools/viewer/README.md) · [兼容范围](../compatibility.md) · [申请固件](https://github.com/Snow-Origin/EmbodiedBand-SDK/issues/new?title=XJ002+%E5%9B%BA%E4%BB%B6%E7%94%B3%E8%AF%B7&body=%E8%AE%BE%E5%A4%87%EF%BC%88%E8%85%95%E5%B8%A6%E6%88%96%E6%8E%A5%E6%94%B6%E5%99%A8%EF%BC%89%0A%E7%A1%AC%E4%BB%B6%E7%89%88%E6%9C%AC%0A%E5%BD%93%E5%89%8D%E5%9B%BA%E4%BB%B6%0A%E7%9B%AE%E6%A0%87%E7%89%88%E6%9C%AC%E6%88%96%E7%94%A8%E9%80%94%0A%E8%AF%B7%E5%8B%BF%E5%A1%AB%E5%86%99%E8%AE%BE%E5%A4%87%E5%9C%B0%E5%9D%80%E3%80%81%E5%BA%8F%E5%88%97%E5%8F%B7%E3%80%81%E5%8E%9F%E5%A7%8B%E6%97%A5%E5%BF%97%E6%88%96%E4%B8%AA%E4%BA%BA%E8%81%94%E7%B3%BB%E6%96%B9%E5%BC%8F%E3%80%82)
+[首页](../../README_ZH.md) · [安装 Viewer](../../tools/viewer/README_ZH.md) · [兼容范围](../compatibility.md) · [申请固件](https://github.com/Snow-Origin/EmbodiedBand-SDK/issues/new?title=XJ002+%E5%9B%BA%E4%BB%B6%E7%94%B3%E8%AF%B7&body=%E8%AE%BE%E5%A4%87%EF%BC%88%E8%85%95%E5%B8%A6%E6%88%96%E6%8E%A5%E6%94%B6%E5%99%A8%EF%BC%89%0A%E7%A1%AC%E4%BB%B6%E7%89%88%E6%9C%AC%0A%E5%BD%93%E5%89%8D%E5%9B%BA%E4%BB%B6%0A%E7%9B%AE%E6%A0%87%E7%89%88%E6%9C%AC%E6%88%96%E7%94%A8%E9%80%94%0A%E8%AF%B7%E5%8B%BF%E5%A1%AB%E5%86%99%E8%AE%BE%E5%A4%87%E5%9C%B0%E5%9D%80%E3%80%81%E5%BA%8F%E5%88%97%E5%8F%B7%E3%80%81%E5%8E%9F%E5%A7%8B%E6%97%A5%E5%BF%97%E6%88%96%E4%B8%AA%E4%BA%BA%E8%81%94%E7%B3%BB%E6%96%B9%E5%BC%8F%E3%80%82)
 
 日常采集无需烧录。更新前请从产品支持渠道获取适配目标设备的 XJ002 V1.68 格式 2 `.sofw` 文件，并核对发布版本。仓库不附带固件。页面中的「固件包已校验」表示通过文件检查，仍需确认文件来源。
 

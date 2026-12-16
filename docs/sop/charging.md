@@ -1,6 +1,6 @@
 # 充电、低电和关机
 
-**简体中文** · [English](charging_EN.md)
+[English](charging_EN.md) · **简体中文**
 
 [灯显速查](buttons-leds.md) · [保存文件](recording.md)
 

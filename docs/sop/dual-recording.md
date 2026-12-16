@@ -1,8 +1,8 @@
 # 左右腕带同时录制
 
-**简体中文** · [English](dual-recording_EN.md)
+[English](dual-recording_EN.md) · **简体中文**
 
-[Python SDK](../../sdk/python/README.md) · [设备佩戴](wearing.md) · [数据文件](../data-files.md)
+[Python SDK](../../sdk/python/README_ZH.md) · [设备佩戴](wearing.md) · [数据文件](../data-files.md)
 
 ![两台腕带分别核对设备身份、独立采集和同步，左右按目录保存](../assets/dual-recording.svg)
 
@@ -10,7 +10,7 @@
 
 ## Viewer 双手录制
 
-1. [启动 Viewer](../../tools/viewer/README.md)，断开已有连接后选「双手模式」。两只腕带均用 USB 直连，或均用普通 Wi-Fi 接到电脑所在局域网。无线连接前请分别完成配网。
+1. [启动 Viewer](../../tools/viewer/README_ZH.md)，断开已有连接后选「双手模式」。两只腕带均用 USB 直连，或均用普通 Wi-Fi 接到电脑所在局域网。无线连接前请分别完成配网。
 2. 选择「USB 有线」或「Wi-Fi UDP」，点击「扫描」。核对 A、B 两个设备栏中的地址，选择不同腕带后点「连接两只」。若腕带在间歇上传，先切到实时。
 3. 两只腕带均收到 EMG、IMU 并确认原厂 MAC 不同后才可录制。左手 ID 3、右手 ID 4，按回读结果排列。设备 A、B 只表示选择栏，不能用它推断手别。
 4. 在计时器旁选择「录制范围」，点击「开始录制」。可以同时录两只或只录其中一只。切换「肌电显示」不会改变录制范围。停止后检查文件，再点击「全部断开」。
@@ -44,7 +44,7 @@ python examples/python/06_dual.py --transport wifi --address 020000000001 --addr
 
 一个接收进程共用 UDP 3399、3333、3334、3340 和控制应答端口，按各自来源分流。不要在另一终端同时启动第二个采集进程。两边独立维护续租、补发、对时和缺口统计。单侧停流后另一侧继续录制，检查报告里的 `error` 与 `complete`。地址归属冲突时停止接收，防止串手。
 
-[ROS 2 双手启动](../../ros2/README.md) 使用同一组端口，需显式填写左右腕带对应地址。
+[ROS 2 双手启动](../../ros2/README_ZH.md) 使用同一组端口，需显式填写左右腕带对应地址。
 
 ### USB 直连 · 默认
 

@@ -1,8 +1,8 @@
 # Record left and right bands together
 
-[简体中文](dual-recording.md) · **English**
+**English** · [简体中文](dual-recording.md)
 
-[SDK](../../sdk/python/README_EN.md) · [Fit](wearing_EN.md) · [Data files](../data-files_EN.md)
+[SDK](../../sdk/python/README.md) · [Fit](wearing_EN.md) · [Data files](../data-files_EN.md)
 
 ![Each band has an independent identity, stream and files. Both use a common host clock.](../assets/en/dual-recording.svg)
 
@@ -10,7 +10,7 @@ Dual mode accepts **two direct USB connections** (default) or **two ordinary Wi-
 
 ## Dual recording in the Viewer
 
-1. [Launch the Viewer](../../tools/viewer/README_EN.md), disconnect any session and select **Dual**. Connect both bands directly by USB or provision each for standard Wi-Fi on the same LAN as the computer.
+1. [Launch the Viewer](../../tools/viewer/README.md), disconnect any session and select **Dual**. Connect both bands directly by USB or provision each for standard Wi-Fi on the same LAN as the computer.
 2. Choose **USB wired** or **Wi-Fi UDP**, then **Scan**. Check the addresses in A and B, select two different bands and click **Connect both**. Switch any band using batch upload to live mode.
 3. Recording requires EMG and IMU from both devices and distinct verified factory MAC addresses. Left (ID 3) and right (ID 4) follow device reports. A and B identify the selection slots only.
 4. Select both or one device next to the timer, then click **Record**. Changing **EMG view** leaves the recording scope unchanged. Stop, check the files and click **Disconnect both**.
@@ -44,7 +44,7 @@ python examples/python/06_dual.py --transport wifi --address 020000000001 --addr
 
 One process shares UDP 3399, 3333, 3334, 3340 and the control reply socket, routing traffic by source. Run a single capture process. Lease renewal, retransmission, clock mapping and gap counts are independent. A stalled side leaves the other running. Check `error` and `complete` in the report. Address conflicts stop reception to prevent misrouting.
 
-[ROS 2 dual launch](../../ros2/README_EN.md) uses the same ports and requires explicit addresses for the left and right bands.
+[ROS 2 dual launch](../../ros2/README.md) uses the same ports and requires explicit addresses for the left and right bands.
 
 ### Direct USB · Default
 

@@ -1,6 +1,6 @@
 # Button, LEDs and vibration
 
-[简体中文](buttons-leds.md) · **English**
+**English** · [简体中文](buttons-leds.md)
 
 [Quick start](../quick-start_EN.md) · [Connections](connection_EN.md) · [Charging](charging_EN.md)
 

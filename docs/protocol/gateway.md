@@ -1,8 +1,8 @@
 # USB 接收器 · BLE 与 ESP-NOW
 
-**简体中文** · [English](gateway_EN.md)
+[English](gateway_EN.md) · **简体中文**
 
-[协议索引](README.md) · [USB 帧头](usb.md) · [控制和维护](controls.md)
+[协议索引](README_ZH.md) · [USB 帧头](usb.md) · [控制和维护](controls.md)
 
 ![BLE / ESP-NOW](../assets/gateway.svg)
 

@@ -1,6 +1,6 @@
 # Charging, low battery and shutdown
 
-[简体中文](charging.md) · **English**
+**English** · [简体中文](charging.md)
 
 [LED reference](buttons-leds_EN.md) · [Save files](recording_EN.md)
 
