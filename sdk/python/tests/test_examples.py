@@ -132,19 +132,25 @@ class PublicFiles(unittest.TestCase):
                     self.assertTrue(target.is_relative_to(ROOT) and target.exists(), (doc, link))
 
     def test_english_guides(self):
+        def is_english(path):
+            return path.name == "README.md" or path.stem.endswith("_EN")
+
         for doc in ROOT.rglob("*.md"):
             if any(p.startswith(".") for p in doc.relative_to(ROOT).parts[:-1]):
                 continue
-            if doc.stem.endswith("_EN"):
+            if doc.name in ("README.md", "README_ZH.md"):
+                english, chinese = "README.md", "README_ZH.md"
+            else:
+                chinese = doc.stem.removesuffix("_EN") + ".md"
+                english = doc.stem.removesuffix("_EN") + "_EN.md"
+            body = doc.read_text(encoding="utf-8")
+            switch = (f"**English** · [简体中文]({chinese})" if is_english(doc)
+                      else f"[English]({english}) · **简体中文**")
+            self.assertIn(switch, body, doc)
+            for target in re.findall(r"\]\(([^):#]+\.md)(?:#[^)]*)?\)", body.replace(switch, "", 1)):
+                self.assertEqual(is_english(Path(target)), is_english(doc), (doc, target))
+            if not is_english(doc):
                 continue
-            english = doc.with_name(doc.stem + "_EN.md")
-            self.assertTrue(english.exists(), doc)
-            self.assertIn(f"({english.name})", doc.read_text(encoding="utf-8"))
-            body = english.read_text(encoding="utf-8")
-            self.assertIn(f"({doc.name})", body)
-            for target in re.findall(r"\]\(([^):]+\.md)\)", body):
-                if target != doc.name:
-                    self.assertTrue(target.endswith("_EN.md"), (english, target))
             for image in re.findall(r"!\[.*?\]\(([^)]+)\)", body):
                 if not image.endswith("wearing.png"):
                     self.assertIn("assets/en/", image)
