@@ -2,7 +2,7 @@
 
 **简体中文** · [English](README_EN.md)
 
-[快速开始](../../docs/quick-start.md) · [连接方式](../../docs/sop/connection.md) · [录制和导出](../../docs/sop/recording.md)
+[全部文档](../../docs/README.md) · [快速开始](../../docs/quick-start.md) · [连接方式](../../docs/sop/connection.md) · [录制和导出](../../docs/sop/recording.md)
 
 XJ002 V1.68 的 Qt Quick 上位机提供「单手模式」「双手模式」和「固件烧录」三个入口。采集默认选择「USB 有线」。公开版不包含产测工站、擦除序列号或写入左右手标识的功能。
 

@@ -2,6 +2,8 @@
 
 **简体中文** · [English](README_EN.md)
 
+[SDK 总览](../README.md) · [全部文档](../../docs/README.md) · [C 接口头文件](include/wrist_sdk.h) · [测试样本](../../samples/README.md)
+
 基于 wrist-c-sdk 0.4.4 的本地适配版。C99 接收库可以从 C++ 调用。默认使用腕带 USB 直连。示例不烧录、不写入身份、不切换无线模式。
 
 ## 1 · 编译与回放

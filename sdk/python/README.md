@@ -2,9 +2,18 @@
 
 **简体中文** · [English](README_EN.md)
 
-[快速开始](../../docs/quick-start.md) · [示例程序](../../examples/python/README.md) · [USB 协议](../../docs/protocol/usb.md) · [电极对照与单位换算](../../docs/protocol/electrodes.md) · [ROS 2 SDK](../../ros2/README.md)
+[全部文档](../../docs/README.md) · [SDK 总览](../README.md) · [示例程序](../../examples/python/README.md) · [通信协议](../../docs/protocol/README.md) · [电极与单位](../../docs/protocol/electrodes.md) · [ROS 2](../../ros2/README.md)
 
-在仓库根目录运行 `python -m pip install ./sdk/python`。使用 Python 3.10+ 和 pySerial 3.5。SDK 无需图形界面。
+## 安装与自检
+
+使用 Python 3.10+，无需安装 Viewer。解压[源码 ZIP](https://github.com/Snow-Origin/EmbodiedBand-SDK/archive/refs/heads/ZK.zip)，在包含 `sdk` 和 `examples` 的根目录运行。安装命令会自动获取 pySerial。
+
+```shell
+python -m pip install ./sdk/python
+python examples/python/01_replay.py
+```
+
+看到 `EMG 16 / IMU 10 samples OK` 后即可运行下面的 Python 代码。回放使用合成数据，实时采集默认 USB 直连，也可选用[无线和接收器](#五种实时连接)。
 
 ![Band.replay 和 Band.connect 共用 band.stream 迭代接口，可按数据类型将采样块写入两份 CSV](../../docs/assets/sdk.svg)
 
@@ -16,6 +25,35 @@ from embodiedband import Band
 with Band.replay("samples/session-01.hex") as band:
     for block in band.stream():
         print(block.kind, block.seq, block.device_time_us[0], block.values[0])
+```
+
+## USB 直连
+
+打开串口前请先断开 Viewer。要运行现成脚本，请看[USB 示例](../../examples/python/README.md#单腕带采集)。
+
+### 查询已开机的腕带
+
+```python
+from embodiedband import discover
+
+for info in discover():
+    print(info.port, info.hand, info.firmware, info.battery_mv, info.battery_percent)
+```
+
+`ports()` 仅读取系统串口列表。`discover()` 主动查询 USB 标识为 `303A:1001` 的候选端口，要求收到同源诊断与 69 字节状态回包。若连接了其他同标识设备，请显式使用 `discover(["COM5"])`。查询可能启动短时数据传输，不切换模式、不修改身份。占用或无响应的端口会产生警告。
+
+### 录制单台设备
+
+先执行 `python examples/python/02_stream.py` 列出系统串口。对比插拔前后的列表，关闭占用端口的程序，再把下方示例的 COM5 换成目标端口。
+
+```python
+from embodiedband import Band, Recorder
+
+with Band.connect(transport="usb", port="COM5") as band:
+    with Recorder("recordings/first-run") as rec:
+        for block in band.stream(sensors=("emg", "imu"), seconds=10):
+            rec.write(block)
+    print(rec.counts, rec.gaps, band.rejected, band.health())
 ```
 
 ## 五种实时连接
@@ -71,44 +109,19 @@ report = record_pair(*bands, "recordings/pair-001", seconds=30)
 print(report["complete"], report["synchronized"], report["overlap_us"])
 ```
 
-自定义实时处理时使用 `with open_pair(*bands) as devices`。`devices['left']` 与 `devices['right']` 分别返回 `(band, info)`。两路需并发消费，共用一组监听端口，分别调用 `band.stream(sync=True)`。
+自定义实时处理时，先运行 `from embodiedband import open_pair`，再使用 `with open_pair(*bands) as devices`。`devices['left']` 与 `devices['right']` 分别返回 `(band, info)`。两路需并发消费，共用一组监听端口，分别调用 `band.stream(sync=True)`。
 
-## 使用 USB
-
-### 查询已开机的腕带
-
-```python
-from embodiedband import discover
-
-for info in discover():
-    print(info.port, info.hand, info.firmware, info.battery_mv, info.battery_percent)
-```
-
-`ports()` 仅读取系统串口列表。`discover()` 主动查询 USB 标识为 `303A:1001` 的候选端口，要求收到同源诊断与 69 字节状态回包。若连接了其他同标识设备，请显式使用 `discover(["COM5"])`。查询可能启动短时数据传输，不切换模式、不修改身份。占用或无响应的端口会产生警告。
-
-### 录制单台设备
-
-先执行 `python examples/python/02_stream.py` 列出系统串口。对比插拔前后的列表，关闭占用端口的程序，再把下方示例的 COM5 换成目标端口。
-
-```python
-from embodiedband import Band, Recorder
-
-with Band.connect(transport="usb", port="COM5") as band:
-    with Recorder("recordings/first-run") as rec:
-        for block in band.stream(sensors=("emg", "imu"), seconds=10):
-            rec.write(block)
-    print(rec.counts, rec.gaps, band.rejected)
-```
+## 接口速查
 
 | 接口 | 行为 |
 | --- | --- |
-| `discover(candidates=None)` | 返回已核验的 DeviceInfo 列表，含 port、device_id、hand、firmware、battery_mv、battery_percent、vbus、emg_ready 和 imu_ready。缺少电量百分比时返回 None |
+| `discover(candidates=None, *, transport="usb", timeout=4)` | 返回已核验的 DeviceInfo 列表，含 port、device_id、hand、firmware、battery_mv、battery_percent、vbus、emg_ready 和 imu_ready。缺少电量百分比时返回 None |
 | `info.sn / hand_id / hand_code / hand_code_stored` | 数字 SN 保留前导零。旧回包只有 ID 时 hand_code 为 None。存储标志说明完整码是否由设备持久保存 |
 | `band.query_info()` | 建立连接且尚未开始采集时查询。查询期间的样本不进入录制 |
 | `band.health()` | 获取当前或最近一次采集的[质量报告](../../docs/data-files.md)，分路记录样本率、停更、异常、肌电 RMS 等 |
 | `record_pair(left, right, directory, seconds=10)` | 两只 USB 或两只普通 Wi-Fi 腕带的 DeviceInfo，按[双腕带指南](../../docs/sop/dual-recording.md)录制。目录须为新目录 |
 | `ports()` | 列出串口名称，不发送探测帧。结果可能包含其他设备 |
-| `Band.connect(port=..., expected_id=...)` | 进入上下文时探测并认领。可选 expected_id 为上次连接的 `band.device_id`，用于重连核对 |
+| `Band.connect(port=..., transport="usb", address=..., expected_id=...)` | 进入上下文时探测并认领。可选 expected_id 为上次连接的 `band.device_id`，用于重连核对 |
 | `Band.replay(path)` | 读取十六进制样本，按文件顺序一次性输出。每次回放创建新会话 |
 | `band.stream(sensors=..., seconds=..., stop=..., sync=False)` | 迭代采样块。实时模式可设置秒数或线程 Event。筛选信号在主机侧完成。开启 sync 后，block.host_time_us 在有效同步时提供对齐时间元组，否则为空 |
 | `block.kind / seq / values` | emg 或 imu、块首序号、每点一行的整数元组。EMG 为 16 列，IMU 为 9 列 |

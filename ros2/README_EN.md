@@ -2,7 +2,7 @@
 
 [简体中文](README.md) · **English**
 
-[Home](../README_EN.md) · [Electrodes and units](../docs/protocol/electrodes_EN.md) · [Timing](../docs/protocol/data-model_EN.md)
+[Home](../README_EN.md) · [SDK index](../sdk/README_EN.md) · [Documentation](../docs/README_EN.md) · [Electrodes and units](../docs/protocol/electrodes_EN.md) · [Timing](../docs/protocol/data-model_EN.md)
 
 ![Five topics per live device or replay file](../docs/assets/en/ros2.svg)
 

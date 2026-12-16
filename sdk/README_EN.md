@@ -2,19 +2,19 @@
 
 [简体中文](README.md) · **English**
 
-Use a direct USB data cable with XJ002 V1.68. Extract the whole bundle to preserve the shared sample paths.
+[Home](../README_EN.md) · [Documentation](../docs/README_EN.md) · [Compatibility](../docs/compatibility_EN.md)
 
-| Guide | Directory | Use case |
+Extract the entire ZIP so all examples can read `samples/session-01.hex`. No code required? [Start the Viewer](../docs/quick-start_EN.md).
+
+| Guide | Environment and working directory | First result without hardware |
 | --- | --- | --- |
-| [C / C++](c/README_EN.md) | `sdk/c/` | C99 library, CMake, Linux capture and cross-compilation |
-| [Python](python/README_EN.md) | `sdk/python/` | Discovery, single and dual capture, CSV and signal checks |
-| [ROS 2 Jazzy](../ros2/README_EN.md) | `ros2/` | Topics, dual launch and rosbag2 recording and playback |
+| [Python](python/README_EN.md) | Python 3.10+, repository root | Run [example 01](../examples/python/README_EN.md#without-a-band) and look for `EMG 16 / IMU 10 samples OK`. |
+| [C / C++](c/README_EN.md) | CMake and a C99 compiler, `sdk/c/`. C++ can call the C API. | `wrist_replay` prints sample values and counts for both streams. |
+| [ROS 2 Jazzy](../ros2/README_EN.md) | Ubuntu 24.04 with colcon, repository root | Subscribe before replay. The first EMG block has `first_seq=100`. |
 
-Try the [offline examples](../examples/python/README_EN.md) without a device. For the graphical interface see the [Viewer guide](../tools/viewer/README_EN.md).
+## Choose a connection
 
-![USB](../docs/assets/en/usb-session.svg)
+- [Python](python/README_EN.md#five-live-transports) and [ROS 2](../ros2/README_EN.md) use the same five transport names. Direct USB is the default. For two bands use [dual USB or dual Wi-Fi UDP](../docs/sop/dual-recording_EN.md).
+- The [C SDK](c/README_EN.md) includes Linux USB and UDP examples. Applications manage BLE connections and receiver sessions. [Check protocol coverage](../docs/protocol/README_EN.md).
 
-
-[Python](python/README_EN.md) and [ROS 2](../ros2/README_EN.md) use the same transport values. The default is usb.
-
-![transport](../docs/assets/en/paths.svg)
+![Connections and transport parameters](../docs/assets/en/paths.svg)

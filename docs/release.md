@@ -8,7 +8,16 @@
 
 ## 下载和安装
 
-完整 SDK 只交付一个文件 `EmbodiedBand-SDK-0.4.8.zip`。解压后从 [SDK 总览](../sdk/README.md) 或 [Viewer 快速开始](quick-start.md) 进入。发布包内已包含 Python 安装包，安装时仍需 pySerial。Git 分支源码下载不含构建后的 wheel。
+先确认下载的是哪一种 ZIP。完整解压后，在包含 `sdk` 和 `examples` 的目录执行命令。
+
+| 下载内容 | Python SDK 安装方式 |
+| --- | --- |
+| [ZK 预览版源码 ZIP](https://github.com/Snow-Origin/EmbodiedBand-SDK/archive/refs/heads/ZK.zip) | 运行 `python -m pip install ./sdk/python`。分支源码不含预构建的 wheel。 |
+| 完整包 `EmbodiedBand-SDK-0.4.8.zip`，发布后可在 [Releases](https://github.com/Snow-Origin/EmbodiedBand-SDK/releases) 获取 | 使用下方命令安装包内的 wheel，安装时还需 pySerial。 |
+
+预览分支会随提交变化。需要复现实验时请记录提交号和固件版本。[SDK 总览](../sdk/README.md) · [Viewer 快速开始](quick-start.md)
+
+### 从完整包安装 wheel
 
 ```powershell
 python -m pip install ./sdk/python/dist/embodiedband-0.4.8-py3-none-any.whl

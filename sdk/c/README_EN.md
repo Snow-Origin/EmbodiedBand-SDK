@@ -2,6 +2,8 @@
 
 [简体中文](README.md) · **English**
 
+[SDK index](../README_EN.md) · [Documentation](../../docs/README_EN.md) · [C API](include/wrist_sdk.h) · [Sample files](../../samples/README_EN.md)
+
 Local adaptation of wrist-c-sdk 0.4.4. The C99 receiver exposes a C++ compatible API. Use direct USB. The example does not flash, provision a device or switch radio modes.
 
 ## 1 · Build and replay

@@ -1,54 +1,54 @@
 # Snow Origin EmbodiedBand SDK
 
-[简体中文](README.md) · **English**
+[简体中文](README.md) · **English**　｜　[Download ZK source ZIP](https://github.com/Snow-Origin/EmbodiedBand-SDK/archive/refs/heads/ZK.zip) · [SDK index](sdk/README_EN.md) · [Documentation](docs/README_EN.md) · [Troubleshooting](docs/sop/troubleshooting_EN.md)
 
-**XJ002 V1.68 · Direct USB · SDK 0.4.8 preview**
+Capture **16 channels of surface EMG and nine axes of IMU data** from the XJ002 wristband. View signals and record CSV files in the Viewer, or stream data into your application or robot.
 
-[Releases](https://github.com/Snow-Origin/EmbodiedBand-SDK/releases) · [SDK index](sdk/README_EN.md) · [Compatibility](docs/compatibility_EN.md) · [Builds and releases](docs/release_EN.md)
+> XJ002 V1.68 · SDK 0.4.8 preview. Hardware compatibility and dual-band timing accuracy are pending validation. [Check compatibility](docs/compatibility_EN.md)
 
-Connect the band to your computer with a USB-C data cable to inspect 16 channels of surface electromyography (EMG) and nine axes of motion data (IMU). Record both streams as CSV files or use the synthetic examples without a device.
+![Illustration of the XJ002 on the forearm. Follow the markings on your band for orientation.](docs/assets/wearing.png)
 
-![Direct USB connection and power-on sequence](docs/assets/en/usb-start.svg)
+## Start here
 
-| Task | Guide |
-| --- | --- |
-| Set up a band | [Quick start](docs/quick-start_EN.md) · [Fit and signal checks](docs/sop/wearing_EN.md) · [Viewer](tools/viewer/README_EN.md) |
-| Understand feedback | [Button, LEDs and vibration](docs/sop/buttons-leds_EN.md) · [Charging and shutdown](docs/sop/charging_EN.md) |
-| Capture data | [Connections](docs/sop/connection_EN.md) · [Recording](docs/sop/recording_EN.md) · [CSV fields and quality reports](docs/data-files_EN.md) |
-| Update a band or receiver | [USB firmware guide](docs/sop/firmware_EN.md) · [Firmware screen](docs/assets/en/viewer-flash.png) |
-| Write an application | [C / C++ SDK](sdk/c/README_EN.md) · [Python SDK](sdk/python/README_EN.md) · [Seven examples](examples/python/README_EN.md) · [Sample files](samples/README_EN.md) |
-| Integrate with ROS 2 | [ROS 2 SDK](ros2/README_EN.md) · [Electrode map and units](docs/protocol/electrodes_EN.md) |
-| Use two bands | [Left/right identity and clock alignment](docs/sop/dual-recording_EN.md) |
-| Build a receiver | [Protocol reference](docs/protocol/README_EN.md) · [Data and time](docs/protocol/data-model_EN.md) |
-| Get help | [Troubleshooting](docs/sop/troubleshooting_EN.md) · [Change history](CHANGELOG_EN.md) |
+| Goal | First step | What to expect |
+| --- | --- | --- |
+| Inspect data without a band | Open the [EMG sample](samples/emg.csv) or [IMU sample](samples/imu.csv) | One row per sample, no installation required |
+| Record in the Viewer | [Record 10 seconds](docs/quick-start_EN.md) · [Record two bands](docs/sop/dual-recording_EN.md#dual-recording-in-the-viewer) | View both signals and save CSV files per device |
+| Build an application | [Python](sdk/python/README_EN.md) · [C / C++](sdk/c/README_EN.md) | Replay a shared sample, then read live data |
+| Connect a robot | [ROS 2 Jazzy](ros2/README_EN.md) | Subscribe to EMG and IMU topics and record with rosbag2 |
 
-## Run the English Viewer
+The Viewer, Python SDK and ROS 2 default to direct USB. A single band supports [five connections](docs/sop/connection_EN.md). Two bands require two direct USB connections or two standard Wi-Fi UDP connections. Disconnect before switching applications.
 
-On Windows with Python 3.12, open PowerShell in the extracted repository. Install dependencies once, including when upgrading from a capture-only build.
+<details>
+<summary>Preview single and dual modes in the Viewer (synthetic data)</summary>
 
-```powershell
-py -3.12 tools/viewer/EMGIMUViewer.py --install-deps
-py -3.12 tools/viewer/EMGIMUViewer.py --lang en
-```
+![Viewer showing 16 channels of EMG for one band](docs/assets/en/viewer.png)
 
-Power on the band. Leave **USB wired** selected, click **Scan**, choose your band and click **Connect**. Select **Record** to save data. Disconnect before switching to the **Firmware** tab. Routine capture does not require a firmware update.
+![Viewer showing two sets of EMG channels in dual mode](docs/assets/en/viewer-dual.png)
 
-![English Viewer with synthetic EMG signals](docs/assets/en/viewer.png)
+[See the nine-axis IMU view](docs/assets/en/viewer-imu.png) · [Viewer guide](tools/viewer/README_EN.md)
 
-The screenshot uses synthetic signals. The Viewer waits for a connection on startup. [See the IMU view](docs/assets/en/viewer-imu.png).
+</details>
 
-For two bands, disconnect the single session and select **Dual**. Choose two direct USB links or two standard Wi-Fi UDP links. Scan, pick two different bands and click **Connect both**. [Dual preview with synthetic data](docs/assets/en/viewer-dual.png) · [Recording guide](docs/sop/dual-recording_EN.md)
+## Replay data without a band
 
-## Try the SDK offline
+Use Python 3.10 or later. The Viewer is optional. Extract the source ZIP and open a terminal in the folder containing `sdk`, `examples` and `samples`. A virtual environment is recommended. The first installation needs internet access.
 
-Use Python 3.10 or later, preferably in a virtual environment.
-
-```powershell
+```shell
 python -m pip install ./sdk/python
 python examples/python/01_replay.py
-python examples/python/07_motion.py --demo --lang en
 ```
 
-Expect `EMG 16 / IMU 10 samples OK`. The motion example generates a comparison chart. [Python](sdk/python/README_EN.md), [ROS 2](ros2/README_EN.md) and Viewer default to USB and also support BLE, Wi-Fi UDP, BLE Dongle and ESP-NOW Dongle. Hardware verification is pending.
+Look for `EMG 16 / IMU 10 samples OK`. The numbers refer to **sample counts** for the two streams.
 
-![Synthetic motion comparison](docs/assets/en/motion.svg)
+Run `python examples/python/03_record.py --replay` to export `emg.csv`, `imu.csv` and `quality.json` to the folder printed in the terminal. [Read the fields and units](docs/data-files_EN.md)
+
+## Compare movements
+
+Run `python examples/python/07_motion.py --demo --lang en` and open `motion.svg` in the output folder. Look for a rise in EMG during a grip and in angular velocity during wrist rotation.
+
+![Synthetic demo showing the EMG response to a grip and angular velocity during rotation](docs/assets/en/motion.svg)
+
+These synthetic signals use separate scales. With a band, follow four prompts to compare your own movements. [See the motion example](examples/python/README_EN.md#motion-comparison)
+
+[Seven Python examples](examples/python/README_EN.md) · [Electrodes and units](docs/protocol/electrodes_EN.md) · [Protocols](docs/protocol/README_EN.md) · [Changelog](CHANGELOG_EN.md) · [Downloads and verification](docs/release_EN.md)

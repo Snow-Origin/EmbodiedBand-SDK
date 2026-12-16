@@ -8,7 +8,16 @@
 
 ## Download and install
 
-The complete SDK comes in one file, `EmbodiedBand-SDK-0.4.8.zip`. Extract it and start with the [SDK index](../sdk/README_EN.md) or the [Viewer](quick-start_EN.md). The bundled Python wheel requires pySerial. A Git source archive lacks the built wheel.
+Choose the instructions that match your ZIP. Extract the whole archive before running commands from its root.
+
+| Download | How to install the Python SDK |
+| --- | --- |
+| [ZK preview source ZIP](https://github.com/Snow-Origin/EmbodiedBand-SDK/archive/refs/heads/ZK.zip) | Run `python -m pip install ./sdk/python`. Source archives contain no prebuilt wheel. |
+| `EmbodiedBand-SDK-0.4.8.zip` from [Releases](https://github.com/Snow-Origin/EmbodiedBand-SDK/releases) when published | Install the included wheel using the commands below. The installation also needs pySerial. |
+
+The preview branch can change. Record the commit and firmware for reproducible results. [SDK index](../sdk/README_EN.md) · [Viewer quick start](quick-start_EN.md)
+
+### Install the wheel from the packaged SDK
 
 ```powershell
 python -m pip install ./sdk/python/dist/embodiedband-0.4.8-py3-none-any.whl
