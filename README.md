@@ -23,7 +23,7 @@ The XJ002 V1.68 wristband records **16 channels of surface EMG and nine axes of 
 
 The Viewer, Python SDK and ROS 2 default to direct USB. A single band supports [five connections](docs/sop/connection_EN.md). Two bands require two direct USB connections or two standard Wi-Fi UDP connections. Disconnect before switching applications.
 
-<details>
+<details open>
 <summary>Preview single and dual modes in the Viewer (synthetic data)</summary>
 
 ![Viewer showing 16 channels of EMG for one band](docs/assets/en/viewer.png)

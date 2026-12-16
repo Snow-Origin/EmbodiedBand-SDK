@@ -23,7 +23,7 @@
 
 Viewer、Python 和 ROS 2 默认用 USB 直连。单腕带可选[五种连接方式](docs/sop/connection.md)，双腕带只支持双 USB 或双普通 Wi-Fi UDP。切换采集程序前请先断开当前连接。
 
-<details>
+<details open>
 <summary>预览 Viewer 单手和双手界面（合成数据）</summary>
 
 ![Viewer 单手模式的 16 通道肌电波形](docs/assets/viewer.png)
