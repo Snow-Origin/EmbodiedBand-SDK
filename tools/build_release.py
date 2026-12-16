@@ -49,7 +49,7 @@ def build(destination, tag=None):
         if not wheel.name.startswith(f"embodiedband-{version}-"):
             raise SystemExit("Unexpected wheel name")
         with ZipFile(archive, "a", compression=ZIP_DEFLATED) as bundle:
-            bundle.write(wheel, f"{prefix}/sdk/python/dist/{wheel.name}")
+            bundle.writestr(f"{prefix}/sdk/python/dist/{wheel.name}", wheel.read_bytes())
             bundle.writestr(f"{prefix}/manifest.json", json.dumps(dict(matrix, commit=commit), indent=2))
             hashes = [f"{sha256(bundle.read(name)).hexdigest()}  {name[len(prefix)+1:]}\n"
                       for name in sorted(bundle.namelist()) if not name.endswith("/")]
