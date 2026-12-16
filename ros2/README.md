@@ -1,0 +1,74 @@
+# XJ002 · ROS 2 SDK
+
+**简体中文** · [English](README_EN.md)
+
+[首页](../README.md) · [电极和单位](../docs/protocol/electrodes.md) · [时间标志](../docs/protocol/data-model.md)
+
+![一台设备或一个回放文件对应一个节点和五个话题](../docs/assets/ros2.svg)
+
+## 1 · 构建
+
+目标为 Ubuntu 24.04、ROS 2 Jazzy。先装好 ROS 2 和 colcon。在完整源码根目录用 Bash 运行。wheel 仅包含 Python SDK。
+
+```bash
+sudo apt-get install python3-serial ros-jazzy-sensor-msgs ros-jazzy-rosbag2
+source /opt/ros/jazzy/setup.bash
+export PYTHONPATH="$PWD/sdk/python/src:$PYTHONPATH"
+colcon build --base-paths ros2
+source install/setup.bash
+ros2 interface show embodiedband_ros/msg/EmgBlock
+```
+
+每个新终端都要在仓库根目录重新执行两行 `source` 和一行 `export`。
+
+## 2 · 无设备回放
+
+先在终端 A 订阅，再到终端 B 启动一次回放。
+
+```bash
+# A
+ros2 topic echo /xj002/single/emg --qos-reliability best_effort --once
+# B
+ros2 run embodiedband_ros bridge --ros-args -p replay:="$PWD/samples/session-01.hex"
+```
+
+默认等 2 秒后发出 16 个 EMG 时刻和 10 个 IMU 时刻，然后退出。首块 `first_seq=100`。样例的时间标志为 3，没有新磁场标记，因此标准磁场话题无消息。可运行下列测试，其中第一项用临时样例增加一次新磁场事件，第二项录放左右手 EMG。
+
+```bash
+python3 ros2/test_bridge.py -v
+python3 ros2/test_bag.py
+```
+
+## 3 · USB 直连
+
+关闭占用串口的 Viewer，核对端口、设备手别和当前用户的串口权限。以下二选一，替换示例端口。
+
+```bash
+ros2 run embodiedband_ros bridge --ros-args -p port:=/dev/ttyACM0
+ros2 launch embodiedband_ros dual.launch.py left_port:=/dev/ttyACM0 right_port:=/dev/ttyACM1
+```
+
+`port` 与 `replay` 只能选一项。默认 `side:=single` 接受未分配的腕带。指定 `left` 或 `right` 时，实机手别必须匹配，否则该节点退出。双手启动使用独立进程，一侧停止后另一侧仍可能继续。请检查两个 status。回放中的 side 仅指定话题路径。
+
+## 4 · 订阅与录包
+
+默认前缀为 `/xj002/single/`，双手为 `/xj002/left/` 与 `/xj002/right/`。四个数据话题采用 best effort，队列深度 64。status 为 reliable。
+
+| 话题 | 类型 | 内容 |
+| --- | --- | --- |
+| emg | [EmgBlock](embodiedband_ros/msg/EmgBlock.msg) | 逐行展开 N × 16 码值、状态、候选电极号、首个点序号 |
+| imu_raw | [ImuBlock](embodiedband_ros/msg/ImuBlock.msg) | 逐行展开 N × 9 码值、包序号、磁场时间和时间标志 |
+| imu | sensor_msgs/Imu | 每点 m/s² 和 rad/s，姿态协方差首项 −1 表示不提供姿态 |
+| magnetic_field | sensor_msgs/MagneticField | 单位 T，要求 bit1、bit2 均置位并去重连续相同磁场时间 |
+| status | [BandStatus](embodiedband_ros/msg/BandStatus.msg) | 采集中约每秒更新设备手别、版本、电池、双流计数、缺口和已对齐点数。电池未知为 −1 |
+
+数据块的 header 是节点收块时间。`device_time_us` 保留设备时钟。USB 默认同步，`host_time_us` 为空、`sync_rtt_us=-1` 表示没有可用映射。标准话题在映射可用且六轴时间有效时使用估算时刻，磁场另加回绕修正后的时间差。其余情况沿用收块时间。严格对齐请用原始块和时间标志，不能只用 header。使用系统时钟，禁用 use_sim_time。
+
+```bash
+ros2 bag record -o pair --topics /xj002/left/emg /xj002/right/emg /xj002/left/imu_raw /xj002/right/imu_raw
+# Ctrl+C
+ros2 bag info pair
+ros2 bag play pair
+```
+
+先停止实时发布再回放。status 统计 SDK 收到的块，订阅端还需检查序号。离线回放未覆盖真实 USB 吞吐、长期漂移或物理同步。
