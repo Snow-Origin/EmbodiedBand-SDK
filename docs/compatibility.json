@@ -1,9 +1,11 @@
 {
-  "sdk": "0.2.0a2",
+  "sdk": "0.4.5",
   "hardware": "V1.68",
   "firmware": "0.3.7",
   "firmware_scope": "USB protocol reference, not included",
   "transport": "usb",
+  "documented_paths": ["usb", "ble", "wifi", "ble_dongle", "esp_now"],
+  "protocol_examples": "samples/protocol.json",
   "python": ">=3.10",
   "emg": [
     "R6F2",
@@ -29,10 +31,12 @@
     "ros2_live": "pending"
   },
   "release_channel": "preview",
+  "c_sdk": {"version": "0.4.5", "standard": "C99", "based_on": "0.4.4", "live_usb": "pending",
+            "receivers": ["usb", "wifi_udp", "ble_notifications", "gateway_usb"]},
   "ros2": {
     "distro": "jazzy",
     "package": "embodiedband_ros",
-    "version": "0.2.0",
+    "version": "0.4.5",
     "transport": "usb"
   },
   "electrode_map": "V1.68 candidate"

@@ -29,6 +29,7 @@
 | emg.csv | `status_hex` | 两个 3 字节状态字拼接为 12 位十六进制文本 |
 | emg.csv | `ch1` 到 `ch16` | 肌电整数码值 |
 | imu.csv | `mag_time_us`、`time_flags` | 磁场设备时间和时间关联标志 |
+| imu.csv | `qw qx qy qz heading_unc_deg mag_gain8` | 仅 `pose=True` 时追加。四元数按原始 Q15 保存，后两列为设备上报的辅助字节 |
 | imu.csv | `ax ay az gx gy gz mx my mz` | 加速度、角速度、磁场的 XYZ 整数码值 |
 
 导入 WPS 表格时请把 `status_hex` 列指定为文本，保留前导零。只收到一种信号时仅生成一份文件。录制目录可能包含个人运动数据，提交问题时建议用合成数据复现。

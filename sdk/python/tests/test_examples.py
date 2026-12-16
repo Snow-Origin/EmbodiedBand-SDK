@@ -27,6 +27,9 @@ class PublicFiles(unittest.TestCase):
     def run_script(self, path, *args):
         return subprocess.check_output([sys.executable, ROOT / path, *args], cwd=ROOT)
 
+    def test_protocol_samples(self):
+        self.assertIn(b"across 5 paths", self.run_script("samples/check_protocol.py"))
+
     def test_example(self):
         self.assertIn(b"EMG 16 / IMU 10", self.run_script("examples/python/01_replay.py"))
         for script in ("02_stream", "03_record", "04_reconnect"):

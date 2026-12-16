@@ -4,6 +4,12 @@
 
 [快速开始](../quick-start.md) · [连接](connection.md) · [电极对照与单位换算](../protocol/electrodes.md)
 
+## 核对腕带标记
+
+![左侧为左手标记，右侧为右手标记](../assets/en/wrist-side-markers.jpg)
+
+左手 L 对应 ID 3、完整码 `0x1C`。右手 R 对应 ID 4、完整码 `0x89`。外壳标记与软件结果不一致时，先核实设备身份。
+
 ## 佩戴位置
 
 ![腕带贴合在前臂上，手腕可以自由活动，顶部标记无遮挡](../assets/wearing.png)

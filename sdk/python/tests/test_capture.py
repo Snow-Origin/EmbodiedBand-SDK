@@ -39,7 +39,11 @@ class Port:
         elif stream == 10 and payload == b"\1\1":
             status = struct.pack("<BBBi17s13s32s", 1, 1, 14, 3980, b"", b"", b"0.3.7")
             self.data += frame(10, status, self.mac)
-        elif stream == 10:
+        elif stream == 10 and payload[:2] == b"\1\x0f":
+            code = {3: 0x1c, 4: 0x89}.get(self.side, 0)
+            self.data += frame(10, payload + bytes([2, self.side, code, 0]) + self.mac, self.mac)
+            self.data += frame(2, motion(), self.mac)
+        elif stream == 10 and payload[:2] == b"\1\x0d":
             self.data += frame(10, payload + bytes([self.side]), self.mac)
             self.data += frame(2, motion(), self.mac)
         elif stream == 3:

@@ -2,6 +2,14 @@
 
 **简体中文** · [English](CHANGELOG_EN.md)
 
+## 0.4.5 · 统一 SDK 交付
+
+- C/C++、Python 和 ROS 2 统一使用 0.4.5，通过 [SDK 总览](sdk/README.md) 分别接入。发布包内附 Python wheel 和校验清单。
+
+- 新增 [C / C++ SDK](sdk/c/README.md)、Linux USB 示例和虚拟串口测试。Python 新增出厂 SN、完整手别码和可选 Q15 录制。默认 CSV 保持原列。
+
+- 补充 [USB、BLE、Wi-Fi、BLE Dongle 和 ESP-NOW Dongle 协议](docs/protocol/README.md)、共用控制与合成报文。C 新增无线手别 ID 及完整码解析。
+
 ## 0.2.0a2 · ROS 2 预览
 
 - 增加 [Jazzy 节点](ros2/README.md)、原始数据块、标准单位话题、设备状态与双腕带启动文件。

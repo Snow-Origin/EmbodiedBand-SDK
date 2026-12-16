@@ -46,6 +46,7 @@ with Band.connect(transport="usb", port="COM5") as band:
 | API | Behavior |
 | --- | --- |
 | `discover(candidates=None)` | Returns verified DeviceInfo entries with port, device_id, hand, firmware, battery_mv, battery_percent, vbus, emg_ready and imu_ready. Unavailable charge percentage is None. |
+| `info.sn / hand_id / hand_code / hand_code_stored` | Numeric serial with leading zeros. Legacy replies leave hand_code as None. The stored flag reports whether the code was persisted. |
 | `band.query_info()` | Query after opening USB and before capture. Samples received during the query are discarded. |
 | `band.health()` | Current or last [quality report](../../docs/data-files_EN.md), including per-stream rates, stalls, timing and EMG RMS |
 | `record_pair(left, right, directory, seconds=10)` | Two verified DeviceInfo entries and a new directory. [Dual recording](../../docs/sop/dual-recording_EN.md) |
@@ -56,7 +57,8 @@ with Band.connect(transport="usb", port="COM5") as band:
 | `block.kind / seq / values` | emg or imu, first sequence and integer rows of 16 or 9 values |
 | `block.device_time_us / gap_before` | Per-point device times and a sequence discrepancy at the block start |
 | `block.status / mag_time_us / time_flags` | EMG status strings or IMU magnetic times and flags. Unused fields are empty tuples. |
-| `Recorder(directory, sync=False)` | Call `write(block)` and exit the context to close files. Existing target files are protected. Sync appends host time and RTT. |
+| `block.q15 / heading_unc_deg / mag_gain8` | Per-sample quaternion w, x, y, z and auxiliary fields. Use `pose=True` to append them to IMU CSV |
+| `Recorder(directory, sync=False, pose=False)` | Call `write(block)` and exit the context to close files. Existing target files are protected. Sync appends host time and RTT. |
 
 Consume the iterator continuously to renew the session. Move expensive work off the read loop. Expect `TimeoutError` after about three seconds without discovery or valid selected data. Handle serial failures with `OSError`. Start fresh after reconnecting. Rejected candidates and sequence gaps are event counts, not exact packet losses.
 

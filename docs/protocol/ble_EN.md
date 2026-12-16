@@ -1,20 +1,51 @@
-# Direct BLE
+# Direct BLE and fragmentation
 
 [简体中文](ble.md) · **English**
 
-[Protocol index](README_EN.md) · [USB](usb_EN.md)
+[Protocols](README_EN.md) · [Shared controls](controls_EN.md) · [Gateways](gateway_EN.md)
 
-These notes describe a compatible BLE client. The Python SDK currently uses USB only.
+![BLE GATT](../assets/en/ble.svg)
 
-![Discover the service, read INFO, subscribe to each stream and reassemble separately](../assets/en/ble.svg)
+## 1 · GATT
 
-| Role | UUID | Operation |
+Select by service UUID and BLE address. Names may change. Substitute the two hex digits XX in `6a1600XX-47d8-4a10-92e5-b386aa160006`.
+
+| XX | Role | Operation and value |
 | --- | --- | --- |
-| Primary service | `6a160001-47d8-4a10-92e5-b386aa160006` | Discover |
-| EMG | `6a160002-47d8-4a10-92e5-b386aa160006` | Notify |
-| IMU | `6a160003-47d8-4a10-92e5-b386aa160006` | Notify |
-| INFO | `6a160004-47d8-4a10-92e5-b386aa160006` | Read, 48 B |
+| 01 | Service | Primary Service |
+| 02 | EMG | Notify · F2 |
+| 03 | IMU | Notify · BB / F3 · optional Write Request for controls |
+| 04 | INFO | Read · 48 B |
+| 05 | SYNC | Notify · 13 / 37 B · Write / Write Without Response · 29 B |
+| 06 | OTA | Optional Write / Notify · NBO1 |
+| 07 | Wi-Fi | Read · 12 B · paired Write Request |
+| 08 | EMG RATE | Read · 18 B · Write Request · 7 B |
+| 09 | Legacy hand | Read · 8 B |
+| 0A | Full code | Read · 10 B |
 
-Select the service and target address, read INFO for capabilities and subscribe separately to EMG and IMU. One notification may contain only part of a block.
+Read INFO, enable separate EMG, IMU and available SYNC CCCDs with `01 00` and reread INFO to establish the final epoch. Disable with `00 00`. Drop queued callbacks and fragments on reconnect or subscription changes. Retain device time if SYNC is absent.
 
-The 12-byte R6F2 fragment header contains marker `F2`, fragment number u8, initial sequence u16, block length u16, offset u16 and full-block CRC32 u32. Each fragment carries at most 232 data bytes. Assemble in fragment order and verify before decoding. Buffer IMU `F3` separately. Discard partial blocks on missing or conflicting fragments or reconnection. Never combine fragments from different sessions.
+## 2 · INFO
+
+| Offset | Format and meaning |
+| --- | --- |
+| 0–3 | ASCII format. This profile uses 16-sample R6F2. Do not reuse its decoder for R6F1, R6F3 or experimental formats. |
+| 4–7 | u32 · nominal EMG SPS, separate from measured rate |
+| 8–15 | 4 × u16 · ATT MTU, Tx octets, Tx time (µs), interval (×1.25 ms) |
+| 16–19 | 4 × u8 · PHY (1 = 1M, 2 = 2M), flags, channels 16, IMU version |
+| 20–23 | u32 · nonzero epoch |
+| 24–47 | 6 × u32 · submitted, rejected, resource retries, EMG then IMU in each pair |
+
+Flag bits 0/1 mean EMG/IMU subscribed, 2/3 ready, 4 enables 20-sample F3 IMU and 7 identifies replay. Reject replay during live capture. Check MTU ≥247, Tx octets ≥251 and Tx time ≥2120 µs at 1M or ≥1060 µs at 2M. The value limit remains 244 B.
+
+## 3 · F2 / F3
+
+```text
+0:u8 magic   1:u8 index   2:u16 seq   4:u16 total
+6:u16 offset   8:u32 crc32   12:bytes fragment
+```
+
+1. Use a buffer per stream. Start at index 0. Require `offset = index × 232` and exactly `min(232, total − offset)` payload bytes. Match sequence, total and CRC throughout. Complete in order within 500 ms of the first fragment. Discard partial blocks on loss, timeout, duplicate or reordering.
+2. F2 total is 10–904 B. The compact body carries the first sequence at offset 2. CRC32 covers that body, equivalent to [USB R6F2](usb_EN.md) without the four-byte magic or four-byte CRC trailer. Use compact=1 in `wrist_decode_emg`.
+3. A 20-sample IMU group up to 244 B starts directly with `BB`. For 245–761 B use F3 indices 0–3 and CRC32 over the whole IMU packet. Match its sequence at offset 3. INFO 10 supports v10/8/6 and INFO 11 supports v11/9/7. Check inner CRCs too.
+4. Route control replies first. After IMU subscription, write one byte `01`. Reply `01 CB` means RSSI −53 dBm. See shared controls for other replies. Feed data to [wrist_ble_feed](../../sdk/c/src/session.c) using 1/2/3 for EMG/IMU/SYNC. There is no application NACK.

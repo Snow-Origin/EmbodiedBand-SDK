@@ -1,6 +1,10 @@
-# Synthetic USB test vectors
+# Synthetic test vectors
 
 [简体中文](README.md) · **English**
+
+[Wire examples](protocol.json) follow the [five protocol paths](../docs/protocol/README_EN.md). Run `python samples/check_protocol.py` to rebuild and compare each byte. Cases cover USB probe and wraparound NACK, two F2 and four F3 BLE fragments, Wi-Fi ER v3, gateway envelopes and hand queries. Each case is independent with synthetic addresses and IDs. They do not form a live session.
+
+## USB
 
 [session-01.hex](session-01.hex) contains one complete hexadecimal NBU1 frame per line. Addresses and samples are synthetic. Timing values exercise the decoder and do not describe hardware performance.
 

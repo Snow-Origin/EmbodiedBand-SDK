@@ -11,8 +11,12 @@ args = parser.parse_args()
 found = discover(args.port)
 for device in found:
     data = asdict(device)
+    if device.hand_code is not None:
+        data["hand_code"] = f"0x{device.hand_code:02X}"
     if not args.full_id:
         data["device_id"] = "********" + device.device_id[-4:]
+        if device.sn:
+            data["sn"] = "*" * (len(device.sn) - 4) + device.sn[-4:]
     print(json.dumps(data, ensure_ascii=False))
 if not found:
     raise SystemExit("No verified wired wristband. Check power, USB mode, data cable and port ownership.")

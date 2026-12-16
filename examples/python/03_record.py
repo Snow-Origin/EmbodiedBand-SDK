@@ -12,6 +12,7 @@ source.add_argument("--port")
 source.add_argument("--replay", action="store_true")
 parser.add_argument("--seconds", type=float, default=10)
 parser.add_argument("--out", type=Path)
+parser.add_argument("--pose", action="store_true", help="Append raw Q15 and auxiliary IMU fields")
 args = parser.parse_args()
 if not 0 < args.seconds < float("inf"):
     parser.error("Duration must be positive and finite")
@@ -21,7 +22,7 @@ out = args.out or Path("recordings") / datetime.now().strftime("%Y%m%d-%H%M%S-%f
 report_path = out / "quality.json"
 if report_path.exists():
     parser.error("Use a new recording directory")
-with session as band, Recorder(out) as recorder:
+with session as band, Recorder(out, pose=args.pose) as recorder:
     finished = False
     try:
         for block in band.stream(seconds=args.seconds):

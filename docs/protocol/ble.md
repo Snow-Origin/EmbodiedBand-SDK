@@ -1,20 +1,51 @@
-# BLE 直连参考
+# BLE 直连与分片
 
 **简体中文** · [English](ble_EN.md)
 
-[协议索引](README.md) · [有线接入](usb.md)
+[协议索引](README.md) · [共享控制](controls.md) · [接收器](gateway.md)
 
-以下用于理解配套 BLE 客户端的接收流程。当前 Python SDK 只提供 USB 传输。
+![BLE GATT](../assets/ble.svg)
 
-![发现主服务并读 INFO，分别订阅 EMG 和 IMU，独立重组 F2 和 F3 分片](../assets/ble.svg)
+## 1 · GATT
 
-| 角色 | UUID | 操作 |
+按服务 UUID 和所选 BLE 地址连接，名称可变。表中的两位十六进制 XX 替换 `6a1600XX-47d8-4a10-92e5-b386aa160006` 中的 XX。
+
+| XX | 用途 | 方向与内容 |
 | --- | --- | --- |
-| 主服务 | `6a160001-47d8-4a10-92e5-b386aa160006` | 发现 |
-| EMG | `6a160002-47d8-4a10-92e5-b386aa160006` | Notify |
-| IMU | `6a160003-47d8-4a10-92e5-b386aa160006` | Notify |
-| INFO | `6a160004-47d8-4a10-92e5-b386aa160006` | Read，48 B |
+| 01 | 主服务 | Primary Service |
+| 02 | EMG | Notify · F2 |
+| 03 | IMU | Notify · BB / F3 · 可选有响应写控制 |
+| 04 | INFO | Read · 48 B |
+| 05 | SYNC | Notify · 13 / 37 B · Write / Write Without Response · 29 B |
+| 06 | OTA | 可选 Write / Notify · NBO1 |
+| 07 | Wi-Fi | Read · 12 B · 配对后有响应写 |
+| 08 | EMG RATE | Read · 18 B · Write Request · 7 B |
+| 09 | 兼容手别 | Read · 8 B |
+| 0A | 完整码 | Read · 10 B |
 
-按服务和目标设备地址选择腕带。先读 INFO 确认能力，再分别订阅 EMG 和 IMU。单次通知不一定对应完整采样块。
+读 INFO，分别给 EMG、IMU 及可用的 SYNC 写 CCCD `01 00`，再读 INFO 建立最终 epoch。退出写 `00 00`。连接、订阅变化或重连后丢弃旧回调和未完成分片。若缺少 SYNC，可保留设备时间。
 
-R6F2 肌电分片头为 12 B。依次读取标识 `F2`、片号 u8、块首序号 u16、块长度 u16、片偏移 u16 和整块 CRC32 u32。每片最多 232 B 数据，按片号升序重组并校验后再解码。IMU 的 `F3` 分片须独立缓存。缺片、冲突或重连后清除未完成块，禁止把两次连接的残片拼接。
+## 2 · INFO
+
+| 偏移 | 格式及含义 |
+| --- | --- |
+| 0–3 | ASCII 格式。此处以 16 点 R6F2 为准，R6F1、R6F3 和其他实验编码不可混解。 |
+| 4–7 | u32 · 标称 EMG SPS，不能代替实测速率 |
+| 8–15 | 4 × u16 · ATT MTU, Tx octets, Tx time (µs), interval (×1.25 ms) |
+| 16–19 | 4 × u8 · PHY (1 = 1M, 2 = 2M), flags, 通道数 16、IMU 版本 |
+| 20–23 | u32 · 非零会话代次 |
+| 24–47 | 6 × u32 · 提交成功、拒绝、资源重试各一对，先 EMG 后 IMU |
+
+flags bit0/1 是 EMG/IMU 已订阅，bit2/3 是相应流已就绪，bit4 表示 20 点 IMU 支持 F3，bit7 表示回放。实采拒绝回放标志。检查实际 MTU ≥247、Tx octets ≥251，1M 时 Tx time ≥2120 µs，2M 时 ≥1060 µs。每次通知仍最多 244 B。
+
+## 3 · F2 / F3
+
+```text
+0:u8 magic   1:u8 index   2:u16 seq   4:u16 total
+6:u16 offset   8:u32 crc32   12:bytes fragment
+```
+
+1. 每流单独缓存，片号从 0 开始。`offset = index × 232`，每片恰好 `min(232, total − offset)` 字节。校验序号、总长、CRC 字段一致，首片起 500 ms 内按序收齐。断片、超时、重复或乱序则清除该残块，等待新首片。
+2. F2 的 total 为 10–904 B。拼好的是紧凑体，首序号在偏移 2。CRC32 覆盖整个紧凑体。它对应 [USB R6F2](usb.md) 去掉 4 B 魔数和末尾 4 B CRC 后的数据。交给 `wrist_decode_emg` 时 compact=1。
+3. 20 点 IMU 编码组 ≤244 B 时直接以 `BB` 开始。245–761 B 用 F3，片号 0–3，CRC32 覆盖完整 IMU 包。组序号在包偏移 3。INFO 10 支持 v10/8/6，INFO 11 支持 v11/9/7，保留内层 CRC 校验。
+4. 先分流控制回执。订阅 IMU 后写单字节 `01`，`01 CB` 表示 RSSI −53 dBm。其他回执见共享控制表。数据通知送入 [wrist_ble_feed](../../sdk/c/src/session.c)，流 1/2/3 对应 EMG、IMU、SYNC。没有应用层 NACK。

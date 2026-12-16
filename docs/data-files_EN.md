@@ -29,6 +29,7 @@ Match files by prefix. Confirm units from headers and capture mode. Display mean
 | emg.csv | `status_hex` | Two three-byte status words as 12 hex characters |
 | emg.csv | `ch1`–`ch16` | Integer EMG codes |
 | imu.csv | `mag_time_us`, `time_flags` | Magnetic time and timing validity |
+| imu.csv | `qw qx qy qz heading_unc_deg mag_gain8` | Only with `pose=True`. Four raw Q15 components followed by two device auxiliary bytes |
 | imu.csv | `ax ay az gx gy gz mx my mz` | XYZ acceleration, angular velocity and magnetic codes |
 
 Import `status_hex` as text to keep leading zeros. A single stream produces only one file. For [synchronized recording](sop/dual-recording_EN.md), two columns are appended, `host_time_us` and `sync_rtt_us`. Use synthetic data for public issue reports.

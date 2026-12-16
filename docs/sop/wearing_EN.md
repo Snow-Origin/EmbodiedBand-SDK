@@ -4,6 +4,12 @@
 
 [Quick start](../quick-start_EN.md) · [Connections](connection_EN.md) · [Electrode map and units](../protocol/electrodes_EN.md)
 
+## Check the marker
+
+![Left and right wristband markers](../assets/en/wrist-side-markers.jpg)
+
+L corresponds to ID 3 and code `0x1C`. R corresponds to ID 4 and code `0x89`. If the case and software disagree, verify the device before use.
+
 ## Position the band
 
 ![The band fits around the forearm, leaving the wrist free and the marker visible](../assets/wearing.png)

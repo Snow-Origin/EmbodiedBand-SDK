@@ -6,20 +6,16 @@
 
 ![Check versions, test offline, verify packages and document hardware results](assets/en/release.svg)
 
-## Get and verify a build
+## Download and install
 
-Preview code is on [ZK](https://github.com/Snow-Origin/EmbodiedBand-SDK/tree/ZK). [Download the source ZIP](https://github.com/Snow-Origin/EmbodiedBand-SDK/archive/refs/heads/ZK.zip) and follow the [quick start](quick-start_EN.md). Record the exact commit and firmware when reproducibility matters.
+The complete SDK comes in one file, `EmbodiedBand-SDK-0.4.5.zip`. Extract it and start with the [SDK index](../sdk/README_EN.md) or the [Viewer](quick-start_EN.md). The bundled Python wheel requires pySerial. A Git source archive lacks the built wheel.
 
-After CI passes, download build artifacts from the corresponding [Actions run](https://github.com/Snow-Origin/EmbodiedBand-SDK/actions/workflows/check.yml). Check [Releases](https://github.com/Snow-Origin/EmbodiedBand-SDK/releases) for published versions.
+```powershell
+python -m pip install ./sdk/python/dist/embodiedband-0.4.5-py3-none-any.whl
+python examples/python/01_replay.py
+```
 
-| Artifact | Contents |
-| --- | --- |
-| `EmbodiedBand-SDK-*.zip` | Committed source, Viewer, examples, samples and guides |
-| `embodiedband-*.whl` | Python SDK, requires pySerial. Install Viewer dependencies separately. |
-| `manifest.json` | Commit, reference firmware, device and verification scope |
-| `SHA256SUMS.txt` | SHA-256 digests for the three files |
-
-In PowerShell use `Get-FileHash -Algorithm SHA256 .\*.whl`. Compare against a trusted checksum list before installing with `python -m pip install .\embodiedband-0.2.0a2-py3-none-any.whl`. Obtain firmware [separately](sop/firmware_EN.md).
+The root `manifest.json` identifies the build and validation scope. `SHA256SUMS.txt` lists the SHA-256 of every payload file including the manifest. Compare the outer ZIP digest to a trusted source.
 
 ## Firmware, support and usage terms
 
@@ -27,30 +23,20 @@ In PowerShell use `Get-FileHash -Algorithm SHA256 .\*.whl`. Compare against a tr
 
 This preview has no project-wide license declaration. Confirm usage and redistribution terms for the SDK, Viewer, text, artwork and firmware with the rights holder. Third-party components retain their respective terms. Check the versions you distribute, including pySerial, PySide6/Qt, esptool and ROS 2 packages.
 
-## Maintainer build
+## Versioning and packaging
 
-1. Update `sdk/python/pyproject.toml`, [compatibility data](compatibility.json), [compatibility notes](compatibility_EN.md) and [change history](../CHANGELOG_EN.md). Tag the SDK version with a leading v. Hardware and firmware have separate versions.
-2. In a clean committed checkout with Git, Python 3.12 and build dependencies, use a new output directory.
+C/C++, Python and ROS 2 share one SDK version. Increment the patch number for each subsequent delivery, starting with 0.4.5, then 0.4.6 and 0.4.7. Keep hardware and firmware versions separate. Update the [matrix](compatibility.json), CMake, C header, Python metadata, ROS package, guides and change history together.
+
+Use Python 3.12 in a clean checkout with Git. Choose an unused output directory. The build creates a single ZIP without tagging or uploading it.
 
 ```powershell
 py -3.12 -m pip install ./sdk/python
-py -3.12 -m unittest discover -s sdk/python/tests -v
-py -3.12 tools/build_release.py --tag v0.2.0a2 --out dist/0.2.0a2
+py -3.12 -m unittest discover -s sdk/python/tests
+py -3.12 tools/build_release.py --tag v0.4.5 --out dist/0.4.5
+py -3.12 tools/verify_release.py dist/0.4.5 --tag v0.4.5 --commit (git rev-parse HEAD)
 ```
 
-3. `--tag` checks the version only. The script neither creates tags nor uploads files. Pushes to ZK, main and v-prefixed tags trigger checks and packaging. Use assets from the same tested commit. Include known issues, upgrade steps and hardware status.
-4. Install the wheel in an isolated environment, replay the examples and run hardware checks. Keep outstanding checks marked `pending` and label previews clearly.
-
-## Review a release candidate
-
-The ROS package version is separate from the Python preview tag. Use the full commit of the passing ZK build. Download its four assets into a fresh directory. Run the verifier from that same checkout. Checksums detect mismatches. Obtain the expected commit from a trusted source.
-
-```powershell
-$commit = git rev-parse HEAD
-py -3.12 tools/verify_release.py dist/0.2.0a2 --tag v0.2.0a2 --commit $commit
-```
-
-The verifier checks all four files, the Git archive commit, both change histories, wheel metadata, the compatibility matrix and ROS version. Prepare a draft PR to main and a draft prerelease targeting that exact SHA. Rebuild after any change. Before publication, review permissions and hardware results, compare uploaded digests, retest the download and record unresolved limitations. Keep public release and merge as separate approvals.
+Before publication, check licensing, test a clean installation and document hardware results. Keep unverified items marked `pending`.
 
 ## Hardware checklist
 

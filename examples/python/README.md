@@ -14,7 +14,8 @@
 | `python examples/python/03_record.py --replay` | 将合成数据导出为两份 CSV |
 | `python examples/python/03_record.py --port COM5 --seconds 10` | 实时录制约 10 秒到 recordings 下的新目录 |
 | `python examples/python/04_reconnect.py --port COM5` | 断开后每 2 秒重试原端口，已知设备地址变化时终止 |
-| `python examples/python/05_devices.py` | 主动查询腕带身份、手别、版本、电压和固件电量。可指定 `--port COM5` |
+| `python examples/python/03_record.py --replay --pose` | 保留原始 Q15 四元数和两个辅助字段 |
+| `python examples/python/05_devices.py` | 默认遮盖 SN 和地址，使用 `--full-id` 查看完整值。主动查询腕带身份、手别、版本、电压和固件电量。可指定 `--port COM5` |
 | `python examples/python/06_dual.py --seconds 30` | [左右双腕带同时采集](../../docs/sop/dual-recording.md)，每侧单独输出 CSV，共用会话报告 |
 | `python examples/python/07_motion.py --demo` | 用合成数据输出动作对照图和 JSON 指标 |
 | `python examples/python/07_motion.py --port COM5` | 按提示完成四个动作，保存原始数据和对照结果 |

@@ -14,7 +14,8 @@
 | `python examples/python/03_record.py --replay` | Export two sample CSV files and a quality report |
 | `python examples/python/03_record.py --port COM5 --seconds 10` | Record ten seconds into a new folder under recordings |
 | `python examples/python/04_reconnect.py --port COM5` | Retry the same port every two seconds. Stop if the known device address changes. |
-| `python examples/python/05_devices.py` | Query side, version, voltage and charge. Restrict queries with `--port COM5`. |
+| `python examples/python/03_record.py --replay --pose` | Include raw Q15 quaternions and auxiliary fields |
+| `python examples/python/05_devices.py` | Serial and address are masked unless `--full-id` is supplied. Query side, version, voltage and charge. Restrict queries with `--port COM5`. |
 | `python examples/python/06_dual.py --seconds 30` | [Capture both bands](../../docs/sop/dual-recording_EN.md) into separate folders with a shared report |
 | `python examples/python/07_motion.py --demo --lang en` | Create a synthetic chart and JSON metrics |
 | `python examples/python/07_motion.py --port COM5 --lang en` | Follow the prompts and save raw samples with a comparison chart |

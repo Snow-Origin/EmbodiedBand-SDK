@@ -6,20 +6,16 @@
 
 ![核对版本、离线测试、打包校验和硬件验收](assets/release.svg)
 
-## 获取和核对安装包
+## 下载和安装
 
-预览代码在 [ZK 分支](https://github.com/Snow-Origin/EmbodiedBand-SDK/tree/ZK)。可直接下载 [ZK 源码](https://github.com/Snow-Origin/EmbodiedBand-SDK/archive/refs/heads/ZK.zip)，解压后按[快速开始](quick-start.md)安装。分支内容会随提交变化。如需复现某次采集，记录具体提交和设备固件版本。
+完整 SDK 只交付一个文件 `EmbodiedBand-SDK-0.4.5.zip`。解压后从 [SDK 总览](../sdk/README.md) 或 [Viewer 快速开始](quick-start.md) 进入。发布包内已包含 Python 安装包，安装时仍需 pySerial。Git 分支源码下载不含构建后的 wheel。
 
-持续集成通过后，可在对应的 [Actions 运行记录](https://github.com/Snow-Origin/EmbodiedBand-SDK/actions/workflows/check.yml)下载构建产物。正式对外发布的版本以 [Releases](https://github.com/Snow-Origin/EmbodiedBand-SDK/releases) 为准。
+```powershell
+python -m pip install ./sdk/python/dist/embodiedband-0.4.5-py3-none-any.whl
+python examples/python/01_replay.py
+```
 
-| 构建产物 | 用途 |
-| --- | --- |
-| `EmbodiedBand-SDK-*.zip` | 该提交的源码、Viewer、示例、样例和图文指南 |
-| `embodiedband-*.whl` | Python SDK 安装包，仍需 pySerial。Viewer 另装依赖 |
-| `manifest.json` | 构建提交、协议参考版本、设备和测试范围 |
-| `SHA256SUMS.txt` | 核对上述三个文件的 SHA-256 |
-
-在 PowerShell 中用 `Get-FileHash -Algorithm SHA256 .\*.whl` 计算摘要，与可信来源发布的清单核对，再用 `python -m pip install .\embodiedband-0.2.0a2-py3-none-any.whl` 安装本版。固件包请按[烧录指南](sop/firmware.md)单独获取。
+根目录的 `manifest.json` 记录构建提交和验收范围。`SHA256SUMS.txt` 列出包括 manifest 在内的包内文件摘要。校验整个 ZIP 时请与可信渠道提供的 SHA-256 比对。
 
 ## 固件、支持与使用范围
 
@@ -27,30 +23,20 @@
 
 本预览版尚未声明统一的软件许可证。SDK、Viewer、文字、图示和固件的使用与再分发范围需由权利人确认。第三方组件沿用各自许可，分发前应核对实际版本，包含 pySerial、PySide6/Qt、esptool 和 ROS 2 依赖。
 
-## 维护者构建
+## 版本与打包
 
-1. 同步更新 `sdk/python/pyproject.toml`、[兼容数据](compatibility.json)、[兼容表](compatibility.md)和[更新记录](../CHANGELOG.md)。SDK 使用 Python 包版本号，标签为 `v` 加该版本号。硬件和固件版本单独记录。
-2. 在已提交的干净检出中，用 Python 3.12 运行下方命令。构建需要 Git 和可用的 Python 构建依赖。输出目录须为新目录。
+C/C++、Python 和 ROS 2 使用同一个 SDK 版本号。从 0.4.5 开始，每次交付末位加一，后续依次为 0.4.6、0.4.7。硬件和固件单独编号。同步修改[版本矩阵](compatibility.json)、CMake、C 头文件、Python 元数据、ROS 包、指南和更新记录。
+
+使用 Git 干净检出和 Python 3.12，在新目录中构建。脚本只生成一个 ZIP，不创建标签或上传。
 
 ```powershell
 py -3.12 -m pip install ./sdk/python
-py -3.12 -m unittest discover -s sdk/python/tests -v
-py -3.12 tools/build_release.py --tag v0.2.0a2 --out dist/0.2.0a2
+py -3.12 -m unittest discover -s sdk/python/tests
+py -3.12 tools/build_release.py --tag v0.4.5 --out dist/0.4.5
+py -3.12 tools/verify_release.py dist/0.4.5 --tag v0.4.5 --commit (git rev-parse HEAD)
 ```
 
-3. `--tag` 仅校验版本号。脚本不创建 Git 标签、不上传文件。对 `ZK`、`main` 和 `v*` 标签的推送会触发离线检查与构建。发布时使用同一已验证提交的构建产物，注明已知问题、升级步骤和硬件验收状态。
-4. 在独立环境安装 wheel，运行离线样例，再逐项验收设备。未完成的项目在矩阵中保留 `pending`，发布说明明确注明预览状态。
-
-## 复核候选发布包
-
-ROS 包版本独立于 Python 预览标签。下载通过检查的 ZK 提交对应的四个附件，放到独立目录。在同一提交的检出中执行下面的校验。摘要用于发现内容差异，预期提交号需从可信渠道核对。
-
-```powershell
-$commit = git rev-parse HEAD
-py -3.12 tools/verify_release.py dist/0.2.0a2 --tag v0.2.0a2 --commit $commit
-```
-
-校验器检查四个文件、Git 源码包提交、双语更新记录、wheel 元数据、兼容矩阵和 ROS 包版本。向 main 提交草稿 PR，预发布草稿指向同一 SHA。内容变化后重新构建。公开前复核授权和实机结果，对照上传摘要，重新下载安装并写明未验项。合并与公开发布分别确认。
+公开前需核对授权、重新安装验证并记录硬件结果。未验项目保留 `pending`。
 
 ## 实机验收记录
 

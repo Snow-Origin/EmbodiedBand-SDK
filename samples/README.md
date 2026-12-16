@@ -1,6 +1,10 @@
-# 合成 USB 测试向量
+# 合成测试向量
 
 **简体中文** · [English](README_EN.md)
+
+[五种链路的报文](protocol.json) 与 [协议索引](../docs/protocol/README.md) 对应。运行 `python samples/check_protocol.py` 独立重建并逐字节核对。示例包括 USB 探测和跨回绕补发、BLE 两片 F2 与四片 F3、Wi-Fi ER v3、网关封装和手别查询。每条报文单独演示，地址和请求号为合成值，不构成真实会话。
+
+## USB
 
 [session-01.hex](session-01.hex) 每行是一帧完整 NBU1 数据，按十六进制文本存储。地址和数据均为合成值。时间间隔仅供测试，不代表产品性能。
 

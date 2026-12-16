@@ -4,6 +4,14 @@
 
 ![Viewer live and firmware controls](docs/assets/en/viewer-guide.svg)
 
+## 0.4.5 · Unified SDK bundle
+
+- C/C++, Python and ROS 2 share version 0.4.5 with separate [SDK entry points](sdk/README_EN.md). One ZIP includes the Python wheel and checksums.
+
+- Added [C / C++ SDK](sdk/c/README_EN.md), Linux USB capture and virtual serial testing. Python now exposes serials, full hand codes and optional Q15 recording. Default CSV columns are unchanged.
+
+- Expanded [USB, BLE, Wi-Fi, BLE Dongle and ESP-NOW Dongle protocols](docs/protocol/README_EN.md), shared controls and wire examples. Added wireless hand ID and full code parsing in C.
+
 ## 0.2.0a2 · ROS 2 preview
 
 - Added the [Jazzy bridge](ros2/README_EN.md), raw blocks, SI topics, status and a dual launch file.

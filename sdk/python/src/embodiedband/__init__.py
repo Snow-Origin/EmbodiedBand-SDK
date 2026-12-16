@@ -90,10 +90,14 @@ class Band:
             raise RuntimeError("Query after opening USB and before starting capture")
         query = self._query = Query(self._port, self._decoder.device)
         try:
-            for request in (b"\x01\x01", query.hand_request):
+            for request in (b"\x01\x01", query.code_request):
                 self._serial.write(command(10, self._decoder.device, request))
-            deadline = monotonic() + 1.5
+            start = monotonic()
+            deadline = start + 1.8
             while monotonic() < deadline:
+                if not query.got_hand and not query.legacy_requested and monotonic() - start >= .65:
+                    query.legacy_requested = True
+                    self._serial.write(command(10, self._decoder.device, query.hand_request))
                 for block in self._decoder.feed(self._read()):
                     query.power(block)
                 if query.got_status and query.got_hand and query.got_power:
@@ -211,7 +215,8 @@ class Band:
 
 class Recorder:
     """Create one CSV per received signal, without overwriting existing files."""
-    def __init__(self, directory, *, sync=False):
+    def __init__(self, directory, *, sync=False, pose=False):
+        self.pose = pose
         self.sync = sync
         self.directory = Path(directory)
         self._files = {}
@@ -233,6 +238,8 @@ class Recorder:
             self._writers[kind] = csv.writer(f)
             fields = (["status_hex"] + [f"ch{i}" for i in range(1, 17)] if kind == "emg"
                       else "mag_time_us time_flags ax ay az gx gy gz mx my mz".split())
+            if self.pose and kind == "imu":
+                fields.extend("qw qx qy qz heading_unc_deg mag_gain8".split())
             if self.sync:
                 fields.extend(("host_time_us", "sync_rtt_us"))
             self._writers[kind].writerow(["seq", "index", "device_time_us", "gap_before", *fields])
@@ -241,8 +248,10 @@ class Recorder:
             meta = ([block.status[i]] if kind == "emg"
                     else [block.mag_time_us[i], block.time_flags[i]])
             alignment = []
+            if self.pose and kind == "imu":
+                alignment.extend((*block.q15[i], block.heading_unc_deg[i], block.mag_gain8[i]))
             if self.sync:
-                alignment = [block.host_time_us[i] if block.host_time_us else None, block.sync_rtt_us]
+                alignment.extend([block.host_time_us[i] if block.host_time_us else None, block.sync_rtt_us])
             self._writers[kind].writerow([seq, i, block.device_time_us[i],
                                           int(i == 0 and block.gap_before), *meta, *row, *alignment])
         self.counts[kind] += len(block.values)

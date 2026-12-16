@@ -2,14 +2,16 @@
 
 **简体中文** · [English](compatibility_EN.md)
 
-[首页](../README.md) · [USB 协议](protocol/usb.md)
+[首页](../README.md) · [USB 协议](protocol/usb.md) · [五种连接协议](protocol/README.md)
 
 ![Viewer 提供五个连接入口，Python SDK 的实时接口目前只实现 USB 直连](assets/paths.svg)
 
-SDK **0.2.0a2** 对照 XJ002 **V1.68** 腕带固件 **0.3.7** 的有线协议开发。0.3.7 是参考版本，尚未确定最低兼容固件。查看[机器可读矩阵](compatibility.json)和[版本发布说明](release.md)。
+SDK **0.4.5** 对照 XJ002 **V1.68** 腕带固件 **0.3.7** 的有线协议开发。0.3.7 是参考版本，尚未确定最低兼容固件。查看[机器可读矩阵](compatibility.json)和[版本发布说明](release.md)。
 
 | 组合 | 当前范围 | 验证状态 |
 | --- | --- | --- |
+| [C / C++ SDK](../sdk/c/README.md) · 0.4.5 | C99，C++11 调用，Linux USB，离线回放 | Linux 静态与动态库、虚拟串口已测。Cortex-M4 仅交叉编译，实机待验 |
+| C SDK · 无线 | Linux UDP 示例、BLE 通知解码、网关 USB 帧解析 | 需自行管理连接与重排，实机待验 |
 | [ROS 2 Jazzy](../ros2/README.md) · Ubuntu 24.04 | 五个话题、单带与双带 USB、回放 | 离线 CI，实机吞吐待验 |
 | Windows · Python 3.12 · pySerial 3.5 | 安装、回放、CSV、模拟串口 | 已离线测试 |
 | SDK · 单腕带主动发现 | 69 B 状态、手别查询、电量字段 | 模拟串口已测，实机待验 |

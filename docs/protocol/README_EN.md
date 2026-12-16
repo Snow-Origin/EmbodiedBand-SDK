@@ -1,16 +1,22 @@
-# Protocol reference
+# XJ002 V1.68 protocol reference
 
 [简体中文](README.md) · **English**
 
-[Home](../../README_EN.md) · [Data and time](data-model_EN.md) · [Test vectors](../../samples/README_EN.md) · [Electrode map and units](electrodes_EN.md)
+[Home](../../README_EN.md) · [Timing and data](data-model_EN.md) · [Electrodes and units](electrodes_EN.md) · [Test vectors](../../samples/README_EN.md)
 
-![Five Viewer connection paths](../assets/en/paths.svg)
+![Five acquisition paths](../assets/en/paths.svg)
 
-| Transport | Coverage | Live Python SDK |
+Start with direct USB. Pick a transport below before interpreting shared payloads. Firmware version, build options and advertised capabilities determine available commands. This reference covers V1.68 acquisition and its gateways. Optional extensions vary by build.
+
+| Transport | Session and framing | SDK support |
 | --- | --- | --- |
-| [Direct USB](usb_EN.md) | Sessions, headers, sensor payloads, recovery, queries and clock exchange | Default |
-| [BLE](ble_EN.md) | Services, subscriptions and fragments | Unavailable |
-| [USB receivers](gateway_EN.md) | BLE and ESP-NOW forwarding | Unavailable |
-| [Regular Wi-Fi](wifi_EN.md) | Discovery, live UDP and time sync ports | Unavailable |
+| [USB CDC](usb_EN.md) | NBC1 / NBU1 · probe, claim, renew, release | C · Python · ROS 2 · Viewer |
+| [BLE](ble_EN.md) | GATT · INFO · Notify · F2 / F3 | Viewer · C callbacks with platform BLE |
+| [Wi-Fi](wifi_EN.md) | UDP live, TCP compatibility, batch | Viewer · C Linux live UDP reference |
+| [BLE Dongle](gateway_EN.md) | USB ↔ GATT | Viewer · C frame and identity parsers |
+| [ESP-NOW Dongle](gateway_EN.md) | USB ↔ NBH1 / NBR1 | Viewer · C frame and identity parsers |
 
-Start by converting the hex sample to bytes. Parse USB frames by length and compare the decoded rows with both CSV files. Read protocol versions from the frames independently of the SDK version.
+- [Shared payloads and controls](controls_EN.md) · Identity, EMG codecs, IMU, synchronization, retransmission, rates, filters and maintenance.
+- [Wire examples](../../samples/protocol.json) · Synthetic addresses, read-only requests, replies and samples. Run `python samples/check_protocol.py` offline without a device.
+- Multibyte integers default to little-endian, packed, with zero-based offsets. Raw EMG channels use big-endian int24. Hex bytes are space-separated. Send ASCII magic strings literally. CRC32 follows zlib.crc32.
+- Keep separate reassembly, duplicate detection and clocks per device and connection. Live Python and ROS 2 use direct USB only. Applications manage gateway and Wi-Fi sessions. The examples do not provision, flash or switch modes.

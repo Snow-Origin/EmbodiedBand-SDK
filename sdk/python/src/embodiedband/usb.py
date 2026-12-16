@@ -27,6 +27,9 @@ class Block:
     battery_percent: float | None = None
     host_time_us: tuple[int, ...] = ()
     sync_rtt_us: int | None = None
+    q15: tuple[tuple[int, ...], ...] = ()
+    heading_unc_deg: tuple[int, ...] = ()
+    mag_gain8: tuple[int, ...] = ()
 
 
 def _emg_blocks(payload):
@@ -65,6 +68,9 @@ def _imu_block(payload):
     mv = int.from_bytes(f[10:12], "little")
     soc = int.from_bytes(f[14:16], "little") if header == 20 else 65535
     return Block("imu", seq, times, rows, mag_time_us=mag, time_flags=flags,
+                 q15=tuple(struct.unpack_from("<4h", f, header + 20*slots + 8*i) for i in range(n)),
+                 heading_unc_deg=tuple(f[header + 20*i + 18] for i in range(n)),
+                 mag_gain8=tuple(f[header + 20*i + 19] for i in range(n)),
                  battery_mv=mv if 0 < mv < 65535 else None,
                  battery_percent=soc / 10 if 0 < mv < 65535 and soc <= 1000 else None)
 

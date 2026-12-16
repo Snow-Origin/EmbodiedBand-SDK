@@ -76,7 +76,11 @@ Grouped encoding uses 16 columns with nine axes, two auxiliaries, four Q15 compo
 
 Send `01 01` on stream 10 to the confirmed address. The 69-byte status has flags at offset 2. Bits 1, 2 and 3 indicate EMG ready, motion initialized and VBUS present. Offset 3 holds i32 millivolts. The 32-byte firmware version starts at 37.
 
-Query hand identity with `01 0D` and a nonzero random four-byte token. Accept a seven-byte response only from the same address with all six request bytes echoed. The last byte is 3 for left, 4 for right or 0 for unassigned. Reject other values for automatic pairing.
+Status offset 7 contains the 17-byte serial field. Offset 24 holds 13 bytes of factory MAC text. Preserve leading zeros in 11-digit and legacy 10-digit XJ002 serials. Check prefix 02, week 01–53 and a nonzero counter. Do not bind missing or unverified numbers. Status bit 7 indicates a stored code. Firmware can derive a code from a legacy ID.
+
+First send `01 0F` plus a nonzero random four-byte token. The 16-byte stream 10 reply contains the six echoed bytes, version 02, ID, little-endian u16 code and six-byte factory address. Left pairs 3 with `0x001C` and right pairs 4 with `0x0089`. Unassigned (0) and invalid (255) both carry a zero code.
+
+After about 650 ms without a matching response, try `01 0D` with the token. The seven-byte reply ends in a legacy ID. Verify the source and all six echoed bytes. Reject conflicting addresses or codes and never guess from serial port order.
 
 IMU offset 10 holds u16 millivolts. In a 20-byte header, offset 14 holds u16 state of charge in tenths of a percent. `FFFF` means unavailable. The SDK accepts charge values from 0 to 1000 with valid voltage. An absent percentage remains unknown.
 
@@ -93,3 +97,28 @@ With `band.stream(sync=True)` the host responds to device requests on stream 3. 
 Check the source, sequence, response window and time relationships. The two bands share a system time anchor advanced with a monotonic clock. Extend each 32-bit sample time around the latest valid t3 and apply the offset. Limit each offset adjustment to 10% of the interval between samples in the same stream.
 
 Host delays and asymmetric transport affect accuracy. Keep device time but leave alignment blank if no mapping exists, the result is over three seconds old, the sample is more than four seconds from the reference or timestamps run backward.
+
+## 7. Extended control and provisioning
+
+Use directed stream 10. Status bits 0, 4, 5 and 6 indicate temporary wired operation, persistent startup mode support, XJ002 11-digit serial support and IMU rate control. See [shared commands](controls_EN.md) for stream 5 NACK and stream 10 rate, filter and diagnostic controls.
+
+| Request | Reply and effects |
+| --- | --- |
+| `01 02` | Exit temporary wired mode, echo then reboot. Use stream 7 RELEASE to end acquisition. |
+| `01 03` | Reply appends mode. 0 Wi-Fi, 1 ESP-NOW, 2 BLE, 3 USB. Sending a mode with USB power saves and reboots. Recheck identity and mode. |
+| `01 04` + credentials | Requires verified identity and continuous USB power. Reboots for network verification on acceptance. |
+| `01 05` | Persistent USB reply `01 05 result:u8 request:u32` |
+| `01 08 T:u32` | Echo 6 B then one byte each for status, CC and VBUS. Status 0 means success, 1 failure. |
+
+The credential body is `01 request:u32 ssid_len:u8 password_len:u8 SSID password`. SSID is 1–32 bytes without NUL. Use length zero for open networks or 8–63 printable ASCII characters for WPA2. After BLE pairing write this body to 07 without the USB prefix and read `01 STA:6 result:u8 request:u32`. Match request ID. Results 0–5 mean absent, pending, saved, connection failed, save failed or power interrupted. Keep credentials out of logs.
+
+After a switch to Wi-Fi, the same band may expose the serial text console. Terminate this query with LF. Use eight hex digits each for token and request and twelve uppercase hex digits for factory_mac. Check the echoed token and identity and require SAVED for success.
+
+```text
+rf wifi-result <token> <factory_mac> <request>
+R6RF1 <token> <status> <boot> <factory_mac> <sn> <active> <delivery> <ble_mac> <sta_mac> <trial>
+```
+
+## 8. Optional HID envelope
+
+This R6 HID extension only applies to builds that explicitly enable it. The SDK defaults to CDC. A 64 B input report carries `seq:u16 index:u8 flags:u8 data`. Keep the same sequence and increment indices from 0. Bit 7 marks the final fragment and bits 0–6 give 0–60 valid bytes. Assemble at most 24 fragments into one NBU1 of up to 1436 B. Output carries a one-byte length, complete NBC1 and zero padding. Exclude the OS report-ID placeholder zero from the payload.

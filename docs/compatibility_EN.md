@@ -2,14 +2,16 @@
 
 [简体中文](compatibility.md) · **English**
 
-[Home](../README_EN.md) · [USB protocol](protocol/usb_EN.md)
+[Home](../README_EN.md) · [USB protocol](protocol/usb_EN.md) · [Five protocol paths](protocol/README_EN.md)
 
 ![Viewer transport options and Python SDK support](assets/en/paths.svg)
 
-SDK **0.2.0a2** follows the wired protocol of XJ002 **V1.68** firmware **0.3.7**. This is the reference firmware. The minimum compatible build has yet to be determined. See the [matrix](compatibility.json) and [release process](release_EN.md).
+SDK **0.4.5** follows the wired protocol of XJ002 **V1.68** firmware **0.3.7**. This is the reference firmware. The minimum compatible build has yet to be determined. See the [matrix](compatibility.json) and [release process](release_EN.md).
 
 | Configuration | Scope | Evidence |
 | --- | --- | --- |
+| [C / C++ SDK](../sdk/c/README_EN.md) · 0.4.5 | C99, C++11 caller, Linux USB and replay | Linux static/shared builds and simulated USB. Cortex-M4 compile only. Live devices pending |
+| C SDK · radio | Linux UDP example, BLE notification decoder and gateway USB parsing | Manage connections and reordering in the application. Live verification pending |
 | [ROS 2 Jazzy](../ros2/README_EN.md) · Ubuntu 24.04 | Five topics, single and dual USB, replay | Offline CI. Live throughput pending |
 | Windows, Python 3.12, pySerial 3.5 | Installation, replay, CSV, simulated serial | Offline tests |
 | One USB band | 69-byte status, hand and battery fields | Simulated serial |

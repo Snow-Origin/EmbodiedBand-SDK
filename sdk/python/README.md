@@ -48,6 +48,7 @@ with Band.connect(transport="usb", port="COM5") as band:
 | 接口 | 行为 |
 | --- | --- |
 | `discover(candidates=None)` | 返回已核验的 DeviceInfo 列表，含 port、device_id、hand、firmware、battery_mv、battery_percent、vbus、emg_ready 和 imu_ready。缺少电量百分比时返回 None |
+| `info.sn / hand_id / hand_code / hand_code_stored` | 数字 SN 保留前导零。旧回包只有 ID 时 hand_code 为 None。存储标志说明完整码是否由设备持久保存 |
 | `band.query_info()` | 已打开串口且尚未开始采集时查询。查询期间的样本不进入录制 |
 | `band.health()` | 获取当前或最近一次采集的[质量报告](../../docs/data-files.md)，分路记录样本率、停更、异常、肌电 RMS 等 |
 | `record_pair(left, right, directory, seconds=10)` | 两个已发现的 DeviceInfo，按[双腕带指南](../../docs/sop/dual-recording.md)录制。目录须为新目录 |
@@ -58,7 +59,8 @@ with Band.connect(transport="usb", port="COM5") as band:
 | `block.kind / seq / values` | emg 或 imu、块首序号、每点一行的整数元组。EMG 为 16 列，IMU 为 9 列 |
 | `block.device_time_us / gap_before` | 各采样点的设备时间与块首序号不连续标志 |
 | `block.status / mag_time_us / time_flags` | EMG 状态文本或 IMU 磁场时间与标志，未使用的字段为空元组 |
-| `Recorder(directory, sync=False)` | 用 `write(block)` 保存数据。开启 sync 时追加主机时间与 RTT 列。退出上下文后关闭文件。目标 CSV 已存在时拒绝覆盖 |
+| `block.q15 / heading_unc_deg / mag_gain8` | 逐点四元数 w、x、y、z 与两个辅助字段。使用 `pose=True` 追加到 IMU CSV |
+| `Recorder(directory, sync=False, pose=False)` | 用 `write(block)` 保存数据。开启 sync 时追加主机时间与 RTT 列。退出上下文后关闭文件。目标 CSV 已存在时拒绝覆盖 |
 
 实时采集持续消费迭代器才能定时续租。把耗时计算移出读循环。约 3 秒未找到腕带或收不到所选流的有效数据会抛出 `TimeoutError`。串口失败捕获 `OSError`。重新接入时创建新会话。`band.rejected` 统计被拒绝的候选帧，`rec.gaps` 统计序号不连续事件，均非精确丢包数。
 

@@ -1,16 +1,22 @@
-# 通信协议
+# XJ002 V1.68 通信协议
 
 **简体中文** · [English](README_EN.md)
 
-[首页](../../README.md) · [数据定义](data-model.md) · [合成帧和预期输出](../../samples/README.md) · [电极对照与单位换算](electrodes.md)
+[首页](../../README.md) · [时间与数据](data-model.md) · [电极与单位](electrodes.md) · [测试向量](../../samples/README.md)
 
-![按连接路径选择协议，USB 直连腕带和通过 USB 接收器转发是两条不同路径](../assets/paths.svg)
+![五种采集入口](../assets/paths.svg)
 
-| 接入方式 | 文档范围 | 本版 Python SDK |
+默认使用 USB 直连。先按实际接入方式选择下表中的协议，再查共享负载。固件版本、构建选项和设备能力决定可用命令。本文按 V1.68 采集端及配套网关的接口整理，不能据此推断每个固件都实现所有扩展。
+
+| 路径 | 会话与封装 | 本版开发入口 |
 | --- | --- | --- |
-| [USB 有线直连](usb.md) | 会话、帧头、EMG 与 IMU 负载、异常恢复 | 默认实现 |
-| [BLE](ble.md) | 服务、订阅与分片概要 | 未实现 |
-| [USB 接收器](gateway.md) | BLE 和 ESP-NOW 转发路径 | 未实现 |
-| [普通 Wi-Fi](wifi.md) | 发现、实时传输与时间同步端口 | 未实现 |
+| [USB CDC](usb.md) | NBC1 / NBU1 · 探测、认领、续租、释放 | C · Python · ROS 2 · Viewer |
+| [BLE](ble.md) | GATT · INFO · Notify · F2 / F3 | Viewer · C 接收回调，需平台 BLE 层 |
+| [Wi-Fi](wifi.md) | UDP 实时、TCP 兼容、间歇上传 | Viewer · C Linux 实时 UDP 参考 |
+| [BLE Dongle](gateway.md) | USB ↔ GATT | Viewer · C 可解析指定源的 USB 帧与身份 |
+| [ESP-NOW Dongle](gateway.md) | USB ↔ NBH1 / NBR1 | Viewer · C 可解析指定源的 USB 帧与身份 |
 
-建议先将样例十六进制文本还原成字节流，按 USB 帧长切包，再与两份 CSV 逐行比较。协议版本由帧内字段决定，不要用 SDK 版本推断。
+- [共享负载与控制](controls.md) · 手别、EMG 编码、IMU、对时、补发、采样率、滤波、扩展控制与维护。
+- [线格式样例](../../samples/protocol.json) · 仅含合成地址和只读请求、响应、采集样例。执行 `python samples/check_protocol.py` 离线核对，无需连接设备。
+- 多字节整数默认小端、无对齐填充，偏移从 0 开始。EMG 原始通道为大端 int24。十六进制字段以空格分隔，ASCII 魔数按字面发送。CRC32 与 zlib.crc32 一致。
+- 每台设备和每次连接独立维护重组、去重和时钟。Python 和 ROS 2 的在线入口只支持 USB 直连。网关与普通 Wi-Fi 的完整连接管理由应用实现。协议示例不执行配网、刷写或模式切换。
