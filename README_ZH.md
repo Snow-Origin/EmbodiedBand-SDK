@@ -1,5 +1,3 @@
-<img src="docs/assets/snow-origin.png" width="208" alt="雪梦未来 · Snow Origin">
-
 # Snow Origin EmbodiedBand SDK
 
 [English](README.md) · **简体中文**　｜　[SDK 总览](sdk/README_ZH.md) · [全部文档](docs/README_ZH.md) · [故障排查](docs/sop/troubleshooting.md)
@@ -7,6 +5,10 @@
 雪梦未来 XJ002 V1.68 手环可采集 **16 通道表面肌电（EMG）和九轴运动数据（IMU）**。通过 Viewer 查看波形、录制 CSV，或用 Python、C/C++ 和 ROS 2 将数据接入应用或机器人。
 
 **[下载 SDK v0.4.9 完整包（ZIP）](https://github.com/Snow-Origin/EmbodiedBand-SDK/releases/download/v0.4.9/EmbodiedBand-SDK-0.4.9.zip)** · [版本说明](https://github.com/Snow-Origin/EmbodiedBand-SDK/releases/tag/v0.4.9) · [兼容范围](docs/compatibility.md)
+
+<p align="center">
+  <img src="docs/assets/snow-origin-black.svg" width="448" alt="雪梦未来 · Snow Origin">
+</p>
 
 ![XJ002 手环佩戴位置示意，方向以实物标识为准](docs/assets/wearing.png)
 

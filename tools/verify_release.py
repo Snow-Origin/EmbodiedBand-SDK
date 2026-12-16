@@ -69,10 +69,11 @@ def verify(path, tag, commit):
                 if folder in ("", "sdk/", "sdk/c/"):
                     require(version in page, "Wrong guide version: " + folder + name)
                 if not folder:
-                    require('src="docs/assets/snow-origin.png"' in page, "Missing Snow Origin logo: " + name)
-                    require(f"/releases/download/{tag}/{root}.zip" in page, "Wrong SDK download: " + name)
-                    require("](docs/assets/wearing.png)" in page, "Missing product image: " + name)
-        bundle.getinfo(f"{root}/docs/assets/snow-origin.png")
+                    download = page.find(f"/releases/download/{tag}/{root}.zip")
+                    logo = page.find('src="docs/assets/snow-origin-black.svg"')
+                    photo = page.find("](docs/assets/wearing.png)")
+                    require(0 <= download < logo < photo, "Expected SDK download, logo and product image: " + name)
+        bundle.getinfo(f"{root}/docs/assets/snow-origin-black.svg")
         bundle.getinfo(f"{root}/docs/assets/wearing.png")
         for file in ("sdk/c/examples/replay.c", "sdk/c/examples/linux_capture.c",
                      "sdk/c/src/v168.c", "sdk/c/tests/vectors.h", "samples/session-01.hex",
