@@ -1,4 +1,4 @@
-"""XJ002 USB EMG decoder for Rice-ST blocks and uncompressed v2 frames."""
+"""XJ002 EMG decoder for USB, BLE, ER, BP1 and uncompressed v2 frames."""
 import struct
 import zlib
 
@@ -216,7 +216,63 @@ def _decode_rice2_statuses(packet, cursor, count, flags):
     return [dictionary[index] for index in indices], cursor + index_bytes
 
 
+def _bp1(data):
+    if len(data) < 13:
+        raise ValueError("Short BP1 header")
+    mode, count, chips, size, seq, stamp = struct.unpack_from("<BBBHHI", data, 2)
+    if not 1 <= count <= 44 or chips != 2 or size != len(data) or mode & 127 > 2:
+        raise ValueError("Invalid BP1 header")
+    times, pos = _decode_rice2_timestamps(data, 13, count, stamp, 0)
+    status, pos = _decode_rice2_statuses(data, pos, count, 4 if mode & 128 else 0)
+    mode &= 127
+    raw = count if mode == 0 else int(mode == 2)
+    if len(data) < pos + raw * 48:
+        raise ValueError("Truncated BP1 samples")
+    rows = [[0] * 16 for _ in times]
+    for i in range(raw):
+        for j in range(16):
+            rows[i][j] = _signed24(data[pos:pos+3])
+            pos += 3
+    if mode:
+        widths = data[pos:pos+16]
+        if len(widths) != 16 or max(widths) > 24 + raw:
+            raise ValueError("Invalid BP1 column widths")
+        pos += 16
+        for ch, width in enumerate(widths):
+            bits = (count-raw)*width
+            end = pos + (bits+7)//8
+            reader = _RiceBitReader(data[pos:end])
+            for i in range(raw, count):
+                value = reader.read_bits(width)
+                if width and value >> (width-1):
+                    value -= 1 << width
+                if raw:
+                    value += rows[i-1][ch]
+                if not MIN_SAMPLE <= value <= MAX_SAMPLE:
+                    raise ValueError("BP1 sample overflow")
+                rows[i][ch] = value
+            if reader.read_bits(-bits % 8):
+                raise ValueError("Nonzero BP1 padding")
+            pos = end
+    if pos != len(data):
+        raise ValueError("Unexpected BP1 tail")
+    return [_build_legacy_frame((seq+i) & 65535, t, status[i], rows[i])
+            for i, t in enumerate(times)]
+
+
 def unpack_emg(data):
+    if data.startswith(b"\xac\x01"):
+        return _bp1(data)
+    if data.startswith(b"ER"):
+        if not 18 <= len(data) <= 4096:
+            raise ValueError("Invalid ER length")
+        version, flags, count, channels, size, seq, stamp, crc = struct.unpack_from("<4BHHII", data, 2)
+        if (version not in (2, 3) or flags & 240 or not 1 <= count <= 64
+                or channels != 16 or size != len(data) or version == 3 and size < 20
+                or zlib.crc32(data[:14] + bytes(4) + data[18:]) != crc):
+            raise ValueError("Bad ER header or CRC")
+        mask = int.from_bytes(data[18:20], "little") if version == 3 else 0
+        return _rice(data, 20 if version == 3 else 18, flags, count, seq, stamp, mask)
     if not data.startswith(b"R6F2"):
         if not data or len(data) % 64:
             raise ValueError("Invalid EMG frame size")
@@ -232,8 +288,11 @@ def unpack_emg(data):
     flags, count, first_seq, first_timestamp, transform_mask = struct.unpack_from("<BBHIH", packet)
     if count != 16 or flags & 0xE0 or (flags & 0x10 and flags & 0x0C):
         raise ValueError("Invalid R6F2 flags or count")
+    return _rice(packet, 10, flags, count, first_seq, first_timestamp, transform_mask)
+
+
+def _rice(packet, header_bytes, flags, count, first_seq, first_timestamp, transform_mask):
     normal_status = flags & 0x10
-    header_bytes = 10
     timestamps, cursor = _decode_rice2_timestamps(
         packet, header_bytes, count, first_timestamp, flags)
     if normal_status:

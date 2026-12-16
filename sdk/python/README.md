@@ -18,6 +18,45 @@ with Band.replay("samples/session-01.hex") as band:
         print(block.kind, block.seq, block.device_time_us[0], block.values[0])
 ```
 
+## 五种实时连接
+
+![连接路径和 transport 参数](../../docs/assets/paths.svg)
+
+默认 USB 无需传 transport。只有电脑直连 BLE 需要额外安装 `python -m pip install "./sdk/python[ble]"`。使用发行包也可执行 `python -m pip install "./sdk/python/dist/embodiedband-0.4.6-py3-none-any.whl[ble]"`。
+
+| transport | port | address |
+| --- | --- | --- |
+| `usb` | 腕带串口 | — |
+| `ble` | — | 腕带 BLE 地址 |
+| `wifi` | — | 腕带 STA 地址 |
+| `ble_dongle` | 接收器串口 | 已配对腕带 BLE 地址 |
+| `esp_now` | 接收器串口 | 腕带 STA 地址 |
+
+先让腕带和接收器处于目标模式。扫描不写配对信息、不切换模式。以下地址均为示例，替换为扫描结果中的 device_id。BLE 地址和原厂 MAC 可能不同。
+
+```python
+from embodiedband import Band, discover
+
+for device in discover(transport="wifi", timeout=4):
+    print(device.device_id)
+
+# USB                 Band.connect(port="COM5")
+# BLE                Band.connect(transport="ble", address="02:00:00:00:00:02")
+# BLE Dongle         Band.connect(transport="ble_dongle", port="COM6", address="020000000002")
+# ESP-NOW Dongle     Band.connect(transport="esp_now", port="COM7", address="020000000001")
+with Band.connect(transport="wifi", address="020000000001") as band:
+    info = band.query_info()
+    print(info.transport, info.hand, info.hand_code)
+    for block in band.stream(seconds=10, sync=True):
+        print(block.kind, block.seq, len(block.values), block.gap_before)
+    print(band.health())
+```
+
+- BLE 直连在 Windows 或 Linux 上按服务 UUID 和地址筛选，使用实时 R6F2、20 点 IMU 与 F2/F3。保持蓝牙开启，Linux 需要 BlueZ。扫描采用同步调用。
+- Wi-Fi 实时采集使用 UDP。腕带须已配网并与电脑同一局域网。允许入站 3399、3333、3334、3340 和腕带 3335 控制应答。同一主机仅运行一个 Wi-Fi 接收进程，关闭占用端口的 Viewer。此接口不下载历史批次。
+- 接收器按串口扫描，例如 `discover(['COM6'], transport='ble_dongle')`。BLE 接收器读取已保存的配对地址，ESP-NOW 接收器按诊断源筛选。两者均需独占串口并持续迭代，关闭时自动释放。
+- Wi-Fi 和 ESP-NOW 遇到肌电缺口时请求最近最多 200 点，等待最多约 80 ms 后保留缺口。无线设备不一定返回 SN、固件或手别，缺失字段为 None 或 unknown。未获得有效对时时保留设备时间。详见[协议](../../docs/protocol/README.md)
+
 ## 使用 USB
 
 ### 查询已开机的腕带
@@ -49,9 +88,9 @@ with Band.connect(transport="usb", port="COM5") as band:
 | --- | --- |
 | `discover(candidates=None)` | 返回已核验的 DeviceInfo 列表，含 port、device_id、hand、firmware、battery_mv、battery_percent、vbus、emg_ready 和 imu_ready。缺少电量百分比时返回 None |
 | `info.sn / hand_id / hand_code / hand_code_stored` | 数字 SN 保留前导零。旧回包只有 ID 时 hand_code 为 None。存储标志说明完整码是否由设备持久保存 |
-| `band.query_info()` | 已打开串口且尚未开始采集时查询。查询期间的样本不进入录制 |
+| `band.query_info()` | 建立连接且尚未开始采集时查询。查询期间的样本不进入录制 |
 | `band.health()` | 获取当前或最近一次采集的[质量报告](../../docs/data-files.md)，分路记录样本率、停更、异常、肌电 RMS 等 |
-| `record_pair(left, right, directory, seconds=10)` | 两个已发现的 DeviceInfo，按[双腕带指南](../../docs/sop/dual-recording.md)录制。目录须为新目录 |
+| `record_pair(left, right, directory, seconds=10)` | 两个已发现的 USB DeviceInfo，按[双腕带指南](../../docs/sop/dual-recording.md)录制。目录须为新目录 |
 | `ports()` | 列出串口名称，不发送探测帧。结果可能包含其他设备 |
 | `Band.connect(port=..., expected_id=...)` | 进入上下文时探测并认领。可选 expected_id 为上次连接的 `band.device_id`，用于重连核对 |
 | `Band.replay(path)` | 读取十六进制样本，按文件顺序一次性输出。每次回放创建新会话 |
@@ -62,6 +101,6 @@ with Band.connect(transport="usb", port="COM5") as band:
 | `block.q15 / heading_unc_deg / mag_gain8` | 逐点四元数 w、x、y、z 与两个辅助字段。使用 `pose=True` 追加到 IMU CSV |
 | `Recorder(directory, sync=False, pose=False)` | 用 `write(block)` 保存数据。开启 sync 时追加主机时间与 RTT 列。退出上下文后关闭文件。目标 CSV 已存在时拒绝覆盖 |
 
-实时采集持续消费迭代器才能定时续租。把耗时计算移出读循环。约 3 秒未找到腕带或收不到所选流的有效数据会抛出 `TimeoutError`。串口失败捕获 `OSError`。重新接入时创建新会话。`band.rejected` 统计被拒绝的候选帧，`rec.gaps` 统计序号不连续事件，均非精确丢包数。
+实时采集持续消费迭代器才能定时续租。把耗时计算移出读循环。连接建立后约 3 秒收不到所选流的有效数据会抛出 `TimeoutError`。串口失败捕获 `OSError`。重新接入时创建新会话。`band.rejected` 统计被拒绝的候选帧，`rec.gaps` 统计序号不连续事件，均非精确丢包数。
 
 从根目录运行 `python -m unittest discover -s sdk/python/tests -v`。测试使用合成数据和模拟串口，不向真实设备发送命令。

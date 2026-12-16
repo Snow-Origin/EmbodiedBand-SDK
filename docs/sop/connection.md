@@ -16,7 +16,7 @@
 
 ![五种连接路径对照，USB 蓝牙网关和 Wi-Fi 私有协议需要接收器](../assets/paths.svg)
 
-以下方式可在 V1.68 Viewer 左上角选择，需要相应的固件或配件。Python SDK 的 USB 示例只连接腕带本身。
+以下方式可在 V1.68 Viewer 左上角选择，需要相应的固件或配件。[Python](../../sdk/python/README.md) 和 [ROS 2](../../ros2/README.md) 可通过 transport 选择同样的五种连接。
 
 | 接法 | 如何区分 |
 | --- | --- |

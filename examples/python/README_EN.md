@@ -29,3 +29,17 @@ Ctrl+C stops continuous examples. Example 04 restores a session on the same port
 Example 07 prompts you to rest, grip gently, relax and rotate slowly. Each live phase lasts three seconds by default. Change this with `--phase-seconds 5`. Open `motion.svg` in the printed folder. `motion.json` stores counts and metrics. Live runs also save the two CSV files.
 
 EMG uses per-channel RMS after mean removal, then takes the root mean square across all 16 channels. The gyroscope metric is the RMS magnitude of the angular velocity vector. The plots have separate scales in raw counts. Compare like signals at the same settings. Phase assignment follows host arrival time without compensating for reaction or transfer delays. These are prompted movements, not automatic gesture classification.
+
+
+## Wireless examples
+
+Scan with 05 before connecting. Scripts 02, 03, 04 and 07 share the same live selectors. Example 06 uses dual USB. Replace sample addresses.
+
+```bash
+python examples/python/05_devices.py --transport wifi --full-id
+python examples/python/02_stream.py --transport wifi --address 020000000001
+python examples/python/03_record.py --transport ble --address 020000000002 --seconds 10
+python examples/python/05_devices.py --transport ble_dongle --port COM6 --full-id
+python examples/python/02_stream.py --transport ble_dongle --port COM6 --address 020000000002
+python examples/python/02_stream.py --transport esp_now --port COM7 --address 020000000001
+```

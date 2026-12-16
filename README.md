@@ -2,7 +2,7 @@
 
 **简体中文** · [English](README_EN.md)
 
-**XJ002 具身手环 · V1.68　｜　USB 有线直连　｜　SDK 0.4.5 预览**
+**XJ002 具身手环 · V1.68　｜　USB 有线直连　｜　SDK 0.4.6 预览**
 
 [Releases](https://github.com/Snow-Origin/EmbodiedBand-SDK/releases) · [SDK 总览](sdk/README.md) · [兼容矩阵](docs/compatibility.md) · [发布与验收](docs/release.md)
 
@@ -54,7 +54,7 @@ python examples/python/01_replay.py
 python examples/python/07_motion.py --demo
 ```
 
-看到 `EMG 16 / IMU 10 samples OK` 表示样例通过。Python SDK 的实时接口当前只提供 USB 直连。Viewer 另有 BLE、Wi-Fi UDP 和两种接收器入口。当前为开发预览，实机兼容范围待验证。
+看到 `EMG 16 / IMU 10 samples OK` 表示样例通过。[Python](sdk/python/README.md)、[ROS 2](ros2/README.md) 和 Viewer 默认有线直连，也支持 BLE、Wi-Fi UDP、BLE Dongle 和 ESP-NOW Dongle。当前为开发预览，实机兼容范围待验证。
 
 动作示例使用合成数据生成下图。连接腕带时可按提示完成四个动作，查看自己的对照结果。
 

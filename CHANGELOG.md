@@ -2,6 +2,11 @@
 
 **简体中文** · [English](CHANGELOG_EN.md)
 
+## 0.4.6 · 无线采集
+
+- Python 与 ROS 2 新增 BLE、普通 Wi-Fi UDP、BLE Dongle 和 ESP-NOW Dongle，默认仍为 USB 直连。
+- 新增按地址发现和核对手别、F2/F3 重组、ER/BP1 解码、缺口补发及链路状态。[连接示例](sdk/python/README.md)
+
 ## 0.4.5 · 统一 SDK 交付
 
 - C/C++、Python 和 ROS 2 统一使用 0.4.5，通过 [SDK 总览](sdk/README.md) 分别接入。发布包内附 Python wheel 和校验清单。

@@ -4,15 +4,15 @@
 
 [首页](../README.md) · [USB 协议](protocol/usb.md) · [五种连接协议](protocol/README.md)
 
-![Viewer 提供五个连接入口，Python SDK 的实时接口目前只实现 USB 直连](assets/paths.svg)
+![Viewer、Python、ROS 2 均提供五种连接，默认有线](assets/paths.svg)
 
-SDK **0.4.5** 对照 XJ002 **V1.68** 腕带固件 **0.3.7** 的有线协议开发。0.3.7 是参考版本，尚未确定最低兼容固件。查看[机器可读矩阵](compatibility.json)和[版本发布说明](release.md)。
+SDK **0.4.6** 对照 XJ002 **V1.68** 腕带固件 **0.3.7** 的通信协议开发。0.3.7 是参考版本，尚未确定最低兼容固件。查看[机器可读矩阵](compatibility.json)和[版本发布说明](release.md)。
 
 | 组合 | 当前范围 | 验证状态 |
 | --- | --- | --- |
-| [C / C++ SDK](../sdk/c/README.md) · 0.4.5 | C99，C++11 调用，Linux USB，离线回放 | Linux 静态与动态库、虚拟串口已测。Cortex-M4 仅交叉编译，实机待验 |
+| [C / C++ SDK](../sdk/c/README.md) · 0.4.6 | C99，C++11 调用，Linux USB，离线回放 | Linux 静态与动态库、虚拟串口已测。Cortex-M4 仅交叉编译，实机待验 |
 | C SDK · 无线 | Linux UDP 示例、BLE 通知解码、网关 USB 帧解析 | 需自行管理连接与重排，实机待验 |
-| [ROS 2 Jazzy](../ros2/README.md) · Ubuntu 24.04 | 五个话题、单带与双带 USB、回放 | 离线 CI，实机吞吐待验 |
+| [ROS 2 Jazzy](../ros2/README.md) · Ubuntu 24.04 | 五个话题、五种连接、回放 | 离线 CI，实机吞吐待验 |
 | Windows · Python 3.12 · pySerial 3.5 | 安装、回放、CSV、模拟串口 | 已离线测试 |
 | SDK · 单腕带主动发现 | 69 B 状态、手别查询、电量字段 | 模拟串口已测，实机待验 |
 | SDK · 两个原生 USB 串口 | 左右手 ID、双路时钟交换与分目录录制 | 模拟时序已测，同步精度与长期漂移待实测 |
@@ -20,7 +20,7 @@ SDK **0.4.5** 对照 XJ002 **V1.68** 腕带固件 **0.3.7** 的有线协议开�
 | XJ002 V1.68 · 腕带 USB 直连 · 无接收器 | EMG R6F2 / v2，IMU v6–v11 | 已实现接收，实机待验 |
 | V1.68 Viewer · Windows · Python 3.12 · PySide6 6.8.3 | 默认 USB 有线，另有 BLE、Wi-Fi UDP 和两种接收器入口 | 已离线检查 QML 加载和选项切换，实机待验 |
 | [Viewer 烧录](sop/firmware.md) · esptool 4.13.0 | V1.68 格式 2 的 `.sofw`，腕带与 Dongle 分别通过 USB 写入 | 已离线导入 0.3.7 USB 包，模拟写入与回读，实机待验 |
-| Python SDK · BLE、普通 Wi-Fi、BLE / ESP-NOW 接收器 | 通信参考 | SDK 暂无对应传输接口 |
+| Python / ROS 2 · BLE、Wi-Fi UDP、BLE / ESP-NOW 接收器 | [无线连接](../sdk/python/README.md) | BLE 模拟、UDP 回环和接收器模拟已测，实机待验 |
 
 V1.68 是产品硬件版本。SDK、腕带固件、接收器固件各自编号。使用指南以有线为默认入口。部分测试固件（例如 0.3.6）可能默认 BLE，重新开机还可能恢复设备保存的设置。请按实际灯色选模式。
 

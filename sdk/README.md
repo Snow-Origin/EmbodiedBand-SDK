@@ -1,4 +1,4 @@
-# EmbodiedBand SDK · 0.4.5
+# EmbodiedBand SDK · 0.4.6
 
 **简体中文** · [English](README_EN.md)
 
@@ -13,3 +13,8 @@ XJ002 V1.68 默认使用 USB 数据线直连。请完整解压，保留目录结
 无设备时先试 [Python 离线示例](../examples/python/README.md)。使用图形界面请打开 [Viewer 指南](../tools/viewer/README.md)。
 
 ![USB](../docs/assets/usb-session.svg)
+
+
+[Python](python/README.md) 与 [ROS 2](../ros2/README.md) 使用相同的 transport 值，默认 usb。
+
+![transport](../docs/assets/paths.svg)

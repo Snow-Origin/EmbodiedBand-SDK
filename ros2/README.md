@@ -32,10 +32,11 @@ ros2 topic echo /xj002/single/emg --qos-reliability best_effort --once
 ros2 run embodiedband_ros bridge --ros-args -p replay:="$PWD/samples/session-01.hex"
 ```
 
-默认等 2 秒后发出 16 个 EMG 时刻和 10 个 IMU 时刻，然后退出。首块 `first_seq=100`。样例的时间标志为 3，没有新磁场标记，因此标准磁场话题无消息。可运行下列测试，其中第一项用临时样例增加一次新磁场事件，第二项录放左右手 EMG。
+默认等 2 秒后发出 16 个 EMG 时刻和 10 个 IMU 时刻，然后退出。首块 `first_seq=100`。样例的时间标志为 3，没有新磁场标记，因此标准磁场话题无消息。可运行下列测试，其中第一项用临时样例增加一次新磁场事件，第二项在本机通过 UDP 模拟腕带并验证订阅端，第三项录放左右手 EMG。请在隔离环境中运行，确保 UDP 端口 3333–3335、3340 和 3399 空闲。
 
 ```bash
 python3 ros2/test_bridge.py -v
+python3 ros2/test_wifi.py
 python3 ros2/test_bag.py
 ```
 
@@ -48,7 +49,25 @@ ros2 run embodiedband_ros bridge --ros-args -p port:=/dev/ttyACM0
 ros2 launch embodiedband_ros dual.launch.py left_port:=/dev/ttyACM0 right_port:=/dev/ttyACM1
 ```
 
-`port` 与 `replay` 只能选一项。默认 `side:=single` 接受未分配的腕带。指定 `left` 或 `right` 时，实机手别必须匹配，否则该节点退出。双手启动使用独立进程，一侧停止后另一侧仍可能继续。请检查两个 status。回放中的 side 仅指定话题路径。
+回放参数 `replay` 不能与实机连接参数混用。默认 `side:=single` 接受未分配的腕带。指定 `left` 或 `right` 时，实机手别必须匹配，否则该节点退出。双手启动使用独立进程，一侧停止后另一侧仍可能继续。请检查两个 status。回放中的 side 仅指定话题路径。
+
+### 无线启动
+
+默认 `transport:=usb`。以下命令各选一条。先用 [Python SDK](../sdk/python/README.md) 扫描腕带，替换示例串口和地址。BLE 直连需在运行 ROS 节点的 Python 环境安装 Bleak，例如使用能访问 ROS 包的虚拟环境并执行 `python -m pip install "./sdk/python[ble]"`，确认节点实际使用相同解释器。
+
+```bash
+ros2 run embodiedband_ros bridge --ros-args -p transport:=ble -p address:=02:00:00:00:00:02
+ros2 run embodiedband_ros bridge --ros-args -p transport:=wifi -p address:=02:00:00:00:00:01
+ros2 run embodiedband_ros bridge --ros-args -p transport:=ble_dongle -p port:=/dev/ttyACM0 -p address:=02:00:00:00:00:02
+ros2 run embodiedband_ros bridge --ros-args -p transport:=esp_now -p port:=/dev/ttyACM1 -p address:=02:00:00:00:00:01
+ros2 topic echo /xj002/single/status --once
+```
+
+`status.source` 返回实际连接方式。双手可独立选择链路，例如左手有线、右手 BLE。接收器分别使用独立串口，普通 Wi-Fi UDP 每台主机限一个接收节点。两只 Wi-Fi 腕带使用两台主机，分别指定 side。
+
+```bash
+ros2 launch embodiedband_ros dual.launch.py left_port:=/dev/ttyACM0 right_transport:=ble right_address:=02:00:00:00:00:02
+```
 
 ## 4 · 订阅与录包
 
@@ -62,7 +81,7 @@ ros2 launch embodiedband_ros dual.launch.py left_port:=/dev/ttyACM0 right_port:=
 | magnetic_field | sensor_msgs/MagneticField | 单位 T，要求 bit1、bit2 均置位并去重连续相同磁场时间 |
 | status | [BandStatus](embodiedband_ros/msg/BandStatus.msg) | 采集中约每秒更新设备手别、版本、电池、双流计数、缺口和已对齐点数。电池未知为 −1 |
 
-数据块的 header 是节点收块时间。`device_time_us` 保留设备时钟。USB 默认同步，`host_time_us` 为空、`sync_rtt_us=-1` 表示没有可用映射。标准话题在映射可用且六轴时间有效时使用估算时刻，磁场另加回绕修正后的时间差。其余情况沿用收块时间。严格对齐请用原始块和时间标志，不能只用 header。使用系统时钟，禁用 use_sim_time。
+数据块的 header 是节点收块时间。`device_time_us` 保留设备时钟。实时连接默认启用同步，`host_time_us` 为空、`sync_rtt_us=-1` 表示没有可用映射。标准话题在映射可用且六轴时间有效时使用估算时刻，磁场另加回绕修正后的时间差。其余情况沿用收块时间。严格对齐请用原始块和时间标志，不能只用 header。使用系统时钟，禁用 use_sim_time。
 
 ```bash
 ros2 bag record -o pair --topics /xj002/left/emg /xj002/right/emg /xj002/left/imu_raw /xj002/right/imu_raw

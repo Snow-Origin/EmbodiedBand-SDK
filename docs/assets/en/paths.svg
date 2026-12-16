@@ -1,10 +1,10 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 298" width="900" height="298" role="img" aria-labelledby="title desc" font-family="Segoe UI, Microsoft YaHei, PingFang SC, Noto Sans CJK SC, sans-serif">
   <title id="title">Viewer connections and SDK support</title>
-  <desc id="desc">Viewer mode · Band to computer · USB wired · Band · USB-C data cable · PC · Yes · Direct BLE · Band · PC Bluetooth · PC · No · Band · Same LAN · PC · No · USB BLE gateway · Band · BLE receiver · PC · No · Wi-Fi private · Band · ESP-NOW receiver · PC · No</desc>
+  <desc id="desc">USB is the default. Python and ROS 2 also support BLE, Wi-Fi UDP and both gateways.</desc>
   <rect x="1" y="1" width="898" height="296" rx="15" fill="#f5f8fc" stroke="#cbd9e7"/>
   <text x="26" y="35" text-anchor="start" font-size="16" font-weight="600" fill="#415874">Viewer mode</text>
   <text x="289" y="35" text-anchor="start" font-size="16" font-weight="600" fill="#415874">Band to computer</text>
-  <text x="798" y="35" text-anchor="middle" font-size="18" font-weight="700" fill="#415874">Python SDK</text>
+  <text x="798" y="35" text-anchor="middle" font-size="18" font-weight="700" fill="#415874">Python / ROS 2</text>
   <rect x="17" y="46" width="866" height="42" rx="6" fill="#e5efff" stroke="none"/>
   <text x="28" y="73" text-anchor="start" font-size="16" font-weight="600" fill="#1e57c6">USB wired</text>
   <text x="253" y="73" text-anchor="start" font-size="15" font-weight="500" fill="#415874">Band</text>
@@ -14,7 +14,7 @@
   <path d="M570 66L636 66" stroke="#415874" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
   <path d="M629 61L636 66L629 71" stroke="#415874" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
   <text x="649" y="73" text-anchor="start" font-size="15" font-weight="500" fill="#415874">PC</text>
-  <text x="797" y="73" text-anchor="middle" font-size="16" font-weight="600" fill="#1e57c6">Yes</text>
+  <text x="797" y="73" text-anchor="middle" font-size="16" font-weight="600" fill="#1e57c6">usb</text>
   <rect x="17" y="94" width="866" height="42" rx="6" fill="#ffffff" stroke="none"/>
   <text x="28" y="121" text-anchor="start" font-size="16" font-weight="600" fill="#162940">Direct BLE</text>
   <text x="253" y="121" text-anchor="start" font-size="15" font-weight="500" fill="#415874">Band</text>
@@ -24,7 +24,7 @@
   <path d="M570 114L636 114" stroke="#415874" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
   <path d="M629 109L636 114L629 119" stroke="#415874" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
   <text x="649" y="121" text-anchor="start" font-size="15" font-weight="500" fill="#415874">PC</text>
-  <text x="797" y="121" text-anchor="middle" font-size="16" font-weight="600" fill="#415874">No</text>
+  <text x="797" y="121" text-anchor="middle" font-size="16" font-weight="600" fill="#415874">ble</text>
   <rect x="17" y="142" width="866" height="42" rx="6" fill="#ffffff" stroke="none"/>
   <text x="28" y="169" text-anchor="start" font-size="18" font-weight="600" fill="#162940">Wi-Fi UDP</text>
   <text x="253" y="169" text-anchor="start" font-size="15" font-weight="500" fill="#415874">Band</text>
@@ -34,7 +34,7 @@
   <path d="M570 162L636 162" stroke="#415874" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
   <path d="M629 157L636 162L629 167" stroke="#415874" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
   <text x="649" y="169" text-anchor="start" font-size="15" font-weight="500" fill="#415874">PC</text>
-  <text x="797" y="169" text-anchor="middle" font-size="16" font-weight="600" fill="#415874">No</text>
+  <text x="797" y="169" text-anchor="middle" font-size="16" font-weight="600" fill="#415874">wifi</text>
   <rect x="17" y="190" width="866" height="42" rx="6" fill="#ffffff" stroke="none"/>
   <text x="28" y="217" text-anchor="start" font-size="16" font-weight="600" fill="#162940">USB BLE gateway</text>
   <text x="253" y="217" text-anchor="start" font-size="15" font-weight="500" fill="#415874">Band</text>
@@ -45,7 +45,7 @@
   <path d="M629 205L636 210L629 215" stroke="#415874" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
   <text x="604" y="205" text-anchor="middle" font-size="12" font-weight="600" fill="#6844bc">USB</text>
   <text x="649" y="217" text-anchor="start" font-size="15" font-weight="500" fill="#415874">PC</text>
-  <text x="797" y="217" text-anchor="middle" font-size="16" font-weight="600" fill="#415874">No</text>
+  <text x="797" y="217" text-anchor="middle" font-size="16" font-weight="600" fill="#415874">ble_dongle</text>
   <rect x="17" y="238" width="866" height="42" rx="6" fill="#ffffff" stroke="none"/>
   <text x="28" y="265" text-anchor="start" font-size="16" font-weight="600" fill="#162940">Wi-Fi private</text>
   <text x="253" y="265" text-anchor="start" font-size="15" font-weight="500" fill="#415874">Band</text>
@@ -56,5 +56,5 @@
   <path d="M629 253L636 258L629 263" stroke="#415874" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
   <text x="604" y="253" text-anchor="middle" font-size="12" font-weight="600" fill="#6844bc">USB</text>
   <text x="649" y="265" text-anchor="start" font-size="15" font-weight="500" fill="#415874">PC</text>
-  <text x="797" y="265" text-anchor="middle" font-size="16" font-weight="600" fill="#415874">No</text>
+  <text x="797" y="265" text-anchor="middle" font-size="16" font-weight="600" fill="#415874">esp_now</text>
 </svg>

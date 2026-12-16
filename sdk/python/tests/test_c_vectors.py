@@ -4,6 +4,7 @@ import re
 import struct
 import unittest
 
+from embodiedband._emg import unpack_emg
 from embodiedband.usb import Decoder
 from test_usb import frame
 
@@ -19,7 +20,10 @@ class SharedVectors(unittest.TestCase):
             if not key.startswith("wire"):
                 continue
             expected = vectors[key.replace("wire", "expected")]
-            if wire.startswith(b"R6F2"):
+            if wire.startswith((b"ER", b"\xac\x01")):
+                self.assertEqual(b"".join(unpack_emg(wire)), expected, key)
+                seen.add(wire[:3] if wire.startswith(b"ER") else b"BP1")
+            elif wire.startswith(b"R6F2"):
                 seen.add("R6F2")
                 block, = Decoder().feed(frame(1, wire))
                 self.assertEqual(len(block.values) * 64, len(expected))
@@ -42,4 +46,4 @@ class SharedVectors(unittest.TestCase):
                     self.assertEqual(block.q15[j], struct.unpack_from("<4h", expected, h+20*n+8*j))
                     self.assertEqual((block.device_time_us[j], block.mag_time_us[j], block.time_flags[j]),
                                      struct.unpack_from("<IIB", expected, h+28*n+9*j))
-        self.assertEqual(seen, {"R6F2", 8, 9, 10, 11})
+        self.assertEqual(seen, {b"ER\2", b"ER\3", b"BP1", "R6F2", 8, 9, 10, 11})

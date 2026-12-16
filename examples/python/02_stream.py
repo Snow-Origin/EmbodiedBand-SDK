@@ -1,20 +1,22 @@
-"""List serial ports, or show a live USB summary once per second."""
+"""List serial ports, or show a live summary once per second."""
 import argparse
 from time import monotonic
 
-from embodiedband import Band, ports
+from embodiedband import TRANSPORTS, Band, ports
 
 parser = argparse.ArgumentParser(description=__doc__)
-parser.add_argument("--port", help="Native USB wristband port, e.g. COM5")
+parser.add_argument("--transport", choices=TRANSPORTS, default="usb")
+parser.add_argument("--address", help="Selected wireless wristband MAC")
+parser.add_argument("--port", help="Wristband or Dongle serial port")
 args = parser.parse_args()
-if not args.port:
+if args.transport == 'usb' and not args.port and not args.address:
     print("Serial ports:", ", ".join(ports()) or "none")
     raise SystemExit
 
 counts = {"emg": 0, "imu": 0}
 gaps = 0
 next_report = monotonic() + 1
-with Band.connect(port=args.port) as band:
+with Band.connect(transport=args.transport, address=args.address, port=args.port) as band:
     for block in band.stream():
         counts[block.kind] += len(block.values)
         gaps += int(block.gap_before)

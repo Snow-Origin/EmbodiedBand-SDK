@@ -2,7 +2,7 @@
 
 [简体中文](README.md) · **English**
 
-**XJ002 V1.68 · Direct USB · SDK 0.4.5 preview**
+**XJ002 V1.68 · Direct USB · SDK 0.4.6 preview**
 
 [Releases](https://github.com/Snow-Origin/EmbodiedBand-SDK/releases) · [SDK index](sdk/README_EN.md) · [Compatibility](docs/compatibility_EN.md) · [Builds and releases](docs/release_EN.md)
 
@@ -47,6 +47,6 @@ python examples/python/01_replay.py
 python examples/python/07_motion.py --demo --lang en
 ```
 
-Expect `EMG 16 / IMU 10 samples OK`. The motion example generates a comparison chart. Live Python capture currently supports direct USB only. The Viewer also has BLE, Wi-Fi UDP and two receiver modes. Hardware verification is pending.
+Expect `EMG 16 / IMU 10 samples OK`. The motion example generates a comparison chart. [Python](sdk/python/README_EN.md), [ROS 2](ros2/README_EN.md) and Viewer default to USB and also support BLE, Wi-Fi UDP, BLE Dongle and ESP-NOW Dongle. Hardware verification is pending.
 
 ![Synthetic motion comparison](docs/assets/en/motion.svg)

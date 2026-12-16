@@ -1,10 +1,10 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 298" width="900" height="298" role="img" aria-labelledby="title desc" font-family="Segoe UI, Microsoft YaHei, PingFang SC, Noto Sans CJK SC, sans-serif">
   <title id="title">五个 Viewer 入口与 SDK 支持范围</title>
-  <desc id="desc">USB 数据线直连为默认方式，Python SDK 实时接口仅支持该方式。BLE 和普通 Wi-Fi 可直连，蓝牙网关与 Wi-Fi 私有协议需接收器。</desc>
+  <desc id="desc">Python 和 ROS 2 默认使用 USB 直连，也支持 BLE、Wi-Fi UDP 及两种接收器。</desc>
   <rect x="1" y="1" width="898" height="296" rx="15" fill="#f5f8fc" stroke="#cbd9e7"/>
   <text x="26" y="35" text-anchor="start" font-size="18" font-weight="600" fill="#415874">Viewer 入口</text>
   <text x="289" y="35" text-anchor="start" font-size="18" font-weight="600" fill="#415874">腕带到电脑的路径</text>
-  <text x="798" y="35" text-anchor="middle" font-size="18" font-weight="700" fill="#415874">Python SDK</text>
+  <text x="798" y="35" text-anchor="middle" font-size="18" font-weight="700" fill="#415874">Python / ROS 2</text>
   <rect x="17" y="46" width="866" height="42" rx="6" fill="#e5efff" stroke="none"/>
   <text x="28" y="73" text-anchor="start" font-size="18" font-weight="600" fill="#1e57c6">USB 有线</text>
   <text x="253" y="73" text-anchor="start" font-size="17" font-weight="500" fill="#415874">腕带</text>
@@ -14,7 +14,7 @@
   <path d="M570 66L636 66" stroke="#415874" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
   <path d="M629 61L636 66L629 71" stroke="#415874" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
   <text x="649" y="73" text-anchor="start" font-size="17" font-weight="500" fill="#415874">电脑</text>
-  <text x="797" y="73" text-anchor="middle" font-size="18" font-weight="600" fill="#1e57c6">已实现</text>
+  <text x="797" y="73" text-anchor="middle" font-size="18" font-weight="600" fill="#1e57c6">usb</text>
   <rect x="17" y="94" width="866" height="42" rx="6" fill="#ffffff" stroke="none"/>
   <text x="28" y="121" text-anchor="start" font-size="18" font-weight="600" fill="#162940">BLE 直连</text>
   <text x="253" y="121" text-anchor="start" font-size="17" font-weight="500" fill="#415874">腕带</text>
@@ -24,7 +24,7 @@
   <path d="M570 114L636 114" stroke="#415874" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
   <path d="M629 109L636 114L629 119" stroke="#415874" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
   <text x="649" y="121" text-anchor="start" font-size="17" font-weight="500" fill="#415874">电脑</text>
-  <text x="797" y="121" text-anchor="middle" font-size="18" font-weight="600" fill="#415874">暂未实现</text>
+  <text x="797" y="121" text-anchor="middle" font-size="18" font-weight="600" fill="#415874">ble</text>
   <rect x="17" y="142" width="866" height="42" rx="6" fill="#ffffff" stroke="none"/>
   <text x="28" y="169" text-anchor="start" font-size="18" font-weight="600" fill="#162940">Wi-Fi UDP</text>
   <text x="253" y="169" text-anchor="start" font-size="17" font-weight="500" fill="#415874">腕带</text>
@@ -34,7 +34,7 @@
   <path d="M570 162L636 162" stroke="#415874" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
   <path d="M629 157L636 162L629 167" stroke="#415874" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
   <text x="649" y="169" text-anchor="start" font-size="17" font-weight="500" fill="#415874">电脑</text>
-  <text x="797" y="169" text-anchor="middle" font-size="18" font-weight="600" fill="#415874">暂未实现</text>
+  <text x="797" y="169" text-anchor="middle" font-size="18" font-weight="600" fill="#415874">wifi</text>
   <rect x="17" y="190" width="866" height="42" rx="6" fill="#ffffff" stroke="none"/>
   <text x="28" y="217" text-anchor="start" font-size="18" font-weight="600" fill="#162940">USB 蓝牙网关</text>
   <text x="253" y="217" text-anchor="start" font-size="17" font-weight="500" fill="#415874">腕带</text>
@@ -45,7 +45,7 @@
   <path d="M629 205L636 210L629 215" stroke="#415874" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
   <text x="604" y="205" text-anchor="middle" font-size="12" font-weight="600" fill="#6844bc">USB</text>
   <text x="649" y="217" text-anchor="start" font-size="17" font-weight="500" fill="#415874">电脑</text>
-  <text x="797" y="217" text-anchor="middle" font-size="18" font-weight="600" fill="#415874">暂未实现</text>
+  <text x="797" y="217" text-anchor="middle" font-size="18" font-weight="600" fill="#415874">ble_dongle</text>
   <rect x="17" y="238" width="866" height="42" rx="6" fill="#ffffff" stroke="none"/>
   <text x="28" y="265" text-anchor="start" font-size="18" font-weight="600" fill="#162940">Wi-Fi 私有协议</text>
   <text x="253" y="265" text-anchor="start" font-size="17" font-weight="500" fill="#415874">腕带</text>
@@ -56,5 +56,5 @@
   <path d="M629 253L636 258L629 263" stroke="#415874" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
   <text x="604" y="253" text-anchor="middle" font-size="12" font-weight="600" fill="#6844bc">USB</text>
   <text x="649" y="265" text-anchor="start" font-size="17" font-weight="500" fill="#415874">电脑</text>
-  <text x="797" y="265" text-anchor="middle" font-size="18" font-weight="600" fill="#415874">暂未实现</text>
+  <text x="797" y="265" text-anchor="middle" font-size="18" font-weight="600" fill="#415874">esp_now</text>
 </svg>

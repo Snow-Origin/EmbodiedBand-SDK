@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""One USB session or one finite replay per ROS process."""
+"""One live session or one finite replay per ROS process."""
 import time
 
 import rclpy
@@ -14,7 +14,7 @@ from embodiedband_ros.msg import BandStatus, EmgBlock, ImuBlock
 
 
 def sample_header(receipt, block, i, magnetic=False):
-    # USB alignment is in system time. Without it, retain the receipt timestamp.
+    # Clock alignment is in system time. Without it, retain the receipt timestamp.
     if not block.host_time_us or not block.time_flags[i] & 1:
         return receipt
     us = block.host_time_us[i]
@@ -27,17 +27,19 @@ def sample_header(receipt, block, i, magnetic=False):
 class Bridge(Node):
     def __init__(self):
         super().__init__("xj002_bridge")
+        self.transport = self.declare_parameter("transport", "usb").value
+        self.address = self.declare_parameter("address", "").value
         self.port = self.declare_parameter("port", "").value
         self.replay = self.declare_parameter("replay", "").value
         self.side = self.declare_parameter("side", "single").value
         self.delay = self.declare_parameter("replay_delay", 2.0).value
         self.sync = self.declare_parameter("sync", True).value
-        if bool(self.port) == bool(self.replay):
-            raise ValueError("Specify exactly one of port or replay")
+        if self.replay and (self.port or self.address or self.transport != "usb"):
+            raise ValueError("Replay cannot be combined with live connection settings")
         if self.side not in ("left", "right", "single"):
             raise ValueError("side must be left, right or single")
         if self.get_parameter("use_sim_time").value:
-            raise ValueError("USB and replay use host time. Disable use_sim_time.")
+            raise ValueError("Live sessions and replay use host time. Disable use_sim_time.")
         self.frame = "xj002_" + self.side
         prefix = "xj002/" + self.side + "/"
         qos = QoSProfile(depth=64, reliability=ReliabilityPolicy.BEST_EFFORT)
@@ -78,7 +80,7 @@ class Bridge(Node):
                 self.last_mag = b.mag_time_us[i]
 
     def publish_status(self, info, report):
-        msg = BandStatus(header=self.header(), source="replay" if self.replay else "usb",
+        msg = BandStatus(header=self.header(), source="replay" if self.replay else self.transport,
                          hand=info.hand, firmware=info.firmware or "",
                          battery_mv=info.battery_mv if info.battery_mv is not None else -1,
                          battery_percent=float(info.battery_percent if info.battery_percent is not None else -1),
@@ -95,7 +97,8 @@ class Bridge(Node):
             info = DeviceInfo("", "")
             time.sleep(self.delay)  # Let subscribers discover a one-shot replay.
         else:
-            band = Band.connect(port=self.port)
+            band = Band.connect(transport=self.transport, port=self.port or None,
+                                address=self.address or None)
         with band:
             if not self.replay:
                 info = band.query_info()

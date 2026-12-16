@@ -1,4 +1,4 @@
-"""V1.68 USB time exchange. Only matched, recent results can timestamp samples."""
+"""V1.68 live time exchange. Only matched, recent results can timestamp samples."""
 import struct
 from time import monotonic_ns, time_ns
 

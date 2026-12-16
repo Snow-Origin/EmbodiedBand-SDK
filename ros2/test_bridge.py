@@ -25,12 +25,41 @@ class ReplayTest(unittest.TestCase):
         node = Bridge()
         self.addCleanup(node.destroy_node)
         with patch.object(Band, "connect") as connect:
-            session = connect.return_value.__enter__.return_value
+            session = connect.return_value
             for hand in ("right", "unassigned", "unknown"):
                 session.query_info.return_value.hand = hand
                 with self.assertRaisesRegex(ValueError, "Requested left"):
                     node.run()
             session.stream.assert_not_called()
+
+    def test_wireless_sources(self):
+        from embodiedband import DeviceInfo, TRANSPORTS
+        for name in TRANSPORTS:
+            with self.subTest(name=name):
+                port = "mock" if name in ("usb", "esp_now", "ble_dongle") else None
+                address = "02:00:00:00:00:01" if name != "usb" else None
+                args = ["--ros-args", "-p", "transport:="+name]
+                if port:
+                    args.extend(["-p", "port:="+port])
+                if address:
+                    args.extend(["-p", "address:="+address])
+                rclpy.init(args=args)
+                try:
+                    node = Bridge()
+                    try:
+                        with patch.object(Band, "connect") as connect, patch.object(node, "status") as status:
+                            session = connect.return_value
+                            session.query_info.return_value = DeviceInfo(port or "", "", hand="left")
+                            replay = Band.replay("samples/session-01.hex")
+                            session.stream.return_value = list(replay.stream())
+                            session.health.return_value = replay.health()
+                            node.run()
+                            connect.assert_called_once_with(transport=name, port=port, address=address)
+                            self.assertEqual(status.publish.call_args.args[0].source, name)
+                    finally:
+                        node.destroy_node()
+                finally:
+                    rclpy.try_shutdown()
 
     def test_wrap(self):
         _, b = Band.replay("samples/session-01.hex").stream()

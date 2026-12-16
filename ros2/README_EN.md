@@ -4,7 +4,7 @@
 
 [Home](../README_EN.md) · [Electrodes and units](../docs/protocol/electrodes_EN.md) · [Timing](../docs/protocol/data-model_EN.md)
 
-![Five topics per USB device or replay file](../docs/assets/en/ros2.svg)
+![Five topics per live device or replay file](../docs/assets/en/ros2.svg)
 
 ## 1 · Build
 
@@ -32,10 +32,11 @@ ros2 topic echo /xj002/single/emg --qos-reliability best_effort --once
 ros2 run embodiedband_ros bridge --ros-args -p replay:="$PWD/samples/session-01.hex"
 ```
 
-After a 2 s discovery delay the replay emits 16 EMG and 10 IMU samples, then exits. Expect `first_seq=100`. The sample flags are 3, with no fresh magnetic event, so the standard magnetic topic stays silent. The first test below sets one fresh flag in a temporary fixture. The second records and plays both EMG streams.
+After a 2 s discovery delay the replay emits 16 EMG and 10 IMU samples, then exits. Expect `first_seq=100`. The sample flags are 3, with no fresh magnetic event, so the standard magnetic topic stays silent. The first test below sets one fresh flag in a temporary fixture. The second runs the bridge against a local UDP peer. The third records and plays both EMG streams. Run in isolation with UDP ports 3333–3335, 3340 and 3399 free.
 
 ```bash
 python3 ros2/test_bridge.py -v
+python3 ros2/test_wifi.py
 python3 ros2/test_bag.py
 ```
 
@@ -48,7 +49,25 @@ ros2 run embodiedband_ros bridge --ros-args -p port:=/dev/ttyACM0
 ros2 launch embodiedband_ros dual.launch.py left_port:=/dev/ttyACM0 right_port:=/dev/ttyACM1
 ```
 
-Set either `port` or `replay`. Default `side:=single` accepts unassigned bands. A live `left` or `right` node exits on an unknown or mismatched hand. Dual launch runs independent processes. One side can keep running after the other stops, so monitor both status topics. Replay side selects the topic path only.
+Keep replay separate from live connection parameters. Default `side:=single` accepts unassigned bands. A live `left` or `right` node exits on an unknown or mismatched hand. Dual launch runs independent processes. One side can keep running after the other stops, so monitor both status topics. Replay side selects the topic path only.
+
+### Wireless startup
+
+The default is `transport:=usb`. Choose one command. Scan with the [Python SDK](../sdk/python/README_EN.md) and substitute the band address and serial port. For direct BLE, install Bleak in the node's interpreter, e.g. `python -m pip install "./sdk/python[ble]"` in a ROS-enabled environment. Check the interpreter used by the executable.
+
+```bash
+ros2 run embodiedband_ros bridge --ros-args -p transport:=ble -p address:=02:00:00:00:00:02
+ros2 run embodiedband_ros bridge --ros-args -p transport:=wifi -p address:=02:00:00:00:00:01
+ros2 run embodiedband_ros bridge --ros-args -p transport:=ble_dongle -p port:=/dev/ttyACM0 -p address:=02:00:00:00:00:02
+ros2 run embodiedband_ros bridge --ros-args -p transport:=esp_now -p port:=/dev/ttyACM1 -p address:=02:00:00:00:00:01
+ros2 topic echo /xj002/single/status --once
+```
+
+`status.source` reports the live transport. Choose links independently per side, e.g. left USB and right BLE. Use separate receiver ports and at most one Wi-Fi UDP node per host. For two Wi-Fi bands use separate hosts and specify side on each.
+
+```bash
+ros2 launch embodiedband_ros dual.launch.py left_port:=/dev/ttyACM0 right_transport:=ble right_address:=02:00:00:00:00:02
+```
 
 ## 4 · Subscribe and record
 
@@ -62,7 +81,7 @@ Prefixes are `/xj002/single/`, `/xj002/left/` and `/xj002/right/`. Four data top
 | magnetic_field | sensor_msgs/MagneticField | Tesla, bits 1 and 2 required, consecutive duplicate magnetic times suppressed |
 | status | [BandStatus](embodiedband_ros/msg/BandStatus.msg) | Hand, firmware, battery (−1 unknown), counts, gaps and aligned samples about once a second while streaming |
 
-Block headers use node receipt time. `device_time_us` retains device ticks. USB sync defaults on. Empty `host_time_us` and `sync_rtt_us=-1` indicate no mapping. Standard topics use host estimates when mapped and six-axis timing is valid, adding a wrap-aware offset for magnetic time. Otherwise they use block receipt time. Use raw blocks and flags for alignment. Keep use_sim_time disabled.
+Block headers use node receipt time. `device_time_us` retains device ticks. Live sync defaults on. Empty `host_time_us` and `sync_rtt_us=-1` indicate no mapping. Standard topics use host estimates when mapped and six-axis timing is valid, adding a wrap-aware offset for magnetic time. Otherwise they use block receipt time. Use raw blocks and flags for alignment. Keep use_sim_time disabled.
 
 ```bash
 ros2 bag record -o pair --topics /xj002/left/emg /xj002/right/emg /xj002/left/imu_raw /xj002/right/imu_raw

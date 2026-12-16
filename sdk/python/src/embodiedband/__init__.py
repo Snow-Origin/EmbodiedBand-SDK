@@ -1,4 +1,4 @@
-"""XJ002 USB capture and replay."""
+"""XJ002 USB and radio capture and replay."""
 import csv
 from dataclasses import replace
 import warnings
@@ -14,8 +14,9 @@ from .device import DeviceInfo, Query
 from .quality import Quality
 from .clock import Clock
 from .pair import record_pair
+from ._radio import TRANSPORTS, address_bytes, link
 
-__all__ = ["Band", "Block", "Recorder", "ports", "DeviceInfo", "Quality", "discover", "record_pair"]
+__all__ = ["TRANSPORTS", "Band", "Block", "Recorder", "ports", "DeviceInfo", "Quality", "discover", "record_pair"]
 
 
 def ports():
@@ -23,14 +24,31 @@ def ports():
     return [p.device for p in sorted(list_ports.comports())]
 
 
-def discover(candidates=None):
-    """Probe matching USB serial ports or explicit candidates without claiming the device."""
+def discover(candidates=None, *, transport="usb", timeout=4):
+    """Scan one transport without claiming. Only serial links accept port candidates."""
+    if transport not in TRANSPORTS or not 0 < timeout < float("inf"):
+        raise ValueError("Invalid transport or timeout")
+    if transport in ("wifi", "ble"):
+        if candidates is not None:
+            raise ValueError("Direct radio discovery does not use a port")
+        if transport == "wifi":
+            from ._wifi import scan
+        else:
+            from ._ble import scan
+        return scan(timeout)
     if candidates is None:
         candidates = [p.device for p in list_ports.comports() if (p.vid, p.pid) == (0x303A, 0x1001)]
     if isinstance(candidates, str):
         candidates = [candidates]
     found = []
     for port in dict.fromkeys(candidates):
+        if transport != "usb":
+            from ._gateway import scan
+            try:
+                found.extend(scan(transport, port, timeout))
+            except OSError as error:
+                warnings.warn(f"{port}: {error}", RuntimeWarning)
+            continue
         band = Band.connect(port=port)
         try:
             band._open(claim=False, timeout=1.0)
@@ -48,6 +66,9 @@ class Band:
         self._port = port
         self._replay = replay
         self._expected_id = expected_id
+        self.transport = "replay" if replay is not None else "usb"
+        self._radio = None
+        self._active = False
         self._serial = None
         self._decoder = Decoder(probe=port is not None, on_control=self._control)
         self._query = self._quality = self._end = None
@@ -55,10 +76,23 @@ class Band:
         self._used = False
 
     @classmethod
-    def connect(cls, *, port, transport="usb", expected_id=None):
-        if transport != "usb" or not port:
-            raise ValueError("Specify a native USB serial port")
-        return cls(port=port, expected_id=expected_id)
+    def connect(cls, *, port=None, transport="usb", address=None, expected_id=None):
+        """Direct USB by default. Wireless address selects the band, never the gateway."""
+        if transport not in TRANSPORTS:
+            raise ValueError(f"Choose a transport from {TRANSPORTS}")
+        if transport == "usb":
+            if not port or address:
+                raise ValueError("Specify a native USB serial port only")
+            return cls(port=port, expected_id=expected_id)
+        if bool(port) != (transport in ("ble_dongle", "esp_now")):
+            raise ValueError("Supply a serial port only for USB or a Dongle")
+        mac = address_bytes(address or expected_id)
+        if expected_id and mac != address_bytes(expected_id):
+            raise ConnectionError("Selected address differs from expected ID")
+        band = cls(port=port)
+        band.transport = transport
+        band._radio = link(transport, port, mac)
+        return band
 
     @classmethod
     def replay(cls, path):
@@ -71,6 +105,8 @@ class Band:
 
     @property
     def rejected(self):
+        if self._radio:
+            return self._radio.rejected + self._radio.receiver.rejected
         return self._decoder.rejected
 
     def _read(self):
@@ -86,8 +122,10 @@ class Band:
 
     def query_info(self):
         """Query status before capture. Samples during the query are discarded."""
+        if self._radio and self._active and not self._quality:
+            return self._radio.query()
         if self._serial is None or self._quality:
-            raise RuntimeError("Query after opening USB and before starting capture")
+            raise RuntimeError("Query after opening a link and before starting capture")
         query = self._query = Query(self._port, self._decoder.device)
         try:
             for request in (b"\x01\x01", query.code_request):
@@ -117,6 +155,15 @@ class Band:
         self._used = True
         if self._replay is not None:
             return self
+        if self._radio:
+            try:
+                self._radio.open()
+                self._decoder.device = self._radio.mac
+                self._active = True
+                return self
+            except BaseException:
+                self._radio.close()
+                raise
         self._serial = serial.Serial(self._port, 115200, timeout=0.1, write_timeout=1)
         try:
             deadline = monotonic() + timeout
@@ -141,6 +188,10 @@ class Band:
             raise
 
     def __exit__(self, exc_type, exc, tb):
+        if self._radio and self._active:
+            self._active = False
+            self._radio.close()
+            return
         if self._serial is not None:
             try:
                 self._serial.write(command(7, self._decoder.device, b"\x01\x02"))
@@ -163,7 +214,7 @@ class Band:
         if not sensors or set(sensors) - {"emg", "imu"}:
             raise ValueError("Choose emg and/or imu")
         if sync and self._replay is not None:
-            raise ValueError("USB synchronization requires a live device")
+            raise ValueError("Synchronization requires a live device")
         if sync:
             self.clock = Clock(self.clock.epoch_offset_us if self.clock else None)
         else:
@@ -191,7 +242,7 @@ class Band:
             if self._decoder.buffer or self.rejected or not self.device_id:
                 raise ValueError("Corrupt or incomplete replay")
             return
-        if self._serial is None:
+        if self._serial is None and not self._active:
             raise RuntimeError("Use 'with Band.connect(...) as band'")
         start = last = monotonic()
         chunk = b""
@@ -203,6 +254,12 @@ class Band:
                 return
             if now - last >= 3:
                 raise TimeoutError("No valid samples for 3 seconds")
+            if self._radio:
+                for block in self._radio.read(self.clock):
+                    if block.kind in sensors:
+                        last = monotonic()
+                        yield block
+                continue
             if now >= self._renew_at:
                 self._serial.write(command(4, self._decoder.device))
                 self._renew_at = now + 4

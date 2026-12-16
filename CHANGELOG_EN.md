@@ -4,6 +4,11 @@
 
 ![Viewer live and firmware controls](docs/assets/en/viewer-guide.svg)
 
+## 0.4.6 · Wireless capture
+
+- Python and ROS 2 now support BLE, Wi-Fi UDP, BLE Dongle and ESP-NOW Dongle alongside direct USB. USB remains the default.
+- Added address-based discovery, wireless identity checks, F2/F3 reassembly, ER/BP1 decoding, loss recovery and per-link status. [Connection examples](sdk/python/README_EN.md)
+
 ## 0.4.5 · Unified SDK bundle
 
 - C/C++, Python and ROS 2 share version 0.4.5 with separate [SDK entry points](sdk/README_EN.md). One ZIP includes the Python wheel and checksums.

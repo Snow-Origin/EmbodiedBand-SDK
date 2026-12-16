@@ -31,3 +31,17 @@
 示例 07 依次提示静止、轻握、放松、缓慢转腕。实机默认每阶段 3 秒，可用 `--phase-seconds 5` 调整。打开终端输出目录中的 `motion.svg` 看图，`motion.json` 保留各阶段样本数和指标。实机还保存两份原始 CSV。
 
 肌电按每通道去均值后计算 RMS，再对 16 路 RMS 求平方平均并开方。角速度取三轴向量模长的 RMS。两图独立缩放，均为设备码值。只在同一设置、同一信号内比较。阶段按主机收到采样块时的提示时间划分，未校正动作反应或传输延迟，不能当作自动手势识别结果。
+
+
+## 无线示例
+
+先用 05 扫描，确认地址后再连接。02、03、04、07 接受同一组连接参数。06 双腕带示例保留 USB 直连。示例地址需替换。
+
+```bash
+python examples/python/05_devices.py --transport wifi --full-id
+python examples/python/02_stream.py --transport wifi --address 020000000001
+python examples/python/03_record.py --transport ble --address 020000000002 --seconds 10
+python examples/python/05_devices.py --transport ble_dongle --port COM6 --full-id
+python examples/python/02_stream.py --transport ble_dongle --port COM6 --address 020000000002
+python examples/python/02_stream.py --transport esp_now --port COM7 --address 020000000001
+```

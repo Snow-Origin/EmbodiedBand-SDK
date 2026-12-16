@@ -11,12 +11,12 @@
 | 路径 | 会话与封装 | 本版开发入口 |
 | --- | --- | --- |
 | [USB CDC](usb.md) | NBC1 / NBU1 · 探测、认领、续租、释放 | C · Python · ROS 2 · Viewer |
-| [BLE](ble.md) | GATT · INFO · Notify · F2 / F3 | Viewer · C 接收回调，需平台 BLE 层 |
-| [Wi-Fi](wifi.md) | UDP 实时、TCP 兼容、间歇上传 | Viewer · C Linux 实时 UDP 参考 |
-| [BLE Dongle](gateway.md) | USB ↔ GATT | Viewer · C 可解析指定源的 USB 帧与身份 |
-| [ESP-NOW Dongle](gateway.md) | USB ↔ NBH1 / NBR1 | Viewer · C 可解析指定源的 USB 帧与身份 |
+| [BLE](ble.md) | GATT · INFO · Notify · F2 / F3 | Python · ROS 2 · Viewer · C 接收回调，需平台 BLE 层 |
+| [Wi-Fi](wifi.md) | UDP 实时、TCP 兼容、间歇上传 | Python · ROS 2 · Viewer · C Linux 实时 UDP 参考 |
+| [BLE Dongle](gateway.md) | USB ↔ GATT | Python · ROS 2 · Viewer · C 可解析指定源的 USB 帧与身份 |
+| [ESP-NOW Dongle](gateway.md) | USB ↔ NBH1 / NBR1 | Python · ROS 2 · Viewer · C 可解析指定源的 USB 帧与身份 |
 
 - [共享负载与控制](controls.md) · 手别、EMG 编码、IMU、对时、补发、采样率、滤波、扩展控制与维护。
 - [线格式样例](../../samples/protocol.json) · 仅含合成地址和只读请求、响应、采集样例。执行 `python samples/check_protocol.py` 离线核对，无需连接设备。
 - 多字节整数默认小端、无对齐填充，偏移从 0 开始。EMG 原始通道为大端 int24。十六进制字段以空格分隔，ASCII 魔数按字面发送。CRC32 与 zlib.crc32 一致。
-- 每台设备和每次连接独立维护重组、去重和时钟。Python 和 ROS 2 的在线入口只支持 USB 直连。网关与普通 Wi-Fi 的完整连接管理由应用实现。协议示例不执行配网、刷写或模式切换。
+- 每台设备和每次连接独立维护重组、去重和时钟。[Python](../../sdk/python/README.md) 和 [ROS 2](../../ros2/README.md) 支持表中五种实时连接，普通 Wi-Fi 使用 UDP，默认仍为 USB。协议示例不执行配网、刷写或模式切换。

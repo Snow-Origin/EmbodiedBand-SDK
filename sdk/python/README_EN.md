@@ -29,6 +29,45 @@ for info in discover():
 
 `ports()` only lists system ports. `discover()` actively queries candidates with USB ID `303A:1001` and requires a matching diagnostic source and 69-byte status. If other equipment shares this ID, use `discover(["COM5"])` with your known port. Queries may start brief data transmission. They do not change mode or identity. Busy and unresponsive ports generate warnings.
 
+## Five live transports
+
+![Connection paths and transport values](../../docs/assets/en/paths.svg)
+
+Omit transport for USB. Only direct BLE needs `python -m pip install "./sdk/python[ble]"` or `python -m pip install "./sdk/python/dist/embodiedband-0.4.6-py3-none-any.whl[ble]"` from the release.
+
+| transport | port | address |
+| --- | --- | --- |
+| `usb` | Band serial port | — |
+| `ble` | — | Band BLE address |
+| `wifi` | — | Band STA address |
+| `ble_dongle` | Receiver serial port | Paired band BLE address |
+| `esp_now` | Receiver serial port | Band STA address |
+
+Set the band and receiver to the target mode first. Discovery leaves pairing and mode unchanged. Replace sample addresses with the scanned device_id. The BLE address can differ from the factory MAC.
+
+```python
+from embodiedband import Band, discover
+
+for device in discover(transport="wifi", timeout=4):
+    print(device.device_id)
+
+# USB                 Band.connect(port="COM5")
+# BLE                Band.connect(transport="ble", address="02:00:00:00:00:02")
+# BLE Dongle         Band.connect(transport="ble_dongle", port="COM6", address="020000000002")
+# ESP-NOW Dongle     Band.connect(transport="esp_now", port="COM7", address="020000000001")
+with Band.connect(transport="wifi", address="020000000001") as band:
+    info = band.query_info()
+    print(info.transport, info.hand, info.hand_code)
+    for block in band.stream(seconds=10, sync=True):
+        print(block.kind, block.seq, len(block.values), block.gap_before)
+    print(band.health())
+```
+
+- Direct BLE on Windows or Linux filters by service UUID and address. Use live R6F2 and 20-sample IMU with F2/F3. Enable Bluetooth and use BlueZ on Linux. Scan calls are synchronous.
+- Live Wi-Fi uses UDP on the same LAN as the provisioned band. Allow inbound 3399, 3333, 3334, 3340 and control replies from port 3335. Run one Wi-Fi receiver per host. Close any Viewer using those ports. Batch downloads are separate.
+- Scan receiver ports with `discover(['COM6'], transport='ble_dongle')`. BLE receivers report the paired address. ESP-NOW uses the diagnostic source. Use exclusive port access and consume the iterator continuously. Context exit releases the claim.
+- Wi-Fi and ESP-NOW request up to 200 missing EMG samples and wait about 80 ms before reporting a gap. Missing serial number, firmware or hand metadata remains None or unknown. Device time is preserved without a valid clock mapping. See [protocols](../../docs/protocol/README_EN.md)
+
 ## Record over USB
 
 Run `python examples/python/02_stream.py` to list ports. Compare before and after plugging in the band. Close other serial clients and replace COM5 with the correct port.
@@ -47,9 +86,9 @@ with Band.connect(transport="usb", port="COM5") as band:
 | --- | --- |
 | `discover(candidates=None)` | Returns verified DeviceInfo entries with port, device_id, hand, firmware, battery_mv, battery_percent, vbus, emg_ready and imu_ready. Unavailable charge percentage is None. |
 | `info.sn / hand_id / hand_code / hand_code_stored` | Numeric serial with leading zeros. Legacy replies leave hand_code as None. The stored flag reports whether the code was persisted. |
-| `band.query_info()` | Query after opening USB and before capture. Samples received during the query are discarded. |
+| `band.query_info()` | Query after opening the link and before capture. Samples received during the query are discarded. |
 | `band.health()` | Current or last [quality report](../../docs/data-files_EN.md), including per-stream rates, stalls, timing and EMG RMS |
-| `record_pair(left, right, directory, seconds=10)` | Two verified DeviceInfo entries and a new directory. [Dual recording](../../docs/sop/dual-recording_EN.md) |
+| `record_pair(left, right, directory, seconds=10)` | Two verified USB DeviceInfo entries and a new directory. [Dual recording](../../docs/sop/dual-recording_EN.md) |
 | `ports()` | Lists names without probing. Other devices may be present. |
 | `Band.connect(port=..., expected_id=...)` | Probes and claims on context entry. Pass a previous `band.device_id` to verify a reconnect. |
 | `Band.replay(path)` | Reads a hex file once in file order. Create a fresh session for each replay. |
@@ -60,6 +99,6 @@ with Band.connect(transport="usb", port="COM5") as band:
 | `block.q15 / heading_unc_deg / mag_gain8` | Per-sample quaternion w, x, y, z and auxiliary fields. Use `pose=True` to append them to IMU CSV |
 | `Recorder(directory, sync=False, pose=False)` | Call `write(block)` and exit the context to close files. Existing target files are protected. Sync appends host time and RTT. |
 
-Consume the iterator continuously to renew the session. Move expensive work off the read loop. Expect `TimeoutError` after about three seconds without discovery or valid selected data. Handle serial failures with `OSError`. Start fresh after reconnecting. Rejected candidates and sequence gaps are event counts, not exact packet losses.
+Consume the iterator continuously to renew the session. Move expensive work off the read loop. Expect `TimeoutError` after about three seconds without valid selected data during capture. Handle serial failures with `OSError`. Start fresh after reconnecting. Rejected candidates and sequence gaps are event counts, not exact packet losses.
 
 Run `python -m unittest discover -s sdk/python/tests -v` from the repository root. These tests use simulated ports and synthetic samples.

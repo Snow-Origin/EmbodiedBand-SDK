@@ -54,6 +54,7 @@ jobs:
           source install/setup.bash
           ros2 launch embodiedband_ros dual.launch.py --show-args
           python3 ros2/test_bridge.py -v
+          python3 ros2/test_wifi.py
           python3 ros2/test_bag.py
   package:
     if: github.event_name == 'push' && (github.ref == 'refs/heads/ZK' || github.ref == 'refs/heads/main' || startsWith(github.ref, 'refs/tags/v'))

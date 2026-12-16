@@ -20,6 +20,8 @@ class DeviceInfo:
     hand_id: int | None = None
     hand_code: int | None = None
     hand_code_stored: bool | None = None
+    transport: str = "usb"
+    factory_id: str | None = None
 
 
 class Query:

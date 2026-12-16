@@ -4,15 +4,15 @@
 
 [Home](../README_EN.md) · [USB protocol](protocol/usb_EN.md) · [Five protocol paths](protocol/README_EN.md)
 
-![Viewer transport options and Python SDK support](assets/en/paths.svg)
+![Five transports in Viewer, Python and ROS 2](assets/en/paths.svg)
 
-SDK **0.4.5** follows the wired protocol of XJ002 **V1.68** firmware **0.3.7**. This is the reference firmware. The minimum compatible build has yet to be determined. See the [matrix](compatibility.json) and [release process](release_EN.md).
+SDK **0.4.6** follows the communication protocol of XJ002 **V1.68** firmware **0.3.7**. This is the reference firmware. The minimum compatible build has yet to be determined. See the [matrix](compatibility.json) and [release process](release_EN.md).
 
 | Configuration | Scope | Evidence |
 | --- | --- | --- |
-| [C / C++ SDK](../sdk/c/README_EN.md) · 0.4.5 | C99, C++11 caller, Linux USB and replay | Linux static/shared builds and simulated USB. Cortex-M4 compile only. Live devices pending |
+| [C / C++ SDK](../sdk/c/README_EN.md) · 0.4.6 | C99, C++11 caller, Linux USB and replay | Linux static/shared builds and simulated USB. Cortex-M4 compile only. Live devices pending |
 | C SDK · radio | Linux UDP example, BLE notification decoder and gateway USB parsing | Manage connections and reordering in the application. Live verification pending |
-| [ROS 2 Jazzy](../ros2/README_EN.md) · Ubuntu 24.04 | Five topics, single and dual USB, replay | Offline CI. Live throughput pending |
+| [ROS 2 Jazzy](../ros2/README_EN.md) · Ubuntu 24.04 | Five topics, five transports and replay | Offline CI. Live throughput pending |
 | Windows, Python 3.12, pySerial 3.5 | Installation, replay, CSV, simulated serial | Offline tests |
 | One USB band | 69-byte status, hand and battery fields | Simulated serial |
 | Two USB ports | Left/right IDs, clock exchange and separate files | Simulated timing. Drift and accuracy need measurement. |
@@ -20,7 +20,7 @@ SDK **0.4.5** follows the wired protocol of XJ002 **V1.68** firmware **0.3.7**. 
 | XJ002 V1.68 direct USB | EMG R6F2 / v2, IMU v6–v11 | Decoders implemented. Hardware pending. |
 | Viewer, Windows, Python 3.12, PySide6 6.8.3 | USB wired, BLE, Wi-Fi UDP and two receiver modes | Offline interface checks |
 | [Firmware](sop/firmware_EN.md), esptool 4.13.0 | V1.68 format 2 `.sofw` for band and dongle | Imported 0.3.7 USB package offline. Simulated writes and readback. |
-| BLE, Wi-Fi and receivers in Python | Protocol notes | Live SDK transport unavailable |
+| Python / ROS 2 · BLE, Wi-Fi UDP and both receivers | [Wireless connections](../sdk/python/README_EN.md) | Simulated BLE and receivers, UDP loopback. Live tests pending |
 
 Hardware, SDK and each firmware have separate version numbers. Some builds such as 0.3.6 may start in BLE. Saved settings can also change the boot mode. Check the actual LED pattern.
 

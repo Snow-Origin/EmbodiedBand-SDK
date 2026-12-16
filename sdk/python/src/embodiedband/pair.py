@@ -14,6 +14,8 @@ def record_pair(left, right, directory, *, seconds=10, stop=None):
 
     if not 0 < seconds < float("inf"):
         raise ValueError("Duration must be positive and finite")
+    if left.transport != "usb" or right.transport != "usb":
+        raise ValueError("record_pair expects two USB devices. Use separate Band sessions for radio.")
     if (left.hand != "left" or right.hand != "right" or left.port == right.port
             or left.device_id.lower() == right.device_id.lower()):
         raise ValueError("Select two distinct wristbands with confirmed left and right IDs")

@@ -23,4 +23,4 @@ A fast yellow flash means wired mode is ready. If blue or white flashes quickly,
 | Wi-Fi private | A matching ESP-NOW receiver and firmware are installed. This mode is outside the ordinary double-click cycle. |
 | Wi-Fi UDP | Band and computer can reach each other on the LAN. Distinguish live streaming from batch upload. |
 
-Python live examples currently use direct USB only.
+[Python](../../sdk/python/README_EN.md) and [ROS 2](../../ros2/README_EN.md) expose the same five transports.

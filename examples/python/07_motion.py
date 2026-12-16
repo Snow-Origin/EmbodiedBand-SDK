@@ -6,7 +6,7 @@ from math import sin, sqrt
 from pathlib import Path
 from time import monotonic
 
-from embodiedband import Band, Block, Quality, Recorder
+from embodiedband import TRANSPORTS, Band, Block, Quality, Recorder
 
 PHASES = ("rest", "grip", "relax", "rotate")
 LABELS = ("静止", "轻握", "放松", "缓慢转腕")
@@ -57,13 +57,13 @@ def analyze(data):
 
 
 def chart(data, demo, english=False):
-    label = "合成演示" if demo else "USB 采集"
+    label = "合成演示" if demo else "实机采集"
     title = f"动作对照 · {label}"
     units = "各图独立缩放 · 原始码值"
     labels = LABELS
     channels = ("16 路肌电 RMS（去均值）", "三轴角速度向量 RMS")
     if english:
-        title = "Motion comparison · " + ("Synthetic demo" if demo else "USB capture")
+        title = "Motion comparison · " + ("Synthetic demo" if demo else "Live capture")
         units = "Independent scales · Raw counts"
         labels = ("Rest", "Grip", "Relax", "Rotate")
         channels = ("EMG RMS · 16 channels, centered", "Gyroscope RMS · 3 axes")
@@ -92,13 +92,19 @@ def chart(data, demo, english=False):
 
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
-    source = parser.add_mutually_exclusive_group(required=True)
+    parser.add_argument("--transport", choices=TRANSPORTS, default="usb")
+    parser.add_argument("--address", help="Selected wireless wristband MAC")
+    source = parser.add_mutually_exclusive_group()
     source.add_argument("--demo", action="store_true")
     source.add_argument("--port")
     parser.add_argument("--out", type=Path)
     parser.add_argument("--phase-seconds", type=float, default=3)
     parser.add_argument("--lang", choices=("zh", "en"), default="zh", help="Prompt and chart language")
     args = parser.parse_args()
+    if args.demo and (args.address or args.transport != "usb"):
+        parser.error("Offline examples cannot use wireless options")
+    if not args.demo and not (args.port or args.address):
+        parser.error("Provide a serial port or wireless address")
     if not 1 <= args.phase_seconds <= 60:
         parser.error("Choose 1 to 60 seconds per phase")
     out = args.out or Path("recordings")/datetime.now().strftime("motion-%Y%m%d-%H%M%S-%f")
@@ -109,10 +115,10 @@ if __name__ == "__main__":
         result = analyze(synthetic())
         result["source"] = "synthetic"
     else:
-        with Band.connect(port=args.port) as band, Recorder(out) as rec:
+        with Band.connect(transport=args.transport, address=args.address, port=args.port) as band, Recorder(out) as rec:
             prompts = LABELS if args.lang == "zh" else ("Rest", "Grip gently", "Relax", "Rotate slowly")
             result = analyze(live(band, rec, args.phase_seconds, prompts))
-            result.update(source="usb", phase_seconds=args.phase_seconds, health=band.health())
+            result.update(source=band.transport, phase_seconds=args.phase_seconds, health=band.health())
     (out/"motion.json").write_text(json.dumps(result, indent=2), encoding="utf-8")
     (out/"motion.svg").write_text(chart(result, args.demo, args.lang == "en"), encoding="utf-8")
     print(out)
