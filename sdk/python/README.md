@@ -2,7 +2,7 @@
 
 **简体中文** · [English](README_EN.md)
 
-[快速开始](../../docs/quick-start.md) · [示例程序](../../examples/python/README.md) · [USB 协议](../../docs/protocol/usb.md)
+[快速开始](../../docs/quick-start.md) · [示例程序](../../examples/python/README.md) · [USB 协议](../../docs/protocol/usb.md) · [电极对照与单位换算](../../docs/protocol/electrodes.md) · [ROS 2 SDK](../../ros2/README.md)
 
 在仓库根目录运行 `python -m pip install ./sdk/python`。使用 Python 3.10+ 和 pySerial 3.5。SDK 无需图形界面。
 

@@ -4,6 +4,7 @@ import subprocess
 import tempfile
 import time
 import unittest
+from unittest.mock import patch
 
 import rclpy
 from rclpy.qos import QoSProfile, ReliabilityPolicy
@@ -12,12 +13,25 @@ from embodiedband_ros.msg import BandStatus, EmgBlock, ImuBlock
 from embodiedband import Band
 import sys
 sys.path.insert(0, str(Path(__file__).parent / 'embodiedband_ros/scripts'))
-from bridge import sample_header
+from bridge import Bridge, sample_header
 from dataclasses import replace
 from std_msgs.msg import Header
 
 
 class ReplayTest(unittest.TestCase):
+    def test_reject_wrong_or_unknown_hand_before_stream(self):
+        rclpy.init(args=["--ros-args", "-p", "port:=mock", "-p", "side:=left"])
+        self.addCleanup(rclpy.try_shutdown)
+        node = Bridge()
+        self.addCleanup(node.destroy_node)
+        with patch.object(Band, "connect") as connect:
+            session = connect.return_value.__enter__.return_value
+            for hand in ("right", "unassigned", "unknown"):
+                session.query_info.return_value.hand = hand
+                with self.assertRaisesRegex(ValueError, "Requested left"):
+                    node.run()
+            session.stream.assert_not_called()
+
     def test_wrap(self):
         _, b = Band.replay("samples/session-01.hex").stream()
         receipt = Header()

@@ -1,11 +1,23 @@
 import math
 import unittest
 from pathlib import Path
+from xml.etree import ElementTree
 
 from embodiedband import Band, v168
 
 
 class DefinitionTests(unittest.TestCase):
+    def test_bilingual_map_matches_sdk(self):
+        docs = Path(__file__).resolve().parents[3] / "docs"
+        for suffix, folder in (("", ""), ("_EN", "en")):
+            guide = (docs / f"protocol/electrodes{suffix}.md").read_text(encoding="utf-8")
+            picture = ElementTree.parse(docs / "assets" / folder / "electrodes.svg")
+            labels = [t.text for t in picture.iter("{http://www.w3.org/2000/svg}text")]
+            for ch, s in enumerate(v168.ELECTRODES, 1):
+                adc = "A" if ch <= 8 else "B"
+                self.assertIn(f"| CH{ch} | {adc}{(ch-1)%8+1} | S{s} | S{s} |", guide)
+                self.assertEqual(labels[labels.index(f"S{s}") + 1], f"CH{ch}")
+
     def test_electrodes(self):
         self.assertEqual(v168.ELECTRODES, (16, 15, 14, 2, 4, 6, 8, 10, 12, 1, 3, 5, 7, 9, 11, 13))
         self.assertEqual(v168.by_electrode(range(1, 17)),

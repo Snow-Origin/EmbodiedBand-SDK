@@ -2,7 +2,7 @@
 
 [简体中文](README.md) · **English**
 
-[Home](../../README_EN.md) · [Data and time](data-model_EN.md) · [Test vectors](../../samples/README_EN.md)
+[Home](../../README_EN.md) · [Data and time](data-model_EN.md) · [Test vectors](../../samples/README_EN.md) · [Electrode map and units](electrodes_EN.md)
 
 ![Five Viewer connection paths](../assets/en/paths.svg)
 

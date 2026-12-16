@@ -1,18 +1,39 @@
 {
-  "sdk": "0.2.0a1",
+  "sdk": "0.2.0a2",
   "hardware": "V1.68",
   "firmware": "0.3.7",
   "firmware_scope": "USB protocol reference, not included",
   "transport": "usb",
   "python": ">=3.10",
-  "emg": ["R6F2", "v2"],
-  "imu": [6, 7, 8, 9, 10, 11],
+  "emg": [
+    "R6F2",
+    "v2"
+  ],
+  "imu": [
+    6,
+    7,
+    8,
+    9,
+    10,
+    11
+  ],
   "viewer": "V1.68",
   "viewer_python": "3.12",
   "hardware_validation": {
     "single_usb": "pending",
     "dual_usb_sync": "pending",
     "wristband_flash": "pending",
-    "dongle_flash": "pending"
-  }
+    "dongle_flash": "pending",
+    "electrode_polarity": "pending",
+    "imu_axes": "pending",
+    "ros2_live": "pending"
+  },
+  "release_channel": "preview",
+  "ros2": {
+    "distro": "jazzy",
+    "package": "embodiedband_ros",
+    "version": "0.2.0",
+    "transport": "usb"
+  },
+  "electrode_map": "V1.68 candidate"
 }

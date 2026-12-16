@@ -2,7 +2,7 @@
 
 [简体中文](firmware.md) · **English**
 
-[Home](../../README_EN.md) · [Install the Viewer](../../tools/viewer/README_EN.md) · [Compatibility](../compatibility_EN.md)
+[Home](../../README_EN.md) · [Install the Viewer](../../tools/viewer/README_EN.md) · [Compatibility](../compatibility_EN.md) · [Request firmware](https://github.com/Snow-Origin/EmbodiedBand-SDK/issues/new?title=XJ002+firmware+request&body=Device+%28band+or+dongle%29%3A%0AHardware+revision%3A%0ACurrent+firmware%3A%0ARequested+version+or+use+case%3A%0ADo+not+post+addresses%2C+serial+numbers%2C+logs+or+contact+details.)
 
 Routine capture requires no update. Obtain an XJ002 V1.68 format 2 `.sofw` file for your device from product support. Confirm the source and intended version. A successful file check alone does not establish the origin. Firmware is distributed separately.
 

@@ -10,6 +10,8 @@ from tempfile import TemporaryDirectory
 import tomllib
 from zipfile import ZipFile
 
+from verify_release import verify
+
 ROOT = Path(__file__).resolve().parents[1]
 
 
@@ -53,6 +55,7 @@ def build(destination, tag=None):
             for asset in (source, wheel, manifest):
                 shutil.copyfile(asset, destination/asset.name)
                 hashes.write(f"{sha256(asset.read_bytes()).hexdigest()}  {asset.name}\n")
+    verify(destination, "v" + version, commit)
     print(destination.resolve())
 
 

@@ -2,7 +2,7 @@
 
 [简体中文](README.md) · **English**
 
-[Quick start](../../docs/quick-start_EN.md) · [Examples](../../examples/python/README_EN.md) · [USB protocol](../../docs/protocol/usb_EN.md)
+[Quick start](../../docs/quick-start_EN.md) · [Examples](../../examples/python/README_EN.md) · [USB protocol](../../docs/protocol/usb_EN.md) · [Electrode map and units](../../docs/protocol/electrodes_EN.md) · [ROS 2 SDK](../../ros2/README_EN.md)
 
 Run `python -m pip install ./sdk/python` from the repository root. Use Python 3.10+ with pySerial 3.5. No graphical environment is needed.
 

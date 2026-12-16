@@ -2,6 +2,12 @@
 
 **简体中文** · [English](CHANGELOG_EN.md)
 
+## 0.2.0a2 · ROS 2 预览
+
+- 增加 [Jazzy 节点](ros2/README.md)、原始数据块、标准单位话题、设备状态与双腕带启动文件。
+- 增加[候选电极图](docs/protocol/electrodes.md)和 Python 单位换算，原有 CSV 列序不变。
+- 增加发布包核验与[固件申请入口](docs/release.md)。实机验收仍待完成。
+
 ## 0.2.0a1 · 有线采集预览
 
 - 新增英文文档和图示、Viewer 英文启动入口，以及动作示例的英文提示与图表。

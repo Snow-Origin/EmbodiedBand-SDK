@@ -2,7 +2,7 @@
 
 [简体中文](data-model.md) · **English**
 
-[USB format](usb_EN.md) · [CSV columns](../data-files_EN.md)
+[USB format](usb_EN.md) · [CSV columns](../data-files_EN.md) · [Electrode map and units](electrodes_EN.md)
 
 - **EMG** uses signed 24-bit integer codes in CH1–CH16 order. Device filtering may already be applied. Converting to µV requires the correct reference voltage, gain and processing scale. Keep both status words. Zero channels may indicate invalid samples.
 - **IMU** contains XYZ acceleration, angular velocity and magnetic field in that order. Integer codes use device coordinates without automatic left/right mirroring. Match ranges, orientation and units to the device setup. The Python SDK does not export quaternions.
