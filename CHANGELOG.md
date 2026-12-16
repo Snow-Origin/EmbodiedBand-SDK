@@ -2,6 +2,12 @@
 
 [English](CHANGELOG_EN.md) · **简体中文**
 
+## 0.4.9 · 双语指南与 SDK 下载
+
+- [首页](README_ZH.md)可直接下载完整 SDK，内含 Python 安装包、C/C++ SDK、ROS 2 包和 Viewer。
+- 所有 README 默认显示英文，可切换简体中文。[文档导航](docs/README_ZH.md)汇总快速开始、双手录制和应用接入示例。
+- 更新 XJ002 佩戴示意图。Viewer 与设备协议沿用 0.4.8。
+
 ## 0.4.8 · 双手 Viewer
 
 - [双手模式](tools/viewer/README_ZH.md)支持双 USB 直连和同一电脑上的双普通 Wi-Fi UDP。两侧各显示 16 通道肌电，分别统计接收速率、样本数和缺失率。单手保留五种连接，默认 USB。

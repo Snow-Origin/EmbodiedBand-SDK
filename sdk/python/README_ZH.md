@@ -6,7 +6,7 @@
 
 ## 安装与自检
 
-使用 Python 3.10+，无需安装 Viewer。解压[源码 ZIP](https://github.com/Snow-Origin/EmbodiedBand-SDK/archive/refs/heads/ZK.zip)，在包含 `sdk` 和 `examples` 的根目录运行。安装命令会自动获取 pySerial。
+使用 Python 3.10+，无需安装 Viewer。解压[SDK 完整包](https://github.com/Snow-Origin/EmbodiedBand-SDK/releases/download/v0.4.9/EmbodiedBand-SDK-0.4.9.zip)，在包含 `sdk` 和 `examples` 的根目录运行。安装命令会自动获取 pySerial。
 
 ```shell
 python -m pip install ./sdk/python
@@ -60,7 +60,7 @@ with Band.connect(transport="usb", port="COM5") as band:
 
 ![连接路径和 transport 参数](../../docs/assets/paths.svg)
 
-默认 USB 无需传 transport。只有电脑直连 BLE 需要额外安装 `python -m pip install "./sdk/python[ble]"`。使用发行包也可执行 `python -m pip install "./sdk/python/dist/embodiedband-0.4.8-py3-none-any.whl[ble]"`。
+默认 USB 无需传 transport。只有电脑直连 BLE 需要额外安装 `python -m pip install "./sdk/python[ble]"`。使用发行包也可执行 `python -m pip install "./sdk/python/dist/embodiedband-0.4.9-py3-none-any.whl[ble]"`。
 
 | transport | port | address |
 | --- | --- | --- |

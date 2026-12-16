@@ -10,7 +10,7 @@
 
 ## 1. 安装并试运行
 
-[下载预览版源码 ZIP](https://github.com/Snow-Origin/EmbodiedBand-SDK/archive/refs/heads/ZK.zip) 并解压，在能看到 `sdk`、`examples` 和 `tools` 的目录打开 PowerShell。以下命令使用单独的环境，无需修改系统脚本执行策略。
+[下载 SDK 完整包](https://github.com/Snow-Origin/EmbodiedBand-SDK/releases/download/v0.4.9/EmbodiedBand-SDK-0.4.9.zip) 并解压，在能看到 `sdk`、`examples` 和 `tools` 的目录打开 PowerShell。以下命令使用单独的环境，无需修改系统脚本执行策略。
 
 ```powershell
 py -3.12 tools/viewer/EMGIMUViewer.py --install-deps

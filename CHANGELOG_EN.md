@@ -4,6 +4,12 @@
 
 ![Viewer live and firmware controls](docs/assets/en/viewer-guide.svg)
 
+## 0.4.9 · Bilingual guides and SDK download
+
+- The [home page](README.md) links directly to the complete SDK ZIP, including the Python wheel, C/C++ SDK, ROS 2 package and Viewer.
+- All README pages open in English with a Simplified Chinese switch. The [documentation index](docs/README.md) links to setup, dual recording and integration examples.
+- Updated the XJ002 wearing illustration. Viewer and device protocols are unchanged from 0.4.8.
+
 ## 0.4.8 · Dual Viewer
 
 - [Dual mode](tools/viewer/README.md) supports two USB bands or two ordinary Wi-Fi UDP bands on one computer. Each panel shows 16 EMG channels, input rate, sample count and sample loss. Single mode retains all five links and defaults to direct USB.

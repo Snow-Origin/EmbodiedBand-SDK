@@ -6,7 +6,7 @@
 
 ## Installation and self-check
 
-Use Python 3.10+. You can run the SDK without installing the Viewer. Extract the [source ZIP](https://github.com/Snow-Origin/EmbodiedBand-SDK/archive/refs/heads/ZK.zip) and run these commands in the folder containing `sdk` and `examples`. The SDK installation includes pySerial.
+Use Python 3.10+. You can run the SDK without installing the Viewer. Extract the [SDK ZIP](https://github.com/Snow-Origin/EmbodiedBand-SDK/releases/download/v0.4.9/EmbodiedBand-SDK-0.4.9.zip) and run these commands in the folder containing `sdk` and `examples`. The SDK installation includes pySerial.
 
 ```shell
 python -m pip install ./sdk/python
@@ -60,7 +60,7 @@ with Band.connect(transport="usb", port="COM5") as band:
 
 ![Connection paths and transport values](../../docs/assets/en/paths.svg)
 
-Omit transport for USB. Only direct BLE needs `python -m pip install "./sdk/python[ble]"` or `python -m pip install "./sdk/python/dist/embodiedband-0.4.8-py3-none-any.whl[ble]"` from the release.
+Omit transport for USB. Only direct BLE needs `python -m pip install "./sdk/python[ble]"` or `python -m pip install "./sdk/python/dist/embodiedband-0.4.9-py3-none-any.whl[ble]"` from the release.
 
 | transport | port | address |
 | --- | --- | --- |

@@ -1,10 +1,12 @@
+<img src="docs/assets/snow-origin.png" width="208" alt="雪梦未来 · Snow Origin">
+
 # Snow Origin EmbodiedBand SDK
 
-**English** · [简体中文](README_ZH.md)　｜　[Download ZK source ZIP](https://github.com/Snow-Origin/EmbodiedBand-SDK/archive/refs/heads/ZK.zip) · [SDK index](sdk/README.md) · [Documentation](docs/README.md) · [Troubleshooting](docs/sop/troubleshooting_EN.md)
+**English** · [简体中文](README_ZH.md)　｜　[SDK index](sdk/README.md) · [Documentation](docs/README.md) · [Troubleshooting](docs/sop/troubleshooting_EN.md)
 
-Capture **16 channels of surface EMG and nine axes of IMU data** from the XJ002 wristband. View signals and record CSV files in the Viewer, or stream data into your application or robot.
+The XJ002 V1.68 wristband records **16 channels of surface EMG and nine axes of motion data**. Use the Viewer to inspect signals and save CSV files, or stream data to an application or robot with Python, C/C++ or ROS 2.
 
-> XJ002 V1.68 · SDK 0.4.8 preview. Hardware compatibility and dual-band timing accuracy are pending validation. [Check compatibility](docs/compatibility_EN.md)
+**[Download SDK v0.4.9 (ZIP)](https://github.com/Snow-Origin/EmbodiedBand-SDK/releases/download/v0.4.9/EmbodiedBand-SDK-0.4.9.zip)** · [Release notes](https://github.com/Snow-Origin/EmbodiedBand-SDK/releases/tag/v0.4.9) · [Compatibility](docs/compatibility_EN.md)
 
 ![Illustration of the XJ002 on the forearm. Follow the markings on your band for orientation.](docs/assets/wearing.png)
 
@@ -32,7 +34,7 @@ The Viewer, Python SDK and ROS 2 default to direct USB. A single band supports [
 
 ## Replay data without a band
 
-Use Python 3.10 or later. The Viewer is optional. Extract the source ZIP and open a terminal in the folder containing `sdk`, `examples` and `samples`. A virtual environment is recommended. The first installation needs internet access.
+Use Python 3.10 or later. The Viewer is optional. Extract the SDK ZIP and open a terminal in the folder containing `sdk`, `examples` and `samples`. A virtual environment is recommended. The first installation needs internet access.
 
 ```shell
 python -m pip install ./sdk/python

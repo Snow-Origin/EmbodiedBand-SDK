@@ -12,15 +12,15 @@
 
 | 下载内容 | Python SDK 安装方式 |
 | --- | --- |
-| [ZK 预览版源码 ZIP](https://github.com/Snow-Origin/EmbodiedBand-SDK/archive/refs/heads/ZK.zip) | 运行 `python -m pip install ./sdk/python`。分支源码不含预构建的 wheel。 |
-| 完整包 `EmbodiedBand-SDK-0.4.8.zip`，发布后可在 [Releases](https://github.com/Snow-Origin/EmbodiedBand-SDK/releases) 获取 | 使用下方命令安装包内的 wheel，安装时还需 pySerial。 |
+| [EmbodiedBand-SDK-0.4.9.zip](https://github.com/Snow-Origin/EmbodiedBand-SDK/releases/download/v0.4.9/EmbodiedBand-SDK-0.4.9.zip) | 使用下方命令安装包内的 wheel，安装时还需 pySerial。 |
+| [ZK 分支源码 ZIP](https://github.com/Snow-Origin/EmbodiedBand-SDK/archive/refs/heads/ZK.zip) | 运行 `python -m pip install ./sdk/python`。分支源码不含预构建的 wheel。 |
 
-预览分支会随提交变化。需要复现实验时请记录提交号和固件版本。[SDK 总览](../sdk/README_ZH.md) · [Viewer 快速开始](quick-start.md)
+ZK 分支会随提交变化。需要复现实验时请记录提交号和固件版本。[SDK 总览](../sdk/README_ZH.md) · [Viewer 快速开始](quick-start.md)
 
 ### 从完整包安装 wheel
 
 ```powershell
-python -m pip install ./sdk/python/dist/embodiedband-0.4.8-py3-none-any.whl
+python -m pip install ./sdk/python/dist/embodiedband-0.4.9-py3-none-any.whl
 python examples/python/01_replay.py
 ```
 
@@ -30,19 +30,19 @@ python examples/python/01_replay.py
 
 [申请固件获取渠道](https://github.com/Snow-Origin/EmbodiedBand-SDK/issues/new?title=XJ002+%E5%9B%BA%E4%BB%B6%E7%94%B3%E8%AF%B7&body=%E8%AE%BE%E5%A4%87%EF%BC%88%E8%85%95%E5%B8%A6%E6%88%96%E6%8E%A5%E6%94%B6%E5%99%A8%EF%BC%89%0A%E7%A1%AC%E4%BB%B6%E7%89%88%E6%9C%AC%0A%E5%BD%93%E5%89%8D%E5%9B%BA%E4%BB%B6%0A%E7%9B%AE%E6%A0%87%E7%89%88%E6%9C%AC%E6%88%96%E7%94%A8%E9%80%94%0A%E8%AF%B7%E5%8B%BF%E5%A1%AB%E5%86%99%E8%AE%BE%E5%A4%87%E5%9C%B0%E5%9D%80%E3%80%81%E5%BA%8F%E5%88%97%E5%8F%B7%E3%80%81%E5%8E%9F%E5%A7%8B%E6%97%A5%E5%BF%97%E6%88%96%E4%B8%AA%E4%BA%BA%E8%81%94%E7%B3%BB%E6%96%B9%E5%BC%8F%E3%80%82)时只填设备类型、硬件和固件版本及用途。敏感日志请通过已有产品支持联系人私下提交。公开 Issue 请勿附上设备标识、地址、个人信息或固件。SDK 压缩包不含固件。拿到适配包并与支持方确认目标设备和摘要后，再按[烧录指南](sop/firmware.md)操作。
 
-本预览版尚未声明统一的软件许可证。SDK、Viewer、文字、图示和固件的使用与再分发范围需由权利人确认。第三方组件沿用各自许可，分发前应核对实际版本，包含 pySerial、PySide6/Qt、esptool 和 ROS 2 依赖。
+本 SDK 尚未声明统一的软件许可证。SDK、Viewer、文字、图示和固件的使用与再分发范围需由权利人确认。第三方组件沿用各自许可，分发前应核对实际版本，包含 pySerial、PySide6/Qt、esptool 和 ROS 2 依赖。
 
 ## 版本与打包
 
-C/C++、Python 和 ROS 2 使用同一个 SDK 版本号。从 0.4.5 开始，每次交付末位加一，后续依次为 0.4.6、0.4.7、0.4.8。硬件和固件单独编号。同步修改[版本矩阵](compatibility.json)、CMake、C 头文件、Python 元数据、ROS 包、指南和更新记录。
+C/C++、Python 和 ROS 2 使用同一个 SDK 版本号。从 0.4.5 开始，每次交付末位加一。硬件和固件单独编号。同步修改[版本矩阵](compatibility.json)、CMake、C 头文件、Python 元数据、ROS 包、指南和更新记录。
 
 使用 Git 干净检出和 Python 3.12，在新目录中构建。脚本只生成一个 ZIP，不创建标签或上传。
 
 ```powershell
 py -3.12 -m pip install ./sdk/python
 py -3.12 -m unittest discover -s sdk/python/tests
-py -3.12 tools/build_release.py --tag v0.4.8 --out dist/0.4.8
-py -3.12 tools/verify_release.py dist/0.4.8 --tag v0.4.8 --commit (git rev-parse HEAD)
+py -3.12 tools/build_release.py --tag v0.4.9 --out dist/0.4.9
+py -3.12 tools/verify_release.py dist/0.4.9 --tag v0.4.9 --commit (git rev-parse HEAD)
 ```
 
 公开前需核对授权、重新安装验证并记录硬件结果。未验项目保留 `pending`。

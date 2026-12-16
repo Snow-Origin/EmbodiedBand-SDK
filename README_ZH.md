@@ -1,10 +1,12 @@
+<img src="docs/assets/snow-origin.png" width="208" alt="雪梦未来 · Snow Origin">
+
 # Snow Origin EmbodiedBand SDK
 
-[English](README.md) · **简体中文**　｜　[下载 ZK 源码 ZIP](https://github.com/Snow-Origin/EmbodiedBand-SDK/archive/refs/heads/ZK.zip) · [SDK 总览](sdk/README_ZH.md) · [全部文档](docs/README_ZH.md) · [故障排查](docs/sop/troubleshooting.md)
+[English](README.md) · **简体中文**　｜　[SDK 总览](sdk/README_ZH.md) · [全部文档](docs/README_ZH.md) · [故障排查](docs/sop/troubleshooting.md)
 
-用 XJ002 手环采集 **16 通道表面肌电（EMG）和九轴运动数据（IMU）**。在 Viewer 里看波形、录制 CSV，或把数据接入自己的应用和机器人。
+雪梦未来 XJ002 V1.68 手环可采集 **16 通道表面肌电（EMG）和九轴运动数据（IMU）**。通过 Viewer 查看波形、录制 CSV，或用 Python、C/C++ 和 ROS 2 将数据接入应用或机器人。
 
-> XJ002 V1.68 · SDK 0.4.8 预览版。实机兼容性和双腕带同步精度待验证。[查看兼容范围](docs/compatibility.md)
+**[下载 SDK v0.4.9 完整包（ZIP）](https://github.com/Snow-Origin/EmbodiedBand-SDK/releases/download/v0.4.9/EmbodiedBand-SDK-0.4.9.zip)** · [版本说明](https://github.com/Snow-Origin/EmbodiedBand-SDK/releases/tag/v0.4.9) · [兼容范围](docs/compatibility.md)
 
 ![XJ002 手环佩戴位置示意，方向以实物标识为准](docs/assets/wearing.png)
 
@@ -32,7 +34,7 @@ Viewer、Python 和 ROS 2 默认用 USB 直连。单腕带可选[五种连接方
 
 ## 无设备回放
 
-准备 Python 3.10 或更高版本，无需安装 Viewer。解压源码 ZIP，在包含 `sdk`、`examples` 和 `samples` 的目录打开终端。建议使用虚拟环境，首次安装需要联网。
+准备 Python 3.10 或更高版本，无需安装 Viewer。解压 SDK 完整包，在包含 `sdk`、`examples` 和 `samples` 的目录打开终端。建议使用虚拟环境，首次安装需要联网。
 
 ```shell
 python -m pip install ./sdk/python
