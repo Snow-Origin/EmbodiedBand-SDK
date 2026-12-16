@@ -7,7 +7,7 @@ The XJ002 V1.68 wristband records **16 channels of surface EMG and nine axes of 
 **[Download SDK v0.4.9 (ZIP)](https://github.com/Snow-Origin/EmbodiedBand-SDK/releases/download/v0.4.9/EmbodiedBand-SDK-0.4.9.zip)** · [Release notes](https://github.com/Snow-Origin/EmbodiedBand-SDK/releases/tag/v0.4.9) · [Compatibility](docs/compatibility_EN.md)
 
 <p align="center">
-  <img src="docs/assets/snow-origin-black.svg" width="448" alt="雪梦未来 · Snow Origin">
+  <img src="docs/assets/snow-origin-on-black.svg" width="100%" alt="雪梦未来 · Snow Origin">
 </p>
 
 ![Illustration of the XJ002 on the forearm. Follow the markings on your band for orientation.](docs/assets/wearing.png)

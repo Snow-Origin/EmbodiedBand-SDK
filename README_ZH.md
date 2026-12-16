@@ -7,7 +7,7 @@
 **[下载 SDK v0.4.9 完整包（ZIP）](https://github.com/Snow-Origin/EmbodiedBand-SDK/releases/download/v0.4.9/EmbodiedBand-SDK-0.4.9.zip)** · [版本说明](https://github.com/Snow-Origin/EmbodiedBand-SDK/releases/tag/v0.4.9) · [兼容范围](docs/compatibility.md)
 
 <p align="center">
-  <img src="docs/assets/snow-origin-black.svg" width="448" alt="雪梦未来 · Snow Origin">
+  <img src="docs/assets/snow-origin-on-black.svg" width="100%" alt="雪梦未来 · Snow Origin">
 </p>
 
 ![XJ002 手环佩戴位置示意，方向以实物标识为准](docs/assets/wearing.png)

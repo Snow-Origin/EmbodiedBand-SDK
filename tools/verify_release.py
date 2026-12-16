@@ -70,10 +70,10 @@ def verify(path, tag, commit):
                     require(version in page, "Wrong guide version: " + folder + name)
                 if not folder:
                     download = page.find(f"/releases/download/{tag}/{root}.zip")
-                    logo = page.find('src="docs/assets/snow-origin-black.svg"')
+                    logo = page.find('src="docs/assets/snow-origin-on-black.svg"')
                     photo = page.find("](docs/assets/wearing.png)")
                     require(0 <= download < logo < photo, "Expected SDK download, logo and product image: " + name)
-        bundle.getinfo(f"{root}/docs/assets/snow-origin-black.svg")
+        bundle.getinfo(f"{root}/docs/assets/snow-origin-on-black.svg")
         bundle.getinfo(f"{root}/docs/assets/wearing.png")
         for file in ("sdk/c/examples/replay.c", "sdk/c/examples/linux_capture.c",
                      "sdk/c/src/v168.c", "sdk/c/tests/vectors.h", "samples/session-01.hex",
