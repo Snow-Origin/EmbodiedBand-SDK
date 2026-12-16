@@ -193,9 +193,10 @@ class DirectTests(unittest.TestCase):
                     for port, data in ((3399, DATA["wifi"]["announcement"]), (3340, SYNC),
                                        (3333, DATA["wifi"]["udp_3333"]), (3334, IMU)):
                         server.sendto(data, endpoints[port])
-                    stream = band.stream(sync=True)
-                    self.assertEqual({next(stream).kind, next(stream).kind}, {"emg", "imu"})
-                    stream.close()
+                    # Separate UDP sockets have no shared arrival order. Keep draining
+                    # after both samples so a later sync datagram is also answered.
+                    blocks = list(band.stream(sync=True, seconds=.25))
+                    self.assertCountEqual([b.kind for b in blocks], ["emg", "imu"])
                     replies = [server.recvfrom(64)[0], server.recvfrom(64)[0]]
                     self.assertIn(b"EMG_HOST_V1", replies)
                     self.assertTrue(any(r.startswith(b"\xdd\1A") for r in replies))
