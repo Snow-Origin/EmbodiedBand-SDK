@@ -8,10 +8,10 @@
 
 ## Download and install
 
-The complete SDK comes in one file, `EmbodiedBand-SDK-0.4.7.zip`. Extract it and start with the [SDK index](../sdk/README_EN.md) or the [Viewer](quick-start_EN.md). The bundled Python wheel requires pySerial. A Git source archive lacks the built wheel.
+The complete SDK comes in one file, `EmbodiedBand-SDK-0.4.8.zip`. Extract it and start with the [SDK index](../sdk/README_EN.md) or the [Viewer](quick-start_EN.md). The bundled Python wheel requires pySerial. A Git source archive lacks the built wheel.
 
 ```powershell
-python -m pip install ./sdk/python/dist/embodiedband-0.4.7-py3-none-any.whl
+python -m pip install ./sdk/python/dist/embodiedband-0.4.8-py3-none-any.whl
 python examples/python/01_replay.py
 ```
 
@@ -25,15 +25,15 @@ This preview has no project-wide license declaration. Confirm usage and redistri
 
 ## Versioning and packaging
 
-C/C++, Python and ROS 2 share one SDK version. Increment the patch number for each subsequent delivery, starting with 0.4.5, then 0.4.6 and 0.4.7. Keep hardware and firmware versions separate. Update the [matrix](compatibility.json), CMake, C header, Python metadata, ROS package, guides and change history together.
+C/C++, Python and ROS 2 share one SDK version. Increment the patch number for each subsequent delivery, starting with 0.4.5, then 0.4.6, 0.4.7 and 0.4.8. Keep hardware and firmware versions separate. Update the [matrix](compatibility.json), CMake, C header, Python metadata, ROS package, guides and change history together.
 
 Use Python 3.12 in a clean checkout with Git. Choose an unused output directory. The build creates a single ZIP without tagging or uploading it.
 
 ```powershell
 py -3.12 -m pip install ./sdk/python
 py -3.12 -m unittest discover -s sdk/python/tests
-py -3.12 tools/build_release.py --tag v0.4.7 --out dist/0.4.7
-py -3.12 tools/verify_release.py dist/0.4.7 --tag v0.4.7 --commit (git rev-parse HEAD)
+py -3.12 tools/build_release.py --tag v0.4.8 --out dist/0.4.8
+py -3.12 tools/verify_release.py dist/0.4.8 --tag v0.4.8 --commit (git rev-parse HEAD)
 ```
 
 Before publication, check licensing, test a clean installation and document hardware results. Keep unverified items marked `pending`.

@@ -33,7 +33,7 @@ for info in discover():
 
 ![Connection paths and transport values](../../docs/assets/en/paths.svg)
 
-Omit transport for USB. Only direct BLE needs `python -m pip install "./sdk/python[ble]"` or `python -m pip install "./sdk/python/dist/embodiedband-0.4.7-py3-none-any.whl[ble]"` from the release.
+Omit transport for USB. Only direct BLE needs `python -m pip install "./sdk/python[ble]"` or `python -m pip install "./sdk/python/dist/embodiedband-0.4.8-py3-none-any.whl[ble]"` from the release.
 
 | transport | port | address |
 | --- | --- | --- |

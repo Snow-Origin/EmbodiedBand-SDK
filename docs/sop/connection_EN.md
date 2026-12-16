@@ -12,7 +12,9 @@ Connect the band directly, select **USB wired**, click **Scan**, select the band
 
 A fast yellow flash means wired mode is ready. If blue or white flashes quickly, stop recording and disconnect. Double-click once and wait for the restart. Repeat until yellow flashes, then refresh the list. The ordinary cycle is wired → BLE → Wi-Fi → wired. A button change lasts only for the current power session.
 
-## Other Viewer modes
+## Single and Dual connections
+
+Single mode offers all five connections. [Dual mode](dual-recording_EN.md) accepts two direct USB links (default) or two ordinary Wi-Fi UDP links. Both bands must use the same transport.
 
 ![Five connection paths and Python SDK coverage](../assets/en/paths.svg)
 

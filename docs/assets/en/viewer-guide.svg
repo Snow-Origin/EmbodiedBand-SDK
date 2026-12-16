@@ -1,13 +1,14 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 367" width="900" height="367" role="img" aria-labelledby="title desc" font-family="Segoe UI, Microsoft YaHei, PingFang SC, Noto Sans CJK SC, sans-serif">
   <title id="title">Viewer controls</title>
-  <desc id="desc">Live · Firmware · Settings · Device · USB wired · Scan · Connect · Stream status · EMG samples · IMU samples · Record · EMG · 16 ch · IMU · 9 axes · Select a link · Choose USB wired · Scan and connect · Select your band · Check both streams · Look for rising counts · Record · Wait for the timer to start</desc>
+  <desc id="desc">Single · Dual · Firmware · Settings · Device · USB wired · Scan · Connect · Stream status · EMG samples · IMU samples · Record · EMG · 16 ch · IMU · 9 axes · Select a link · Choose USB wired · Scan and connect · Select your band · Check both streams · Look for rising counts · Record · Wait for the timer to start</desc>
   <rect x="1" y="1" width="898" height="365" rx="15" fill="#f5f8fc" stroke="#cbd9e7"/>
   <rect x="22" y="22" width="525" height="322" rx="12" fill="#0c1321" stroke="none"/>
   <rect x="35" y="32" width="498" height="42" rx="6" fill="#1c293c" stroke="none"/>
   <text x="49" y="59" text-anchor="start" font-size="16" font-weight="700" fill="#ffffff">EMG / IMU</text>
   <rect x="164" y="37" width="94" height="32" rx="5" fill="#7052ce" stroke="none"/>
-  <text x="211" y="59" text-anchor="middle" font-size="14" font-weight="600" fill="#ffffff">Live</text>
-  <text x="319" y="59" text-anchor="middle" font-size="14" font-weight="500" fill="#c8d5ed">Firmware</text>
+  <text x="211" y="59" text-anchor="middle" font-size="14" font-weight="600" fill="#ffffff">Single</text>
+  <text x="319" y="59" text-anchor="middle" font-size="14" font-weight="500" fill="#c8d5ed">Dual</text>
+  <text x="415" y="59" text-anchor="middle" font-size="14" font-weight="500" fill="#c8d5ed">Firmware</text>
   <text x="502" y="59" text-anchor="middle" font-size="14" font-weight="500" fill="#ffffff">Settings</text>
   <rect x="35" y="87" width="166" height="243" rx="7" fill="#152035" stroke="none"/>
   <text x="46" y="111" text-anchor="start" font-size="15" font-weight="600" fill="#ffffff">Device</text>

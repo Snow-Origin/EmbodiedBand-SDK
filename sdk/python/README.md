@@ -22,7 +22,7 @@ with Band.replay("samples/session-01.hex") as band:
 
 ![连接路径和 transport 参数](../../docs/assets/paths.svg)
 
-默认 USB 无需传 transport。只有电脑直连 BLE 需要额外安装 `python -m pip install "./sdk/python[ble]"`。使用发行包也可执行 `python -m pip install "./sdk/python/dist/embodiedband-0.4.7-py3-none-any.whl[ble]"`。
+默认 USB 无需传 transport。只有电脑直连 BLE 需要额外安装 `python -m pip install "./sdk/python[ble]"`。使用发行包也可执行 `python -m pip install "./sdk/python/dist/embodiedband-0.4.8-py3-none-any.whl[ble]"`。
 
 | transport | port | address |
 | --- | --- | --- |

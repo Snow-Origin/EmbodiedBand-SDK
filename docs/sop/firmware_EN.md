@@ -11,7 +11,7 @@ Routine capture requires no update. Obtain an XJ002 V1.68 format 2 `.sofw` file 
 ![Disconnect the session, load the package and choose the correct target](../assets/en/flash-target.svg)
 
 1. Install or update dependencies with `py -3.12 tools/viewer/EMGIMUViewer.py --install-deps`. Start `tools/viewer/EMGIMUViewer_EN.cmd`.
-2. Stop recording and click **Disconnect** on the **Live** page. Close other serial applications. Keep the device connected directly over USB. Prefer one target at a time.
+2. Stop recording and click **Disconnect** in **Single** or **Disconnect both** in **Dual**. Close other serial applications. Keep the device connected directly over USB. Prefer one target at a time.
 3. Click **Firmware**. Use **Select package** or drop the `.sofw` file onto the page. Check the target versions for the band and dongle.
 
 ![A verified package loaded with no device selected](../assets/en/viewer-flash.png)
@@ -21,7 +21,7 @@ Routine capture requires no update. Obtain an XJ002 V1.68 format 2 `.sofw` file 
 1. Wait for detection. If the list is empty, check cable and power, then click **Refresh USB (all)**. Detection may reset devices.
 2. Verify the type, port, MAC address and version. **Flash Band** and **Flash Dongle** start the corresponding task immediately. Only use the intended target.
 3. Watch **Progress and log**. Keep power and USB connected during writing, restart and readback. If the package includes band U8 configuration, wait for that check too.
-4. After success, return to **Live**. Rescan and connect using **USB wired** for a band or the appropriate [receiver mode](connection_EN.md) for a dongle.
+4. After success, return to **Single**. Rescan and connect using **USB wired** for a band or the appropriate [receiver mode](connection_EN.md) for a dongle.
 
 | Symptom | Action |
 | --- | --- |

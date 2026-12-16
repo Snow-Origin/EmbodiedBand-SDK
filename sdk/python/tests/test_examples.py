@@ -54,9 +54,16 @@ class PublicFiles(unittest.TestCase):
                 self.assertNotRegex(source, r"factory\.workstation|factory\.test|erase_sn_worker|hand_worker|rewrite_hand_fields")
             prefix = "tools/host/qml_viewer/"
             qml = bundle.read(prefix + "Main.qml").decode("utf-8")
-            for name in ("transportSelector", "imuTab", "spectrumTab", "recordButton", "openFlasherButton"):
+            for name in ("transportSelector", "imuTab", "spectrumTab", "recordButton", "openFlasherButton",
+                         "dualModeButton", "pairTransportSelector", "pairConnectButton", "pairRecordScope",
+                         "pairRecordButton", "leftPlot", "rightPlot"):
                 self.assertIn(name, qml)
             self.assertIn(b'self._transport = "wired"', bundle.read(prefix + "backend.py"))
+            pair = ast.parse(bundle.read(prefix + "pair.py"))
+            modes = next(ast.literal_eval(node.value) for node in pair.body
+                         if isinstance(node, ast.Assign) and node.targets[0].id == "PAIR_TRANSPORTS")
+            self.assertEqual(modes, ("wired", "udp"))
+            self.assertIn(prefix + "wifi_emg.py", bundle.namelist())
             flash = "tools/device/qml_flasher/"
             page = bundle.read(flash + "FlashPage.qml").decode("utf-8")
             for name in ("flashButton", "flashGatewayButton", "selectPackage", "flashProgress"):

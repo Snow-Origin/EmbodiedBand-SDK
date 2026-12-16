@@ -4,7 +4,7 @@
 
 [Quick start](../../docs/quick-start_EN.md) · [Connections](../../docs/sop/connection_EN.md) · [Recording](../../docs/sop/recording_EN.md)
 
-The Qt Quick Viewer has **Live** and **Firmware** tabs. Direct USB is selected initially. The public build excludes the factory workstation, serial-number erasure and hand identity writes.
+The Qt Quick Viewer has **Single**, **Dual** and **Firmware** tabs. Direct USB is selected initially. The public build excludes the factory workstation, serial-number erasure and hand identity writes.
 
 ## Run in English
 
@@ -31,6 +31,14 @@ The diagram combines two tabs for reference.
 2. Switch between **EMG · 16 ch** and **IMU · 9 axes**. Set a 3, 5 or 10 second window and adjust the vertical scale. Explore single-channel or all-channel spectra, SNR and 3D pose.
 3. Check the recording folder in **Settings**. Click **Record** and then **Stop recording**. Normal live EMG recordings use µV. IMU values remain raw. [File details](../../docs/data-files_EN.md)
 4. Disconnect before running an SDK example. Network provisioning and USB startup settings can change the next boot mode. Leave them unchanged for routine USB capture.
+
+## Dual mode
+
+Disconnect the single session and select **Dual**. Connect both bands directly over USB (default) or put both on the same LAN using standard Wi-Fi UDP. Click **Scan**, choose two different bands and click **Connect both**.
+
+![Two Wi-Fi bands with 16 synthetic EMG channels each](../../docs/assets/en/viewer-dual.png)
+
+**EMG view** selects the panels to display. The recording selector next to the timer determines which devices write files. Each panel tracks input rate, received and missing samples, and packet counts when available. Sample loss divides missing samples by the total received plus missing. Late Wi-Fi repairs can fill gaps in the CSV without redrawing earlier points. [Check identities, output files and interruptions](../../docs/sop/dual-recording_EN.md)
 
 ## Update firmware
 

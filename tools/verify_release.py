@@ -43,7 +43,7 @@ def verify(path, tag, commit):
         require(matrix["transport"] == ros["transport"] == "usb" and
                 matrix["python_transports"] == ros["transports"] ==
                 ["usb", "ble", "wifi", "ble_dongle", "esp_now"], "Invalid transport matrix")
-        require(matrix["dual_transports"] == ros["dual_transports"] == ["usb", "wifi"],
+        require(matrix["viewer_dual_transports"] == matrix["dual_transports"] == ros["dual_transports"] == ["usb", "wifi"],
                 "Unsupported dual transport configuration")
         xml = ElementTree.fromstring(read(f"ros2/{ros['package']}/package.xml"))
         project = tomllib.loads(read("sdk/python/pyproject.toml").decode())["project"]

@@ -6,9 +6,11 @@
 
 Use an XJ002 V1.68 band, a USB-C **data** cable and a Windows computer with Python 3.12. Direct USB needs no receiver, pairing or Wi-Fi.
 
+For two bands, see [Dual recording](sop/dual-recording_EN.md). This walkthrough uses **Single**.
+
 ## 1. Install and launch
 
-Extract the [source ZIP](https://github.com/Snow-Origin/EmbodiedBand-SDK/archive/refs/heads/ZK.zip). Open PowerShell in the directory containing `sdk`, `tools` and `examples`.
+Extract the SDK ZIP. Open PowerShell in the directory containing `sdk`, `tools` and `examples`.
 
 ```powershell
 py -3.12 tools/viewer/EMGIMUViewer.py --install-deps

@@ -16,6 +16,8 @@
 
 Match files by prefix. Confirm units from headers and capture mode. Display mean removal and peak envelopes do not change normal recordings. [Recording guide](sop/recording_EN.md)
 
+In [Dual mode](sop/dual-recording_EN.md), each session gets a `hands_<timestamp>/` folder with one prefix per recorded device. Check the device identity files before assigning sides.
+
 ## Python SDK recordings
 
 `Recorder` creates one UTF-8, comma-separated file for each received stream. The first row names the fields. Each subsequent row represents one sample instant.

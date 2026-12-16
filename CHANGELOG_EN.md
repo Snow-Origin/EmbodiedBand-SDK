@@ -4,6 +4,12 @@
 
 ![Viewer live and firmware controls](docs/assets/en/viewer-guide.svg)
 
+## 0.4.8 · Dual Viewer
+
+- [Dual mode](tools/viewer/README_EN.md) supports two USB bands or two ordinary Wi-Fi UDP bands on one computer. Each panel shows 16 EMG channels, input rate, sample count and sample loss. Single mode retains all five links and defaults to direct USB.
+- Choose display and recording scopes independently. Files use reported sides or device A/B when sides match or are unknown. Wi-Fi plots and CSVs handle delayed retransmissions independently.
+- Updated both languages, screenshots and the [recording guide](docs/sop/dual-recording_EN.md). Firmware updates can verify U8 over USB on compatible bands. Physical tests for two-band capture, clock accuracy and flashing are pending.
+
 ## 0.4.7 · Two bands on one computer
 
 - [Python dual recording](docs/sop/dual-recording_EN.md) and [ROS 2 dual launch](ros2/README_EN.md) support two ordinary Wi-Fi bands on one computer. Two USB ports remain the default.

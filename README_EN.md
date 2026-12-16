@@ -2,7 +2,7 @@
 
 [简体中文](README.md) · **English**
 
-**XJ002 V1.68 · Direct USB · SDK 0.4.7 preview**
+**XJ002 V1.68 · Direct USB · SDK 0.4.8 preview**
 
 [Releases](https://github.com/Snow-Origin/EmbodiedBand-SDK/releases) · [SDK index](sdk/README_EN.md) · [Compatibility](docs/compatibility_EN.md) · [Builds and releases](docs/release_EN.md)
 
@@ -36,6 +36,8 @@ Power on the band. Leave **USB wired** selected, click **Scan**, choose your ban
 ![English Viewer with synthetic EMG signals](docs/assets/en/viewer.png)
 
 The screenshot uses synthetic signals. The Viewer waits for a connection on startup. [See the IMU view](docs/assets/en/viewer-imu.png).
+
+For two bands, disconnect the single session and select **Dual**. Choose two direct USB links or two standard Wi-Fi UDP links. Scan, pick two different bands and click **Connect both**. [Dual preview with synthetic data](docs/assets/en/viewer-dual.png) · [Recording guide](docs/sop/dual-recording_EN.md)
 
 ## Try the SDK offline
 

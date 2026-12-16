@@ -6,6 +6,8 @@
 
 ![Start, wait ten seconds, stop and open the recording folder](../assets/en/recording.svg)
 
+For two bands, follow the [Dual recording guide](dual-recording_EN.md). The steps below use **Single**.
+
 1. In **Settings**, check **Recording folder**. The default is `EMGIMU/recordings` under Documents. Changes apply to the next recording.
 2. Under **Stream status**, verify that EMG and IMU counts both rise. Check gaps and decode errors.
 3. Click **Record**. Wait for the timer before moving. For a first test, record about ten seconds. Click **Stop recording** and wait for writes to finish.

@@ -2,7 +2,7 @@
 
 **简体中文** · [English](README_EN.md)
 
-**XJ002 具身手环 · V1.68　｜　USB 有线直连　｜　SDK 0.4.7 预览**
+**XJ002 具身手环 · V1.68　｜　USB 有线直连　｜　SDK 0.4.8 预览**
 
 [Releases](https://github.com/Snow-Origin/EmbodiedBand-SDK/releases) · [SDK 总览](sdk/README.md) · [兼容矩阵](docs/compatibility.md) · [发布与验收](docs/release.md)
 
@@ -39,6 +39,8 @@ py -3.12 tools/viewer/EMGIMUViewer.py
 ![V1.68 Viewer 肌电波形页，使用合成数据展示 16 通道](docs/assets/viewer.png)
 
 上图使用合成数据演示界面。无设备启动时会等待连接。[查看九轴 IMU 页面](docs/assets/viewer-imu.png)
+
+使用两只腕带时，先断开单手连接，再点「双手模式」。选择双 USB 有线或双普通 Wi-Fi UDP，扫描后选择两只不同的腕带，点击「连接两只」。[双手界面预览（合成数据）](docs/assets/viewer-dual.png) · [双手录制步骤](docs/sop/dual-recording.md)
 
 ## 用 Viewer 烧录固件
 

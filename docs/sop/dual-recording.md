@@ -6,9 +6,31 @@
 
 ![两台腕带分别核对设备身份、独立采集和同步，左右按目录保存](../assets/dual-recording.svg)
 
-双腕带仅支持**双 USB 直连**（默认）或**双普通 Wi-Fi UDP**。BLE 直连、BLE Dongle、ESP-NOW Dongle 和混合连接均不提供双腕带入口。单腕带仍可使用五种连接。请先安装 Python SDK，录制前退出占用设备或端口的 Viewer。
+双腕带仅支持**双 USB 直连**（默认）或**双普通 Wi-Fi UDP**。BLE 直连、BLE Dongle、ESP-NOW Dongle 和混合连接均不提供双腕带入口。单腕带仍可使用五种连接。Viewer、Python、ROS 2 任选一个采集程序运行，避免争用串口或 UDP 端口。
 
-## 普通 Wi-Fi · 一台电脑接两只腕带
+## Viewer 双手录制
+
+1. [启动 Viewer](../../tools/viewer/README.md)，断开已有连接后选「双手模式」。两只腕带均用 USB 直连，或均用普通 Wi-Fi 接到电脑所在局域网。无线连接前请分别完成配网。
+2. 选择「USB 有线」或「Wi-Fi UDP」，点击「扫描」。核对 A、B 两个设备栏中的地址，选择不同腕带后点「连接两只」。若腕带在间歇上传，先切到实时。
+3. 两只腕带均收到 EMG、IMU 并确认原厂 MAC 不同后才可录制。左手 ID 3、右手 ID 4，按回读结果排列。设备 A、B 只表示选择栏，不能用它推断手别。
+4. 在计时器旁选择「录制范围」，点击「开始录制」。可以同时录两只或只录其中一只。切换「肌电显示」不会改变录制范围。停止后检查文件，再点击「全部断开」。
+
+![Viewer 双手模式，模拟设备 A 为右手、B 为左手](../assets/viewer-dual.png)
+
+在「设置」的录制目录中打开本轮 `hands_<时间戳>/`。每个选中的设备各有一份肌电 CSV、配套的 `.imu.csv` 和 `.device.json`。分享前请对设备信息脱敏。
+
+| 设备回读 | 肌电文件名 |
+| --- | --- |
+| 一左一右 | `emg_left.csv`、`emg_right.csv` |
+| 手别相同、未写入或不明确，但已确认设备不同 | `emg_device_a.csv`、`emg_device_b.csv` |
+
+双手同录时，任一侧断开、身份变化或写盘失败会停止本轮录制，已写文件保留。排查后请另开一轮。两只腕带独立计时，同一目录不代表硬件同步，不能直接按行号对齐。
+
+## Python SDK 录制
+
+先安装 `python -m pip install ./sdk/python`，退出 Viewer。下面的示例要求明确的一左一右。
+
+### 普通 Wi-Fi · 一台电脑接两只腕带
 
 1. 两只腕带分别配网，切换到普通 Wi-Fi，和电脑接入同一局域网。两只腕带须有不同的 STA 地址和 IPv4 地址，网络需允许设备互访与发现广播。
 2. 运行下面的扫描命令。若恰好只发现两只目标腕带，用第二条命令自动选择。周围还有其他腕带时用第三条命令明确选择两只，将示例地址换成实际 `device_id`。两种录制命令任选其一。
@@ -24,12 +46,11 @@ python examples/python/06_dual.py --transport wifi --address 020000000001 --addr
 
 [ROS 2 双手启动](../../ros2/README.md) 使用同一组端口，需显式填写左右腕带对应地址。
 
-## USB 直连 · 默认
+### USB 直连 · 默认
 
-两台 V1.68 腕带分别用 USB 数据线直连同一台电脑，确认两台均进入有线模式。先退出占用串口的 Viewer，再在仓库根目录执行以下命令。Viewer 继续用于单设备采集。
+两台 V1.68 腕带分别用 USB 数据线直连同一台电脑，确认两台均进入有线模式。先退出占用串口的 Viewer，再在仓库根目录执行以下命令。
 
 ```powershell
-python -m pip install ./sdk/python
 python examples/python/05_devices.py
 python examples/python/06_dual.py --seconds 30
 ```
@@ -40,7 +61,7 @@ python examples/python/06_dual.py --seconds 30
 - 重新打开时校验设备地址并复查手别。拔插后端口变化，请重新扫描并另起一次录制。
 - 两个采集线程独立读数。录制中一侧断线时，另一侧继续到指定时长。按 Ctrl+C 可提前结束。已写数据保留。
 
-## 检查录制和同步
+### 检查录制和同步
 
 默认写到 `recordings/pair-*/`，`left/` 和 `right/` 各自按收到的信号生成 `emg.csv` 和 `imu.csv`。根目录的 `session.json` 含设备标识，分享前请脱敏。
 
