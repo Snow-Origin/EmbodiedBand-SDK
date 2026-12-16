@@ -1,5 +1,7 @@
 #!/usr/bin/env python3
-"""One live session or one finite replay per ROS process."""
+"""One live band, one replay or two Wi-Fi bands sharing a UDP listener."""
+from concurrent.futures import ThreadPoolExecutor
+from threading import Event
 import time
 
 import rclpy
@@ -9,7 +11,7 @@ from rclpy.time import Time
 from sensor_msgs.msg import Imu, MagneticField
 from std_msgs.msg import Header
 
-from embodiedband import Band, DeviceInfo, v168
+from embodiedband import Band, DeviceInfo, open_pair, v168
 from embodiedband_ros.msg import BandStatus, EmgBlock, ImuBlock
 
 
@@ -24,34 +26,22 @@ def sample_header(receipt, block, i, magnetic=False):
     return Header(stamp=Time(nanoseconds=us * 1000).to_msg(), frame_id=receipt.frame_id)
 
 
-class Bridge(Node):
-    def __init__(self):
-        super().__init__("xj002_bridge")
-        self.transport = self.declare_parameter("transport", "usb").value
-        self.address = self.declare_parameter("address", "").value
-        self.port = self.declare_parameter("port", "").value
-        self.replay = self.declare_parameter("replay", "").value
-        self.side = self.declare_parameter("side", "single").value
-        self.delay = self.declare_parameter("replay_delay", 2.0).value
-        self.sync = self.declare_parameter("sync", True).value
-        if self.replay and (self.port or self.address or self.transport != "usb"):
-            raise ValueError("Replay cannot be combined with live connection settings")
-        if self.side not in ("left", "right", "single"):
-            raise ValueError("side must be left, right or single")
-        if self.get_parameter("use_sim_time").value:
-            raise ValueError("Live sessions and replay use host time. Disable use_sim_time.")
-        self.frame = "xj002_" + self.side
-        prefix = "xj002/" + self.side + "/"
+class Topics:
+    def __init__(self, node, side, source):
+        self.node = node
+        self.source = source
+        self.frame = "xj002_" + side
+        prefix = "xj002/" + side + "/"
         qos = QoSProfile(depth=64, reliability=ReliabilityPolicy.BEST_EFFORT)
-        self.emg = self.create_publisher(EmgBlock, prefix + "emg", qos)
-        self.raw = self.create_publisher(ImuBlock, prefix + "imu_raw", qos)
-        self.imu = self.create_publisher(Imu, prefix + "imu", qos)
-        self.mag = self.create_publisher(MagneticField, prefix + "magnetic_field", qos)
-        self.status = self.create_publisher(BandStatus, prefix + "status", 5)
+        self.emg = node.create_publisher(EmgBlock, prefix + "emg", qos)
+        self.raw = node.create_publisher(ImuBlock, prefix + "imu_raw", qos)
+        self.imu = node.create_publisher(Imu, prefix + "imu", qos)
+        self.mag = node.create_publisher(MagneticField, prefix + "magnetic_field", qos)
+        self.status = node.create_publisher(BandStatus, prefix + "status", 5)
         self.last_mag = None
 
     def header(self):
-        return Header(stamp=self.get_clock().now().to_msg(), frame_id=self.frame)
+        return Header(stamp=self.node.get_clock().now().to_msg(), frame_id=self.frame)
 
     def publish_block(self, b):
         header = self.header()
@@ -80,7 +70,7 @@ class Bridge(Node):
                 self.last_mag = b.mag_time_us[i]
 
     def publish_status(self, info, report):
-        msg = BandStatus(header=self.header(), source="replay" if self.replay else self.transport,
+        msg = BandStatus(header=self.header(), source=self.source,
                          hand=info.hand, firmware=info.firmware or "",
                          battery_mv=info.battery_mv if info.battery_mv is not None else -1,
                          battery_percent=float(info.battery_percent if info.battery_percent is not None else -1),
@@ -91,7 +81,78 @@ class Bridge(Node):
             setattr(msg, name + "_aligned", report[name]["aligned_samples"])
         self.status.publish(msg)
 
+
+class Bridge(Node):
+    def __init__(self):
+        super().__init__("xj002_bridge")
+        self.transport = self.declare_parameter("transport", "usb").value
+        self.address = self.declare_parameter("address", "").value
+        self.port = self.declare_parameter("port", "").value
+        self.replay = self.declare_parameter("replay", "").value
+        self.side = self.declare_parameter("side", "single").value
+        self.delay = self.declare_parameter("replay_delay", 2.0).value
+        self.sync = self.declare_parameter("sync", True).value
+        if self.replay and (self.port or self.address or self.transport != "usb"):
+            raise ValueError("Replay cannot be combined with live connection settings")
+        if self.side not in ("left", "right", "single"):
+            raise ValueError("side must be left, right or single")
+        if self.get_parameter("use_sim_time").value:
+            raise ValueError("Live sessions and replay use host time. Disable use_sim_time.")
+        self.pair = {side: self.declare_parameter(side+"_address", "").value
+                     for side in ("left", "right")}
+        if any(self.pair.values()):
+            if (not all(self.pair.values()) or self.transport != "wifi" or self.address
+                    or self.port or self.replay or self.side != "single"):
+                raise ValueError("Specify transport=wifi and both wristband addresses only")
+            self.outputs = {side: Topics(self, side, "wifi") for side in self.pair}
+        else:
+            self.output = Topics(self, self.side, "replay" if self.replay else self.transport)
+
+    def pump(self, band, info, topics, stop=None):
+        next_status = 0
+        for block in band.stream(sync=self.sync and not self.replay, stop=stop):
+            if not rclpy.ok():
+                return
+            topics.publish_block(block)
+            if block.battery_mv is not None:
+                info.battery_mv = block.battery_mv
+                info.battery_percent = block.battery_percent
+            if time.monotonic() >= next_status:
+                topics.publish_status(info, band.health())
+                next_status = time.monotonic()+1
+            if stop is None:
+                rclpy.spin_once(self, timeout_sec=0)
+
+    def run_pair(self):
+        targets = [DeviceInfo("", address, side, transport="wifi")
+                   for side, address in self.pair.items()]
+        stop = Event()
+
+        def publish(side, band, info):
+            try:
+                self.pump(band, info, self.outputs[side], stop)
+            except OSError as exc:
+                if rclpy.ok():
+                    report = band.health()
+                    report["complete"] = False
+                    self.outputs[side].publish_status(info, report)
+                    self.get_logger().error(f"{side} Wi-Fi stopped: {exc}")
+                raise
+
+        with open_pair(*targets) as devices, ThreadPoolExecutor(max_workers=2) as pool:
+            jobs = [pool.submit(publish, side, *args) for side, args in devices.items()]
+            try:
+                while rclpy.ok() and not all(job.done() for job in jobs):
+                    rclpy.spin_once(self, timeout_sec=.05)
+                if rclpy.ok():
+                    for job in jobs:
+                        job.result()
+            finally:
+                stop.set()
+
     def run(self):
+        if any(self.pair.values()):
+            return self.run_pair()
         if self.replay:
             band = Band.replay(self.replay)
             info = DeviceInfo("", "")
@@ -104,21 +165,10 @@ class Bridge(Node):
                 info = band.query_info()
                 if self.side != "single" and self.side != info.hand:
                     raise ValueError(f"Requested {self.side}, device reports {info.hand}")
-            next_status = 0
-            for block in band.stream(sync=self.sync and not self.replay):
-                if not rclpy.ok():
-                    return
-                self.publish_block(block)
-                if block.battery_mv is not None:
-                    info.battery_mv = block.battery_mv
-                    info.battery_percent = block.battery_percent
-                if time.monotonic() >= next_status:
-                    self.publish_status(info, band.health())
-                    next_status = time.monotonic() + 1
-                rclpy.spin_once(self, timeout_sec=0)
+            self.pump(band, info, self.output)
             if self.replay and rclpy.ok():
-                self.publish_status(info, band.health())
-                time.sleep(0.3)
+                self.output.publish_status(info, band.health())
+                time.sleep(.3)
 
 
 def main():

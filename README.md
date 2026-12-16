@@ -2,7 +2,7 @@
 
 **简体中文** · [English](README_EN.md)
 
-**XJ002 具身手环 · V1.68　｜　USB 有线直连　｜　SDK 0.4.6 预览**
+**XJ002 具身手环 · V1.68　｜　USB 有线直连　｜　SDK 0.4.7 预览**
 
 [Releases](https://github.com/Snow-Origin/EmbodiedBand-SDK/releases) · [SDK 总览](sdk/README.md) · [兼容矩阵](docs/compatibility.md) · [发布与验收](docs/release.md)
 

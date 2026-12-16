@@ -32,7 +32,7 @@ ros2 topic echo /xj002/single/emg --qos-reliability best_effort --once
 ros2 run embodiedband_ros bridge --ros-args -p replay:="$PWD/samples/session-01.hex"
 ```
 
-默认等 2 秒后发出 16 个 EMG 时刻和 10 个 IMU 时刻，然后退出。首块 `first_seq=100`。样例的时间标志为 3，没有新磁场标记，因此标准磁场话题无消息。可运行下列测试，其中第一项用临时样例增加一次新磁场事件，第二项在本机通过 UDP 模拟腕带并验证订阅端，第三项录放左右手 EMG。请在隔离环境中运行，确保 UDP 端口 3333–3335、3340 和 3399 空闲。
+默认等 2 秒后发出 16 个 EMG 时刻和 10 个 IMU 时刻，然后退出。首块 `first_seq=100`。样例的时间标志为 3，没有新磁场标记，因此标准磁场话题无消息。可运行下列测试，其中第一项用临时样例增加一次新磁场事件，第二项通过本机 UDP 验证单带、双带订阅和 Python 双带录制，第三项录放左右手 EMG。请在隔离环境中运行，确保 UDP 端口 3333–3335、3340 和 3399 空闲。
 
 ```bash
 python3 ros2/test_bridge.py -v
@@ -49,7 +49,7 @@ ros2 run embodiedband_ros bridge --ros-args -p port:=/dev/ttyACM0
 ros2 launch embodiedband_ros dual.launch.py left_port:=/dev/ttyACM0 right_port:=/dev/ttyACM1
 ```
 
-回放参数 `replay` 不能与实机连接参数混用。默认 `side:=single` 接受未分配的腕带。指定 `left` 或 `right` 时，实机手别必须匹配，否则该节点退出。双手启动使用独立进程，一侧停止后另一侧仍可能继续。请检查两个 status。回放中的 side 仅指定话题路径。
+回放参数 `replay` 不能与实机连接参数混用。默认 `side:=single` 接受未分配的腕带。指定 `left` 或 `right` 时，实机手别必须匹配，否则该节点退出。双 USB 启动使用独立进程，一侧停止后另一侧仍可能继续。请检查两个 status。回放中的 side 仅指定话题路径。
 
 ### 无线启动
 
@@ -63,10 +63,14 @@ ros2 run embodiedband_ros bridge --ros-args -p transport:=esp_now -p port:=/dev/
 ros2 topic echo /xj002/single/status --once
 ```
 
-`status.source` 返回实际连接方式。双手可独立选择链路，例如左手有线、右手 BLE。接收器分别使用独立串口，普通 Wi-Fi UDP 每台主机限一个接收节点。两只 Wi-Fi 腕带使用两台主机，分别指定 side。
+### 同机双腕带
+
+默认使用上面的双 USB 命令。双无线仅支持普通 Wi-Fi。两只腕带须已配网并具有不同 IP。关闭其他占用 UDP 端口的采集程序。使用 `left_address` 和 `right_address` 指定实际 STA 地址。节点会核对手别，填反时停止。一个进程接收两只腕带，分别发布左右手的五个话题，`status.source` 为 `wifi`。单侧掉线时查看对应 status，另一侧可继续。
 
 ```bash
-ros2 launch embodiedband_ros dual.launch.py left_port:=/dev/ttyACM0 right_transport:=ble right_address:=02:00:00:00:00:02
+ros2 launch embodiedband_ros dual.launch.py transport:=wifi left_address:=02:00:00:00:00:01 right_address:=02:00:00:00:00:02
+ros2 topic echo /xj002/left/status --once
+ros2 topic echo /xj002/right/status --once
 ```
 
 ## 4 · 订阅与录包

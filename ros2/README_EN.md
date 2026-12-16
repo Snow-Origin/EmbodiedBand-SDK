@@ -32,7 +32,7 @@ ros2 topic echo /xj002/single/emg --qos-reliability best_effort --once
 ros2 run embodiedband_ros bridge --ros-args -p replay:="$PWD/samples/session-01.hex"
 ```
 
-After a 2 s discovery delay the replay emits 16 EMG and 10 IMU samples, then exits. Expect `first_seq=100`. The sample flags are 3, with no fresh magnetic event, so the standard magnetic topic stays silent. The first test below sets one fresh flag in a temporary fixture. The second runs the bridge against a local UDP peer. The third records and plays both EMG streams. Run in isolation with UDP ports 3333–3335, 3340 and 3399 free.
+After a 2 s discovery delay the replay emits 16 EMG and 10 IMU samples, then exits. Expect `first_seq=100`. The sample flags are 3, with no fresh magnetic event, so the standard magnetic topic stays silent. The first test below sets one fresh flag in a temporary fixture. The second checks one and two UDP peers and Python dual recording. The third records and plays both EMG streams. Run in isolation with UDP ports 3333–3335, 3340 and 3399 free.
 
 ```bash
 python3 ros2/test_bridge.py -v
@@ -49,7 +49,7 @@ ros2 run embodiedband_ros bridge --ros-args -p port:=/dev/ttyACM0
 ros2 launch embodiedband_ros dual.launch.py left_port:=/dev/ttyACM0 right_port:=/dev/ttyACM1
 ```
 
-Keep replay separate from live connection parameters. Default `side:=single` accepts unassigned bands. A live `left` or `right` node exits on an unknown or mismatched hand. Dual launch runs independent processes. One side can keep running after the other stops, so monitor both status topics. Replay side selects the topic path only.
+Keep replay separate from live connection parameters. Default `side:=single` accepts unassigned bands. A live `left` or `right` node exits on an unknown or mismatched hand. Dual USB launch runs independent processes. One side can keep running after the other stops, so monitor both status topics. Replay side selects the topic path only.
 
 ### Wireless startup
 
@@ -63,10 +63,14 @@ ros2 run embodiedband_ros bridge --ros-args -p transport:=esp_now -p port:=/dev/
 ros2 topic echo /xj002/single/status --once
 ```
 
-`status.source` reports the live transport. Choose links independently per side, e.g. left USB and right BLE. Use separate receiver ports and at most one Wi-Fi UDP node per host. For two Wi-Fi bands use separate hosts and specify side on each.
+### Two bands on one computer
+
+Use the dual USB command above by default. Dual wireless mode supports ordinary Wi-Fi only. Provision both bands with distinct IP addresses and close other UDP receivers. Set `left_address` and `right_address` to the correct STA addresses. Swapped hands fail verification. One process publishes five topics per hand with `status.source` set to `wifi`. Check both status topics if one side drops out.
 
 ```bash
-ros2 launch embodiedband_ros dual.launch.py left_port:=/dev/ttyACM0 right_transport:=ble right_address:=02:00:00:00:00:02
+ros2 launch embodiedband_ros dual.launch.py transport:=wifi left_address:=02:00:00:00:00:01 right_address:=02:00:00:00:00:02
+ros2 topic echo /xj002/left/status --once
+ros2 topic echo /xj002/right/status --once
 ```
 
 ## 4 · Subscribe and record

@@ -35,10 +35,11 @@
 
 ## 无线示例
 
-先用 05 扫描，确认地址后再连接。02、03、04、07 接受同一组连接参数。06 双腕带示例保留 USB 直连。示例地址需替换。
+先用 05 扫描，确认地址后再连接。02、03、04、07 接受同一组连接参数。06 双腕带可选双 USB（默认）或双普通 Wi-Fi。示例地址需替换。
 
 ```bash
 python examples/python/05_devices.py --transport wifi --full-id
+python examples/python/06_dual.py --transport wifi --seconds 30
 python examples/python/02_stream.py --transport wifi --address 020000000001
 python examples/python/03_record.py --transport ble --address 020000000002 --seconds 10
 python examples/python/05_devices.py --transport ble_dongle --port COM6 --full-id

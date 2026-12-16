@@ -33,10 +33,11 @@ EMG uses per-channel RMS after mean removal, then takes the root mean square acr
 
 ## Wireless examples
 
-Scan with 05 before connecting. Scripts 02, 03, 04 and 07 share the same live selectors. Example 06 uses dual USB. Replace sample addresses.
+Scan with 05 before connecting. Scripts 02, 03, 04 and 07 share the same live selectors. Example 06 supports two USB bands by default or two Wi-Fi bands. Replace sample addresses.
 
 ```bash
 python examples/python/05_devices.py --transport wifi --full-id
+python examples/python/06_dual.py --transport wifi --seconds 30
 python examples/python/02_stream.py --transport wifi --address 020000000001
 python examples/python/03_record.py --transport ble --address 020000000002 --seconds 10
 python examples/python/05_devices.py --transport ble_dongle --port COM6 --full-id

@@ -6,15 +6,16 @@
 
 ![Viewer、Python、ROS 2 均提供五种连接，默认有线](assets/paths.svg)
 
-SDK **0.4.6** 对照 XJ002 **V1.68** 腕带固件 **0.3.7** 的通信协议开发。0.3.7 是参考版本，尚未确定最低兼容固件。查看[机器可读矩阵](compatibility.json)和[版本发布说明](release.md)。
+SDK **0.4.7** 对照 XJ002 **V1.68** 腕带固件 **0.3.7** 的通信协议开发。0.3.7 是参考版本，尚未确定最低兼容固件。查看[机器可读矩阵](compatibility.json)和[版本发布说明](release.md)。
 
 | 组合 | 当前范围 | 验证状态 |
 | --- | --- | --- |
-| [C / C++ SDK](../sdk/c/README.md) · 0.4.6 | C99，C++11 调用，Linux USB，离线回放 | Linux 静态与动态库、虚拟串口已测。Cortex-M4 仅交叉编译，实机待验 |
+| [C / C++ SDK](../sdk/c/README.md) · 0.4.7 | C99，C++11 调用，Linux USB，离线回放 | Linux 静态与动态库、虚拟串口已测。Cortex-M4 仅交叉编译，实机待验 |
 | C SDK · 无线 | Linux UDP 示例、BLE 通知解码、网关 USB 帧解析 | 需自行管理连接与重排，实机待验 |
 | [ROS 2 Jazzy](../ros2/README.md) · Ubuntu 24.04 | 五个话题、五种连接、回放 | 离线 CI，实机吞吐待验 |
 | Windows · Python 3.12 · pySerial 3.5 | 安装、回放、CSV、模拟串口 | 已离线测试 |
 | SDK · 单腕带主动发现 | 69 B 状态、手别查询、电量字段 | 模拟串口已测，实机待验 |
+| Python / ROS 2 · 同机双普通 Wi-Fi | 两只 STA 地址、共享 UDP 端口、独立对时和录制 | 双 IP 回环已测，实机待验。双腕带只支持双 USB 或双普通 Wi-Fi |
 | SDK · 两个原生 USB 串口 | 左右手 ID、双路时钟交换与分目录录制 | 模拟时序已测，同步精度与长期漂移待实测 |
 | SDK · Windows 和 Ubuntu | Python 3.10、3.12 持续集成 | 仅离线，串口权限和硬件兼容需另验 |
 | XJ002 V1.68 · 腕带 USB 直连 · 无接收器 | EMG R6F2 / v2，IMU v6–v11 | 已实现接收，实机待验 |

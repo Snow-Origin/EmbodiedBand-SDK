@@ -13,10 +13,10 @@ from .usb import Block, Decoder, command
 from .device import DeviceInfo, Query
 from .quality import Quality
 from .clock import Clock
-from .pair import record_pair
+from .pair import PAIR_TRANSPORTS, open_pair, record_pair
 from ._radio import TRANSPORTS, address_bytes, link
 
-__all__ = ["TRANSPORTS", "Band", "Block", "Recorder", "ports", "DeviceInfo", "Quality", "discover", "record_pair"]
+__all__ = ["TRANSPORTS", "PAIR_TRANSPORTS", "open_pair", "Band", "Block", "Recorder", "ports", "DeviceInfo", "Quality", "discover", "record_pair"]
 
 
 def ports():

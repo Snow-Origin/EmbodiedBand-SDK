@@ -1,10 +1,11 @@
 {
-  "sdk": "0.4.6",
+  "sdk": "0.4.7",
   "hardware": "V1.68",
   "firmware": "0.3.7",
   "firmware_scope": "V1.68 protocol reference, not included",
   "transport": "usb",
   "python_transports": ["usb", "ble", "wifi", "ble_dongle", "esp_now"],
+  "dual_transports": ["usb", "wifi"],
   "documented_paths": ["usb", "ble", "wifi", "ble_dongle", "esp_now"],
   "protocol_examples": "samples/protocol.json",
   "python": ">=3.10",
@@ -24,6 +25,7 @@
   "viewer_python": "3.12",
   "hardware_validation": {
     "single_usb": "pending",
+    "dual_wifi_sync": "pending",
     "dual_usb_sync": "pending",
     "wristband_flash": "pending",
     "dongle_flash": "pending",
@@ -33,13 +35,14 @@
     "ros2_live": "pending"
   },
   "release_channel": "preview",
-  "c_sdk": {"version": "0.4.6", "standard": "C99", "based_on": "0.4.4", "live_usb": "pending",
+  "c_sdk": {"version": "0.4.7", "standard": "C99", "based_on": "0.4.4", "live_usb": "pending",
             "receivers": ["usb", "wifi_udp", "ble_notifications", "gateway_usb"]},
   "ros2": {
     "distro": "jazzy",
     "package": "embodiedband_ros",
-    "version": "0.4.6",
+    "version": "0.4.7",
     "transport": "usb",
+    "dual_transports": ["usb", "wifi"],
     "transports": ["usb", "ble", "wifi", "ble_dongle", "esp_now"]
   },
   "electrode_map": "V1.68 candidate"

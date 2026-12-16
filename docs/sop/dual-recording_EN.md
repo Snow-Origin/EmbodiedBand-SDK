@@ -4,9 +4,27 @@
 
 [SDK](../../sdk/python/README_EN.md) · [Fit](wearing_EN.md) · [Data files](../data-files_EN.md)
 
-![Each band has its own port, identity check, stream and files. Both use a common host clock.](../assets/en/dual-recording.svg)
+![Each band has an independent identity, stream and files. Both use a common host clock.](../assets/en/dual-recording.svg)
 
-## Connect two bands
+Dual mode accepts **two direct USB connections** (default) or **two ordinary Wi-Fi UDP connections**. BLE, either Dongle and mixed pairs are excluded. All five transports remain available for a single band. Install the Python SDK and close the Viewer before recording.
+
+## Ordinary Wi-Fi · Two bands on one computer
+
+1. Provision both bands for ordinary Wi-Fi on the computer's LAN. They need distinct STA and IPv4 addresses. Enable peer communication and discovery broadcasts.
+2. Scan with the first command. Use the second if exactly two intended bands are visible. Otherwise use the third with the two real `device_id` values. Choose one recording command.
+3. The devices report their identities and hands at startup. Argument order does not assign a side. Missing or duplicate hands, duplicate addresses, ambiguous IPs and failed identity checks stop startup. Resolve the conflict before starting a new session.
+
+```bash
+python examples/python/05_devices.py --transport wifi --full-id
+python examples/python/06_dual.py --transport wifi --seconds 30
+python examples/python/06_dual.py --transport wifi --address 020000000001 --address 020000000002 --seconds 30
+```
+
+One process shares UDP 3399, 3333, 3334, 3340 and the control reply socket, routing traffic by source. Run a single capture process. Lease renewal, retransmission, clock mapping and gap counts are independent. A stalled side leaves the other running. Check `error` and `complete` in the report. Address conflicts stop reception to prevent misrouting.
+
+[ROS 2 dual launch](../../ros2/README_EN.md) uses the same ports and requires explicit addresses for the left and right bands.
+
+## Direct USB · Default
 
 Plug both V1.68 bands directly into the same computer. Put each in wired mode and close the Viewer. Use the Python SDK for two bands. The Viewer captures one band at a time.
 

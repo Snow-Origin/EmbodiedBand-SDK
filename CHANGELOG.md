@@ -2,6 +2,11 @@
 
 **简体中文** · [English](CHANGELOG_EN.md)
 
+## 0.4.7 · 同机双腕带
+
+- [Python 双腕带录制](docs/sop/dual-recording.md) 和 [ROS 2 双手启动](ros2/README.md) 支持同一台电脑接两只普通 Wi-Fi 腕带。默认仍为双 USB。
+- 两路共用 UDP 监听端口，按地址和回报手别核对身份，分别处理时钟、缺口和文件。双腕带只接受同类 USB 或普通 Wi-Fi 连接。单腕带保留五种入口。
+
 ## 0.4.6 · 无线采集
 
 - Python 与 ROS 2 新增 BLE、普通 Wi-Fi UDP、BLE Dongle 和 ESP-NOW Dongle，默认仍为 USB 直连。

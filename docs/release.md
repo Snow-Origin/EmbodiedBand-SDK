@@ -8,10 +8,10 @@
 
 ## 下载和安装
 
-完整 SDK 只交付一个文件 `EmbodiedBand-SDK-0.4.6.zip`。解压后从 [SDK 总览](../sdk/README.md) 或 [Viewer 快速开始](quick-start.md) 进入。发布包内已包含 Python 安装包，安装时仍需 pySerial。Git 分支源码下载不含构建后的 wheel。
+完整 SDK 只交付一个文件 `EmbodiedBand-SDK-0.4.7.zip`。解压后从 [SDK 总览](../sdk/README.md) 或 [Viewer 快速开始](quick-start.md) 进入。发布包内已包含 Python 安装包，安装时仍需 pySerial。Git 分支源码下载不含构建后的 wheel。
 
 ```powershell
-python -m pip install ./sdk/python/dist/embodiedband-0.4.6-py3-none-any.whl
+python -m pip install ./sdk/python/dist/embodiedband-0.4.7-py3-none-any.whl
 python examples/python/01_replay.py
 ```
 
@@ -32,8 +32,8 @@ C/C++、Python 和 ROS 2 使用同一个 SDK 版本号。从 0.4.5 开始，每�
 ```powershell
 py -3.12 -m pip install ./sdk/python
 py -3.12 -m unittest discover -s sdk/python/tests
-py -3.12 tools/build_release.py --tag v0.4.6 --out dist/0.4.6
-py -3.12 tools/verify_release.py dist/0.4.6 --tag v0.4.6 --commit (git rev-parse HEAD)
+py -3.12 tools/build_release.py --tag v0.4.7 --out dist/0.4.7
+py -3.12 tools/verify_release.py dist/0.4.7 --tag v0.4.7 --commit (git rev-parse HEAD)
 ```
 
 公开前需核对授权、重新安装验证并记录硬件结果。未验项目保留 `pending`。

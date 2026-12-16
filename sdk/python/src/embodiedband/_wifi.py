@@ -1,5 +1,7 @@
 """V1.68 live UDP. Bind all input sockets before accepting a lease."""
+from queue import Empty, Full, Queue
 import re
+from threading import Event, Thread
 from select import select
 import socket
 from time import monotonic
@@ -41,43 +43,126 @@ def scan(timeout):
     return list(found.values())
 
 
-class Wifi(Radio):
-    def open(self):
+class Router:
+    """One socket owner for one or two selected peers. Only the reader mutates routes."""
+    def __init__(self, links):
+        self.targets = {b"EMG_DEVICE_V2|" + w.mac.hex().upper().encode(): w for w in links}
+        self.routes = {}
+        # Allow control replies during pair verification. Start both data paths together.
+        self.streaming = len(self.targets) == 1
         self.sockets = {}
-        self.ip = None
-        self.announcement = b"EMG_DEVICE_V2|" + self.mac.hex().upper().encode()
-        for port in (*STREAMS, 0, DISCOVERY):
-            self.sockets[port] = _bind(port)
-        deadline = monotonic()+6
-        while not self.ip:
-            self.packets()
-            if monotonic() >= deadline:
-                raise TimeoutError("No matching Wi-Fi announcement on UDP 3399")
+        self.stop = Event()
+        self.thread = None
+        self.error = None
+
+    def __enter__(self):
+        return self.start()
+
+    def start(self):
+        try:
+            for port in (*STREAMS, 0, DISCOVERY):
+                self.sockets[port] = _bind(port)
+            for link in self.targets.values():
+                link.router = self
+            self.thread = Thread(target=self._run, name="XJ002-UDP", daemon=True)
+            self.thread.start()
+            return self
+        except BaseException:
+            self.close()
+            raise
+
+    def _run(self):
+        try:
+            while not self.stop.is_set():
+                ready = select(list(self.sockets.values()), [], [], .02)[0]
+                for port, sock in self.sockets.items():
+                    if sock in ready:
+                        self._dispatch(port, *sock.recvfrom(65535))
+        except OSError as exc:
+            self.error = exc
+        finally:
+            for link in self.targets.values():
+                link.ready.set()
+
+    def _dispatch(self, port, data, peer):
+        ip = peer[0]
+        link = self.routes.get(ip)
+        if port == DISCOVERY:
+            selected = self.targets.get(data)
+            reused_ip = (link and selected is not link
+                         and re.fullmatch(rb"EMG_DEVICE_V2\|[0-9A-F]{12}", data))
+            if reused_ip or (selected and selected.ip not in (None, ip)):
+                raise ConnectionError("Ambiguous wristband IP or address changed. Reconnect both devices.")
+            if selected:
+                self.sockets[DISCOVERY].sendto(b"EMG_HOST_V1", peer)
+                self.routes[ip] = selected
+                selected.ip = ip
+                selected.ready.set()
+            return
+        if link is None or link.error:
+            return
+        if port == 0:
+            if peer[1] != CONTROL or data[:4] not in (b"XJHG", b"XJHC"):
+                return
+            stream = 14 if data[:4] == b"XJHC" else 13
+            data = data[4:]
+        elif not self.streaming:
+            return
+        elif len(data) <= 4096:
+            stream = STREAMS[port]
+        else:
+            link.rejected += 1
+            return
+        try:
+            link.incoming.put_nowait((stream, data, peer))
+        except Full:
+            link.error = ConnectionError("UDP consumer too slow. Restart this session.")
+
+    def close(self):
+        self.stop.set()
+        if self.thread and self.thread.ident is not None:
+            self.thread.join()
+        for sock in self.sockets.values():
+            sock.close()
+        self.sockets.clear()
+
+    def __exit__(self, *args):
+        self.close()
+
+
+class Wifi(Radio):
+    def __init__(self, *args):
+        super().__init__(*args)
+        self.ip = self.router = self.error = None
+        self.ready = Event()
+        self.incoming = Queue(maxsize=1024)
+        self.owned = False
+
+    @property
+    def sockets(self):
+        return self.router.sockets if self.router else {}
+
+    def open(self):
+        if self.router is None:
+            self.owned = True
+            Router([self]).start()
+        if not self.ready.wait(6):
+            raise TimeoutError("No matching Wi-Fi announcement on UDP 3399")
+        self._check()
+
+    def _check(self):
+        if self.router.error or self.error:
+            raise self.router.error or self.error
 
     def packets(self):
-        ready = select(list(self.sockets.values()), [], [], .02)[0]
-        out = []
-        for port, sock in self.sockets.items():
-            if sock not in ready:
-                continue
-            data, peer = sock.recvfrom(65535)
-            if port == DISCOVERY:
-                if data == self.announcement and self.ip in (None, peer[0]):
-                    sock.sendto(b"EMG_HOST_V1", peer)
-                    self.ip = peer[0]
-                continue
-            if peer[0] != self.ip:
-                continue
-            if port == 0:
-                if peer[1] == CONTROL and data[:4] in (b"XJHG", b"XJHC"):
-                    out.append((14 if data[:4] == b"XJHC" else 13, data[4:]))
-            elif len(data) <= 4096:
-                if port == 3340:
-                    self.sync_peer = peer
-                out.append((STREAMS[port], data))
-            else:
-                self.rejected += 1
-        return out
+        self._check()
+        try:
+            stream, data, peer = self.incoming.get(timeout=.02)
+        except Empty:
+            return []
+        if stream == 3:
+            self.sync_peer = peer
+        return [(stream, data)]
 
     def request_hand(self, version, request):
         magic = b"XJHC" if version == 2 else b"XJHG"
@@ -90,6 +175,5 @@ class Wifi(Radio):
         self.sockets[0].sendto(data, (self.ip, CONTROL))
 
     def close(self):
-        for sock in self.sockets.values():
-            sock.close()
-        self.sockets.clear()
+        if self.owned and self.router:
+            self.router.close()

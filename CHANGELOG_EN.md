@@ -4,6 +4,11 @@
 
 ![Viewer live and firmware controls](docs/assets/en/viewer-guide.svg)
 
+## 0.4.7 · Two bands on one computer
+
+- [Python dual recording](docs/sop/dual-recording_EN.md) and [ROS 2 dual launch](ros2/README_EN.md) support two ordinary Wi-Fi bands on one computer. Two USB ports remain the default.
+- One UDP listener routes by address. Verify hands before capture and track clocks, gaps and files per band. Use two USB bands or two Wi-Fi bands. Single-band mode retains all five transports.
+
 ## 0.4.6 · Wireless capture
 
 - Python and ROS 2 now support BLE, Wi-Fi UDP, BLE Dongle and ESP-NOW Dongle alongside direct USB. USB remains the default.

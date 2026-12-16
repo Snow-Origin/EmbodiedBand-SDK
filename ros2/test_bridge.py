@@ -47,7 +47,7 @@ class ReplayTest(unittest.TestCase):
                 try:
                     node = Bridge()
                     try:
-                        with patch.object(Band, "connect") as connect, patch.object(node, "status") as status:
+                        with patch.object(Band, "connect") as connect, patch.object(node.output, "status") as status:
                             session = connect.return_value
                             session.query_info.return_value = DeviceInfo(port or "", "", hand="left")
                             replay = Band.replay("samples/session-01.hex")
@@ -60,6 +60,28 @@ class ReplayTest(unittest.TestCase):
                         node.destroy_node()
                 finally:
                     rclpy.try_shutdown()
+
+    def test_dual_launch_selection(self):
+        import runpy
+        from launch import LaunchContext
+        path = Path(__file__).parent/"embodiedband_ros/launch/dual.launch.py"
+        make_nodes = runpy.run_path(str(path))["nodes"]
+        def select(**settings):
+            context = LaunchContext()
+            for side in ("left", "right"):
+                for key in ("transport", "address", "port"):
+                    context.launch_configurations[side+"_"+key] = ""
+            context.launch_configurations["transport"] = "usb"
+            context.launch_configurations.update(settings)
+            return make_nodes(context)
+        self.assertEqual(len(select(left_port="A", right_port="B")), 2)
+        for rejected in (dict(left_transport="ble", right_transport="ble"),
+                         dict(left_transport="usb", right_transport="wifi"),
+                         dict(left_port="A", right_port="A"),
+                         dict(transport="wifi", left_address="020000000001",
+                              right_address="02:00:00:00:00:01")):
+            with self.assertRaises(ValueError):
+                select(**rejected)
 
     def test_wrap(self):
         _, b = Band.replay("samples/session-01.hex").stream()

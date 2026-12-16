@@ -2,7 +2,7 @@
 
 [简体中文](README.md) · **English**
 
-**XJ002 V1.68 · Direct USB · SDK 0.4.6 preview**
+**XJ002 V1.68 · Direct USB · SDK 0.4.7 preview**
 
 [Releases](https://github.com/Snow-Origin/EmbodiedBand-SDK/releases) · [SDK index](sdk/README_EN.md) · [Compatibility](docs/compatibility_EN.md) · [Builds and releases](docs/release_EN.md)
 

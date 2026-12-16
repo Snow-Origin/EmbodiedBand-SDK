@@ -43,6 +43,8 @@ def verify(path, tag, commit):
         require(matrix["transport"] == ros["transport"] == "usb" and
                 matrix["python_transports"] == ros["transports"] ==
                 ["usb", "ble", "wifi", "ble_dongle", "esp_now"], "Invalid transport matrix")
+        require(matrix["dual_transports"] == ros["dual_transports"] == ["usb", "wifi"],
+                "Unsupported dual transport configuration")
         xml = ElementTree.fromstring(read(f"ros2/{ros['package']}/package.xml"))
         project = tomllib.loads(read("sdk/python/pyproject.toml").decode())["project"]
         require(matrix["sdk"] == matrix["c_sdk"]["version"] == ros["version"] ==
@@ -68,7 +70,7 @@ def verify(path, tag, commit):
         with ZipFile(BytesIO(read(wheel))) as package:
             meta = BytesParser().parsebytes(package.read(f"embodiedband-{version}.dist-info/METADATA"))
             require(meta["Version"] == version and meta["Name"] == "embodiedband", "Wheel metadata mismatch")
-            for module in ("v168", "_radio", "_gateway", "_wifi", "_ble"):
+            for module in ("v168", "pair", "_radio", "_gateway", "_wifi", "_ble"):
                 package.getinfo(f"embodiedband/{module}.py")
             require("ble" in meta.get_all("Provides-Extra", []), "Missing BLE extra")
             require(package.testzip() is None, "Corrupt wheel")

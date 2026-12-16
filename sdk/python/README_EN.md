@@ -33,7 +33,7 @@ for info in discover():
 
 ![Connection paths and transport values](../../docs/assets/en/paths.svg)
 
-Omit transport for USB. Only direct BLE needs `python -m pip install "./sdk/python[ble]"` or `python -m pip install "./sdk/python/dist/embodiedband-0.4.6-py3-none-any.whl[ble]"` from the release.
+Omit transport for USB. Only direct BLE needs `python -m pip install "./sdk/python[ble]"` or `python -m pip install "./sdk/python/dist/embodiedband-0.4.7-py3-none-any.whl[ble]"` from the release.
 
 | transport | port | address |
 | --- | --- | --- |
@@ -68,6 +68,22 @@ with Band.connect(transport="wifi", address="020000000001") as band:
 - Scan receiver ports with `discover(['COM6'], transport='ble_dongle')`. BLE receivers report the paired address. ESP-NOW uses the diagnostic source. Use exclusive port access and consume the iterator continuously. Context exit releases the claim.
 - Wi-Fi and ESP-NOW request up to 200 missing EMG samples and wait about 80 ms before reporting a gap. Missing serial number, firmware or hand metadata remains None or unknown. Device time is preserved without a valid clock mapping. See [protocols](../../docs/protocol/README_EN.md)
 
+## Record two bands on one host
+
+Two USB ports are the default. Dual wireless capture uses ordinary Wi-Fi only. The example expects exactly two intended bands in range and verifies hands after connecting. See [dual recording](../../docs/sop/dual-recording_EN.md) to select a pair by address.
+
+```python
+from embodiedband import discover, record_pair
+
+bands = discover(transport="wifi")
+if len(bands) != 2:
+    raise RuntimeError("Select exactly two Wi-Fi bands")
+report = record_pair(*bands, "recordings/pair-001", seconds=30)
+print(report["complete"], report["synchronized"], report["overlap_us"])
+```
+
+Use `with open_pair(*bands) as devices` for live processing. Each of `devices['left']` and `devices['right']` holds a `(band, info)` tuple. Consume both `band.stream(sync=True)` iterators concurrently in that context. They share one set of UDP ports.
+
 ## Record over USB
 
 Run `python examples/python/02_stream.py` to list ports. Compare before and after plugging in the band. Close other serial clients and replace COM5 with the correct port.
@@ -88,7 +104,7 @@ with Band.connect(transport="usb", port="COM5") as band:
 | `info.sn / hand_id / hand_code / hand_code_stored` | Numeric serial with leading zeros. Legacy replies leave hand_code as None. The stored flag reports whether the code was persisted. |
 | `band.query_info()` | Query after opening the link and before capture. Samples received during the query are discarded. |
 | `band.health()` | Current or last [quality report](../../docs/data-files_EN.md), including per-stream rates, stalls, timing and EMG RMS |
-| `record_pair(left, right, directory, seconds=10)` | Two verified USB DeviceInfo entries and a new directory. [Dual recording](../../docs/sop/dual-recording_EN.md) |
+| `record_pair(left, right, directory, seconds=10)` | Two USB or two ordinary Wi-Fi DeviceInfo entries and a new directory. [Dual recording](../../docs/sop/dual-recording_EN.md) |
 | `ports()` | Lists names without probing. Other devices may be present. |
 | `Band.connect(port=..., expected_id=...)` | Probes and claims on context entry. Pass a previous `band.device_id` to verify a reconnect. |
 | `Band.replay(path)` | Reads a hex file once in file order. Create a fresh session for each replay. |

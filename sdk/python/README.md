@@ -22,7 +22,7 @@ with Band.replay("samples/session-01.hex") as band:
 
 ![连接路径和 transport 参数](../../docs/assets/paths.svg)
 
-默认 USB 无需传 transport。只有电脑直连 BLE 需要额外安装 `python -m pip install "./sdk/python[ble]"`。使用发行包也可执行 `python -m pip install "./sdk/python/dist/embodiedband-0.4.6-py3-none-any.whl[ble]"`。
+默认 USB 无需传 transport。只有电脑直连 BLE 需要额外安装 `python -m pip install "./sdk/python[ble]"`。使用发行包也可执行 `python -m pip install "./sdk/python/dist/embodiedband-0.4.7-py3-none-any.whl[ble]"`。
 
 | transport | port | address |
 | --- | --- | --- |
@@ -57,6 +57,22 @@ with Band.connect(transport="wifi", address="020000000001") as band:
 - 接收器按串口扫描，例如 `discover(['COM6'], transport='ble_dongle')`。BLE 接收器读取已保存的配对地址，ESP-NOW 接收器按诊断源筛选。两者均需独占串口并持续迭代，关闭时自动释放。
 - Wi-Fi 和 ESP-NOW 遇到肌电缺口时请求最近最多 200 点，等待最多约 80 ms 后保留缺口。无线设备不一定返回 SN、固件或手别，缺失字段为 None 或 unknown。未获得有效对时时保留设备时间。详见[协议](../../docs/protocol/README.md)
 
+## 同机双腕带录制
+
+双腕带默认双 USB。双无线仅支持普通 Wi-Fi。以下示例要求扫描范围内恰好有两只目标腕带，手别在连接后核对。更多设备请按[双腕带录制指南](../../docs/sop/dual-recording.md)指定两只地址。
+
+```python
+from embodiedband import discover, record_pair
+
+bands = discover(transport="wifi")
+if len(bands) != 2:
+    raise RuntimeError("Select exactly two Wi-Fi bands")
+report = record_pair(*bands, "recordings/pair-001", seconds=30)
+print(report["complete"], report["synchronized"], report["overlap_us"])
+```
+
+自定义实时处理时使用 `with open_pair(*bands) as devices`。`devices['left']` 与 `devices['right']` 分别返回 `(band, info)`。两路需并发消费，共用一组监听端口，分别调用 `band.stream(sync=True)`。
+
 ## 使用 USB
 
 ### 查询已开机的腕带
@@ -90,7 +106,7 @@ with Band.connect(transport="usb", port="COM5") as band:
 | `info.sn / hand_id / hand_code / hand_code_stored` | 数字 SN 保留前导零。旧回包只有 ID 时 hand_code 为 None。存储标志说明完整码是否由设备持久保存 |
 | `band.query_info()` | 建立连接且尚未开始采集时查询。查询期间的样本不进入录制 |
 | `band.health()` | 获取当前或最近一次采集的[质量报告](../../docs/data-files.md)，分路记录样本率、停更、异常、肌电 RMS 等 |
-| `record_pair(left, right, directory, seconds=10)` | 两个已发现的 USB DeviceInfo，按[双腕带指南](../../docs/sop/dual-recording.md)录制。目录须为新目录 |
+| `record_pair(left, right, directory, seconds=10)` | 两只 USB 或两只普通 Wi-Fi 腕带的 DeviceInfo，按[双腕带指南](../../docs/sop/dual-recording.md)录制。目录须为新目录 |
 | `ports()` | 列出串口名称，不发送探测帧。结果可能包含其他设备 |
 | `Band.connect(port=..., expected_id=...)` | 进入上下文时探测并认领。可选 expected_id 为上次连接的 `band.device_id`，用于重连核对 |
 | `Band.replay(path)` | 读取十六进制样本，按文件顺序一次性输出。每次回放创建新会话 |
