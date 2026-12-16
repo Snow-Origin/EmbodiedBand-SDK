@@ -1,0 +1,75 @@
+"""Run from the repo root with the ROS overlay sourced. Never opens USB."""
+from pathlib import Path
+import subprocess
+import tempfile
+import time
+import unittest
+
+import rclpy
+from rclpy.qos import QoSProfile, ReliabilityPolicy
+from sensor_msgs.msg import Imu, MagneticField
+from embodiedband_ros.msg import BandStatus, EmgBlock, ImuBlock
+from embodiedband import Band
+import sys
+sys.path.insert(0, str(Path(__file__).parent / 'embodiedband_ros/scripts'))
+from bridge import sample_header
+from dataclasses import replace
+from std_msgs.msg import Header
+
+
+class ReplayTest(unittest.TestCase):
+    def test_wrap(self):
+        _, b = Band.replay("samples/session-01.hex").stream()
+        receipt = Header()
+        self.assertIs(sample_header(receipt, b, 0), receipt)
+        b = replace(b, device_time_us=(50,), mag_time_us=(2**32 - 50,),
+                    host_time_us=(1_000_100,), time_flags=(7,))
+        stamp = sample_header(receipt, b, 0, magnetic=True).stamp
+        self.assertEqual((stamp.sec, stamp.nanosec), (1, 0))
+
+    def test_topics(self):
+        rclpy.init()
+        self.addCleanup(rclpy.try_shutdown)
+        node = rclpy.create_node("verify_xj002")
+        self.addCleanup(node.destroy_node)
+        data = {}
+        qos = QoSProfile(depth=64, reliability=ReliabilityPolicy.BEST_EFFORT)
+        for name, cls in [("emg", EmgBlock), ("imu_raw", ImuBlock), ("imu", Imu),
+                          ("magnetic_field", MagneticField), ("status", BandStatus)]:
+            data[name] = []
+            node.create_subscription(cls, "/xj002/left/" + name, data[name].append, qos)
+        with tempfile.TemporaryDirectory() as folder:
+            # Mark exactly one magnetic reading fresh in the synthetic v6 packet.
+            lines = Path("samples/session-01.hex").read_text().splitlines()
+            imu = bytearray.fromhex(lines[1])
+            self.assertEqual(imu[28:31], bytes([187, 6, 32]))
+            imu[28 + 14 + 28 * 10 + 8] = 7
+            path = Path(folder) / "fresh.hex"
+            path.write_text(lines[0] + "\n" + imu.hex() + "\n")
+            cmd = ["ros2", "run", "embodiedband_ros", "bridge", "--ros-args",
+                   "-p", "side:=left", "-p", "replay:=" + str(path)]
+            with subprocess.Popen(cmd) as process:
+                end = time.monotonic() + 20
+                while process.poll() is None and time.monotonic() < end:
+                    rclpy.spin_once(node, timeout_sec=0.1)
+                if process.poll() is None:
+                    process.kill()
+                self.assertEqual(process.wait(), 0)
+        emg, = data["emg"]
+        self.assertEqual((emg.first_seq, len(emg.codes), emg.codes[0]), (100, 256, -8))
+        self.assertEqual(emg.electrode_ids[2], 14)
+        self.assertFalse(len(emg.host_time_us))
+        raw, = data["imu_raw"]
+        self.assertEqual((raw.seq, len(raw.codes), raw.time_flags[0]), (200, 90, 7))
+        self.assertEqual(len(data["imu"]), 10)
+        self.assertEqual(data["imu"][0].orientation_covariance[0], -1)
+        self.assertAlmostEqual(data["imu"][0].linear_acceleration.x, 0.000488 * 9.80665)
+        field, = data["magnetic_field"]
+        self.assertAlmostEqual(field.magnetic_field.x, 1.05e-6, places=12)
+        status = data["status"][-1]
+        self.assertEqual((status.source, status.hand, status.emg_samples, status.imu_samples),
+                         ("replay", "unknown", 16, 10))
+
+
+if __name__ == "__main__":
+    unittest.main()

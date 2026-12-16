@@ -1,0 +1,19 @@
+<?xml version="1.0"?>
+<package format="3">
+  <name>embodiedband_ros</name>
+  <version>0.2.0</version>
+  <description>XJ002 V1.68 USB and replay bridge with timestamped EMG and IMU blocks</description>
+  <maintainer email="276459508+zhangkai-ssr@users.noreply.github.com">Snow Origin SDK</maintainer>
+  <license>NOASSERTION</license>
+  <buildtool_depend>ament_cmake</buildtool_depend>
+  <buildtool_depend>rosidl_default_generators</buildtool_depend>
+  <depend>std_msgs</depend>
+  <exec_depend>rosidl_default_runtime</exec_depend>
+  <exec_depend>sensor_msgs</exec_depend>
+  <exec_depend>rclpy</exec_depend>
+  <exec_depend>python3-serial</exec_depend>
+  <exec_depend>launch_ros</exec_depend>
+  <exec_depend>ros2launch</exec_depend>
+  <member_of_group>rosidl_interface_packages</member_of_group>
+  <export><build_type>ament_cmake</build_type></export>
+</package>
