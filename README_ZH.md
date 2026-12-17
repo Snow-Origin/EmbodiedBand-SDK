@@ -16,15 +16,6 @@ https://github.com/user-attachments/assets/68df306d-b472-4968-b8f0-5586251f26e1
 
 > 视频中的指尖力来自[雪梦未来官网原片](https://snoworigin.tech/zh)。连接手环后，可实时查看肌电与运动数据。SDK 不推算指尖力。
 
-<details>
-<summary>离线体验交互演示，无需手环或 Python</summary>
-
-解压源码后，用浏览器打开 [examples/motion/index.html](examples/motion/index.html)。在「力感知回放」中，将鼠标移到指尖可跨视图追踪同一根手指，点击画面可放大。「动作示例」和「指标对比」在离线模式下使用合成数据。
-
-完成下方 Python 安装后，运行 `python examples/python/07_motion.py --demo` 可生成便于分享的单文件 `motion.html`。
-
-</details>
-
 ## 从这里开始
 
 ### 无设备回放

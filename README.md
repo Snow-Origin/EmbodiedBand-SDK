@@ -16,15 +16,6 @@ https://github.com/user-attachments/assets/d288c141-b7b4-4be7-90e6-34096e42c120
 
 > Fingertip forces come from the [Snow Origin film](https://snoworigin.tech/zh). The live SDK demo shows EMG and motion data from the band. It does not estimate fingertip forces.
 
-<details>
-<summary>Explore the interactive demo offline without a band or Python</summary>
-
-Extract the source ZIP, open [examples/motion/index.html](examples/motion/index.html) in a browser and select **EN**. In **Force replay**, hover over a fingertip to track it across views or click a panel to enlarge it. **Motion demo** and **Compare** use synthetic data in offline mode.
-
-After the Python setup below, run `python examples/python/07_motion.py --demo --lang en` to create a portable `motion.html`.
-
-</details>
-
 ## Start here
 
 ### Replay data without a band

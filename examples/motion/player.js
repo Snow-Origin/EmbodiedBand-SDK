@@ -9,7 +9,7 @@ const copy = {
     views: ['双目 RGB', '腕部肌电', '五指接触与 1D 力', '指尖 4D 力感知', '五指 3D 力', '手表面 4D 力感知'],
     details: ['', 'EMG', '单指力 0–14 N', '474 个传感器原始测点', '1 N = 10 mm', 'MANO 手表面测力点'],
     repeat: '循环当前任务', back: '上一帧', forward: '下一帧', enlarge: '放大', collapse: '返回总览',
-    mediaError: '无法加载官网录制片段。请用支持 WebM 的浏览器打开完整示例或单文件版本。',
+    mediaError: '无法加载官网录制片段。请使用支持 WebM 的浏览器。',
     poses: ['静止', '轻握', '放松', '缓慢转腕'],
     captions: ['保持手腕静止，观察肌电和角速度的基线。', '手指收拢，肌电增强，手腕保持稳定。', '松开手指，肌电回落至静止水平。', '手腕往返转动，角速度出现两个峰值。'],
     emg: '肌电 RMS', gyro: '角速度 RMS', units: 'RMS · 原始码值',
@@ -28,7 +28,7 @@ const copy = {
     views: ['Stereo RGB', 'Wrist EMG', 'Finger contact & 1D force', '4D fingertip forces', '3D finger forces', '4D hand surface forces'],
     details: ['', 'EMG', '0–14 N per finger', '474 sensor points', '1 N = 10 mm', 'MANO'],
     repeat: 'Loop current task', back: 'Previous frame', forward: 'Next frame', enlarge: 'Enlarge', collapse: 'Overview',
-    mediaError: 'Open the full example or standalone file in a browser that supports WebM.',
+    mediaError: 'Use a browser that supports WebM playback.',
     poses: ['Rest', 'Grip', 'Relax', 'Rotate'],
     captions: ['Keep the wrist still to establish a baseline.', 'Curl the fingers. EMG rises while the wrist stays still.', 'Release the grip. EMG returns to baseline.', 'Turn the wrist and back. Gyro speed peaks twice.'],
     emg: 'EMG RMS', gyro: 'Gyro RMS', units: 'RMS · Raw counts',
@@ -207,7 +207,6 @@ document.onkeydown = event => {
   }
 };
 translate();
-if (usb.enabled) showReport(false);
-else if (!reduced) force.play();
+showReport(false);
 const observer = new ResizeObserver(resize);
 for (const canvas of document.querySelectorAll('#motion canvas')) observer.observe(canvas.parentElement);

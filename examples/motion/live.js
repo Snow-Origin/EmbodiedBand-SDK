@@ -4,7 +4,6 @@ const usbCopy = {
   zh: {
     usb:'连接手环', stop:'停止采集', close:'关闭', scan:'刷新串口', start:'开始采集',
     guide:'用数据线连接已开机的有线模式手环，关闭占用串口的 Viewer。按提示完成四个动作，每个 2.5 秒。采样仅在本机内存中保留。',
-    launch:'实机需要本地 SDK。双击 examples/motion/Live.cmd，或在 SDK 根目录运行下面的命令，在新页面中连接。',
     continuous:'连续演示，每 10 秒开始新一轮', empty:'未发现串口', choose:'选择手环串口',
     waiting:'正在连接…', busy:'串口正在使用', stream:'采集失败或断流，请检查端口、有线模式及占用情况',
     live:'USB 实时', signal:'腕部信号', review:'实机回看', interrupted:'已停止 · 本轮未完成', gap:'缺口或拒收', rate:'偏离 2000 Hz',
@@ -14,7 +13,6 @@ const usbCopy = {
   en: {
     usb:'Connect USB', stop:'Stop', close:'Close', scan:'Refresh', start:'Start capture',
     guide:'Connect a powered band in wired mode. Close the Viewer first. Follow four prompts, 2.5 s each. Samples stay in local memory.',
-    launch:'Start the local SDK with examples/motion/Live.cmd or run this command from the SDK root. Connect in the new page.',
     continuous:'Repeat every 10 s, replacing the previous round', empty:'No serial ports', choose:'Select a USB port',
     waiting:'Connecting…', busy:'Port in use', stream:'Stream unavailable. Check USB mode, port and other clients.',
     live:'USB live', signal:'Wrist signals', review:'Band replay', interrupted:'Stopped · incomplete round', gap:'Gaps or rejects', rate:'Off 2000 Hz',
@@ -24,11 +22,8 @@ const usbCopy = {
 };
 
 function usbPlayer(data, refresh) {
-  const enabled=document.body.dataset.usb==='enabled';
   const get=id=>document.getElementById(id);
   let controller, words, state='', warning=0;
-  get('launch').hidden=enabled;
-  get('choosePort').hidden=get('start').hidden=!enabled;
   get('close').onclick=()=>get('connect').close();
   get('port').onchange=()=>{ get('start').disabled=!get('port').value; };
   get('scan').onclick=async()=>{
@@ -69,7 +64,7 @@ function usbPlayer(data, refresh) {
   get('usb').onclick=()=>{
     if(data.running) return stop();
     get('connect').showModal();
-    if(enabled) get('scan').click();
+    get('scan').click();
   };
   get('offline').onclick=()=>{
     data.synthetic();
@@ -80,7 +75,7 @@ function usbPlayer(data, refresh) {
   };
   get('start').onclick=async()=>{
     const port=get('port').value;
-    if(!port || !enabled || data.running) return;
+    if(!port || data.running) return;
     get('connect').close();
     controller=new AbortController();
     state='waiting'; warning=0;
@@ -125,5 +120,5 @@ function usbPlayer(data, refresh) {
     }
   };
   window.addEventListener('pagehide',stop);
-  return {enabled, status, translate(text) { words=text; status(); }};
+  return {status, translate(text) { words=text; status(); }};
 }

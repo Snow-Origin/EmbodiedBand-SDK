@@ -350,7 +350,6 @@ aside { display: flex; flex-direction: column; gap: clamp(30px, 7vh, 96px); padd
 #connect { color: #f6fbff; background: #10151c; border: 1px solid #394451; border-radius: 14px; max-width: min(500px,94vw); padding: 24px }
 #connect::backdrop { background: #04080ecc }
 #connect p { font-size: 15px; margin: 16px 0; color: #bcc9d5 }
-#connect code { display: block; color: var(--mint); overflow-wrap: anywhere }
 .portRow { display: flex; align-items: center; gap: 16px; margin-top: 18px; justify-content: end }
 #port { flex: 1; min-width: 0 }
 #choosePort label { display: block; font-size: 14px; margin-top: 14px }

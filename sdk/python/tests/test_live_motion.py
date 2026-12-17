@@ -30,6 +30,18 @@ class Port2k(Port):
 
 
 class LiveMotion(unittest.TestCase):
+    def test_live_page(self):
+        for lang, locale in (("zh", "zh-CN"), ("en", "en")):
+            with self.subTest(lang=lang):
+                page = bridge["live_page"](lang)
+                self.assertIn(f'<html lang="{locale}">', page)
+                self.assertIn('src="data:image/png;base64,', page)
+                self.assertIn('src="data:video/webm;base64,', page)
+                self.assertIn("function forcePlayer(", page)
+                self.assertIn("function usbPlayer(", page)
+                self.assertIn("const demo = ", page)
+                self.assertNotRegex(page, r'<script src=|<link rel="stylesheet"|https?://|\{\{[A-Z]+\}\}')
+
     def test_real_decoder_windows(self):
         port = Port2k()
         with patch("serial.Serial",return_value=port), Band.connect(port="SIM") as band:

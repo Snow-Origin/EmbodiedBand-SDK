@@ -1,16 +1,38 @@
 """Serve the USB motion demo on loopback. No device is opened until the user starts."""
 import argparse
+from base64 import b64encode
 from collections import deque
+from hashlib import sha256
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 import json
 from math import hypot
 from pathlib import Path
-import runpy
 import secrets
 from threading import Lock
 import webbrowser
 
 from embodiedband import Band, ports
+
+
+DEMO = Path(__file__).resolve().parents[1] / "motion"
+# Public Snow Origin S01 excerpt only. Never embed a local camera recording.
+FILM_SHA256 = "6837bc805bb72cbfaa663c951d9b0d5d1ac3f171b866345ea7bfec9f9d76de97"
+
+
+def live_page(lang):
+    """Build the USB interface in memory for the loopback server."""
+    page = (DEMO / "live.tmpl").read_text(encoding="utf-8")
+    logo = (DEMO.parents[1] / "docs/assets/snow-origin.png").read_bytes()
+    film = (DEMO / "emgforce-s01.webm").read_bytes()
+    if sha256(film).hexdigest() != FILM_SHA256:
+        raise ValueError("Unexpected EmgForce film. Restore the public S01 demo asset.")
+    scripts = ("synthetic.js", "hand.js", "force.js", "samples.js", "signals.js", "live.js", "player.js")
+    code = "\n".join((DEMO / name).read_text(encoding="utf-8") for name in scripts)
+    return (page.replace("{{LANG}}", "en" if lang == "en" else "zh-CN")
+            .replace("{{STYLE}}", (DEMO / "style.css").read_text(encoding="utf-8"))
+            .replace("{{LOGO}}", b64encode(logo).decode())
+            .replace("{{SCRIPT}}", code)
+            .replace("{{FILM}}", b64encode(film).decode()))
 
 
 def windows(band, repeat=False):
@@ -140,10 +162,7 @@ def main():
     parser.add_argument("--lang", choices=("zh", "en"), default="zh")
     parser.add_argument("--no-browser", action="store_true")
     args = parser.parse_args()
-    demo = runpy.run_path(str(Path(__file__).with_name("07_motion.py")))
-    script = (demo["DEMO"] / "synthetic.js").read_text(encoding="utf-8")
-    page = demo["standalone"](script, args.lang).replace("<body>", '<body data-usb="enabled">')
-    with MotionServer(page) as server:
+    with MotionServer(live_page(args.lang)) as server:
         url = server.origin + server.prefix
         print("Open locally to select the USB port. Ctrl+C stops the server.", url, flush=True)
         if not args.no_browser:
