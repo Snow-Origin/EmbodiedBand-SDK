@@ -4,56 +4,142 @@
 
 # Snow Origin EmbodiedBand SDK
 
-[English](README.md) · **简体中文** · [全部文档](docs/README_ZH.md) · [已发布版本](https://github.com/Snow-Origin/EmbodiedBand-SDK/releases)
+[English](README.md) · **简体中文** · [全部文档](docs/README_ZH.md) · [兼容范围](docs/compatibility.md)
 
-**[下载源码](https://github.com/Snow-Origin/EmbodiedBand-SDK/archive/refs/heads/ZK.zip)** · [Viewer 录制](#viewer-录制) · [开发文档](#快速导航)
+用 EmbodiedBand 采集单手或双手的肌电与运动数据。搭配 Ego 扩展，还可以把第一视角视频中的动作与手环信号按时间关联。
 
-## 看动作怎样影响信号
+**[下载源码](https://github.com/Snow-Origin/EmbodiedBand-SDK/archive/refs/heads/ZK.zip)** · [功能概览](#功能概览) · [首次录制](#viewer-录制) · [双手与相机](#具身数据采集) · [Python 接入](#python-接入) · [开发文档](#快速导航)
 
-**EmgForce–4D** · 从抓取到插拔，观察五个动作中的腕部肌电与指尖受力变化。
+## EmgForce–4D · 多模态力感知
+
+这段 24 秒的视频展示了从抓取到插拔的五个动作。先看左上角的手部动作，再对照下方的腕部肌电波形和右侧的指尖受力变化。
 
 https://github.com/user-attachments/assets/68df306d-b472-4968-b8f0-5586251f26e1
 
-> 视频中的指尖力来自[雪梦未来官网原片](https://snoworigin.tech/zh)。手环采集肌电与运动数据，SDK 不推算指尖力。
+> 指尖力来自[雪梦未来官网原片](https://snoworigin.tech/zh)。SDK 提供手环采集的肌电与运动数据，不推算指尖力。
 
-## Viewer 录制
+## 功能概览
 
-用 Windows 和 Python 3.12 [录制第一段 10 秒数据](docs/quick-start.md)，或[同时录制两只手环](docs/sop/dual-recording.md#viewer-双手录制)。切换采集程序前，请断开当前连接。[Viewer 使用说明](tools/viewer/README_ZH.md)
+| 功能 | 如何使用 |
+| --- | --- |
+| **SDK** | 用 [Python](#python-接入) 读取和录制信号，在 C / C++ 应用中调用 [C99 接收库](sdk/c/README_ZH.md)，或用 [ROS 2 Jazzy](ros2/README_ZH.md) 订阅话题并录包。 |
+| **协议** | 开发接收端时，按[通信协议](docs/protocol/README_ZH.md)解析数据帧和控制命令，再用[序号与时间戳](docs/protocol/data-model.md#简体中文)检查数据连续性。 |
+| **上位机** | 用 [Windows Viewer](#viewer-录制) 查看波形、录制 CSV。兼容的手环可通过 BLE 直连或普通 Wi-Fi 进行 [OTA 无线升级](docs/sop/firmware.md#腕带-ota-无线升级)。 |
+| **Skills** | 内置的 [SDK Skill](.agents/skills/embodiedband-sdk/SKILL.md) 指导 AI 助手检查环境、安装所需组件并验证结果。[查看指令示例](#使用-ai-助手安装) |
+| **连接** | 默认用 USB 有线直连，也可通过 BLE 或 Wi-Fi 无线采集。固件支持时，可通过 Wi-Fi [每分钟上传一次](#wi-fi-实时传输与间歇上传)。 |
+
+本页命令适用于顶部的源码包。若下载的是[已发布版本](https://github.com/Snow-Origin/EmbodiedBand-SDK/releases)，请按压缩包内的说明安装。[下载与校验](docs/release.md)
 
 ## 佩戴与连接
 
-![XJ002 手环佩戴位置示意，方向以实物标识为准](docs/assets/wearing.png)
+![手环贴合前臂，手腕可以自由转动](docs/assets/wearing.png)
 
-请按手环实物标识确认方向。[佩戴手册（PDF）](docs/EmbodiedBand-Guide-ZH.pdf) · [电极与单位](docs/protocol/electrodes.md#简体中文)
+按实物上的左右手标记佩戴，让电极贴合皮肤。轻轻转腕，确认表带不会滑动，数据线不会拉扯手环。[佩戴与信号检查](docs/sop/wearing.md) · [手环手册（PDF）](docs/EmbodiedBand-Guide-ZH.pdf)
 
-- **单手环**支持 USB 直连、BLE 直连、Wi-Fi UDP、BLE 接收器和 ESP-NOW 接收器。首次使用建议选择 USB。
-- **双手环**支持双 USB 或双普通 Wi-Fi UDP。[比较连接方式](docs/sop/connection.md)
+- **单手环**默认用 USB 数据线直连电脑。无线采集可用电脑蓝牙直连（BLE）、同一局域网内的 Wi-Fi UDP，或配套的 BLE、ESP-NOW 接收器。[比较五种连接方式](docs/sop/connection.md)
+- **双手环**须使用同一种连接方式。用两根 USB 数据线直连，或让两只手环都使用普通 Wi-Fi UDP。[双手录制指南](docs/sop/dual-recording.md)
+
+### Wi-Fi 实时传输与间歇上传
+
+要在 Viewer 中边做动作边看波形，请选择实时传输。若手环固件支持[分钟上传扩展](docs/protocol/wifi.md#4--psram-分钟上传扩展)，可开启「间歇上传」。手环会先将数据缓存在内存中，每分钟向电脑发送一批。关机前请确认数据已保存，断电会丢失尚未传出的数据。
+
+## Viewer 录制
+
+准备一根 USB-C 数据线和一台装有 Python 3.12 的 Windows 电脑。完整解压后，在包含 `tools` 的目录打开 PowerShell。首次安装依赖需要联网。
+
+```powershell
+py -3.12 tools/viewer/EMGIMUViewer.py --install-deps
+py -3.12 tools/viewer/EMGIMUViewer.py --selftest
+py -3.12 tools/viewer/EMGIMUViewer.py
+```
+
+1. **连接手环。** 接上数据线并开机。在「单手模式」选择「USB 有线」，点击「扫描」，选中手环后点击「连接」。
+2. **检查信号。** 确认 EMG 和 IMU 的样本计数都在增长。轻握、放松时观察肌电，缓慢转腕时观察 IMU。
+3. **录制 10 秒。** 点击「开始录制」，约 10 秒后停止。等待写入完成，从「设置」打开录制目录，找到前缀相同的 `emg_*.csv` 和 `emg_*.imu.csv`。
+
+下次可直接双击 [EMGIMUViewer.cmd](tools/viewer/EMGIMUViewer.cmd)。切换到其他采集程序前，先在 Viewer 中断开连接。
+
+[图解首次录制](docs/quick-start.md) · [双手模式](docs/sop/dual-recording.md#viewer-双手录制) · [找不到串口或连接超时](docs/sop/troubleshooting.md)
+
+## 具身数据采集
+
+拧开瓶盖时，一只手扶住瓶身，另一只手旋转瓶盖。录制双手信号，可以比较两只手的分工。用 Ego 版同时录制一只手环和一台第一视角相机，可以观察手指接触瓶盖时的肌电变化。
+
+![Python 双手录制流程。先核对左右手标记，再分别保存两路数据，并按有效的主机时间对齐](docs/assets/dual-recording.svg)
+
+**手环版 0.4.16** · [单手环采集](examples/python/README_ZH.md#单腕带采集)或[双手环采集](examples/python/README_ZH.md#双腕带采集)。Python 双手录制把数据分别写入 `left/` 和 `right/`，用 `session.json` [检查时间覆盖与完整性](docs/sop/dual-recording.md#检查录制和同步)。 <!-- band -->
+
+**手环 + Ego 版 0.4.16** · 包含手环版功能，另支持 [Python 联合录制](ego/README_ZH.md)。手环通过 USB 直连，相机默认使用 [UVC](ego/README_ZH.md#方式一--uvc-实机录制默认)，也可选 [Orbbec 原生 SDK](ego/README_ZH.md#方式二--orbbec-ego-原生录制)。通过 [`alignment.csv`](ego/README_ZH.md#按时间取样) 查找每帧对应的肌电和运动样本。 <!-- ego -->
+
+比较左右手信号时，按 `host_time_us` 对齐，跳过该字段为空的样本。两份 CSV 的行号不能用来判断是否同时采样。实际同步精度需用目标设备验证。
+
+## Python 接入
+
+在源码根目录打开终端，使用 Python 3.10 或更高版本。建议在虚拟环境中安装 SDK。如果 Viewer 正占用串口，请先断开连接。安装完成后，在接入已开机的手环前后各运行一次第二条命令，对比串口列表。
+
+```shell
+python -m pip install ./sdk/python
+python examples/python/02_stream.py
+```
+
+将下方的 `COM5` 换成手环的实际端口。以下代码读取 10 秒数据，结束后打印两路样本数和完整性检查结果。
+
+```python
+from embodiedband import Band
+
+with Band.connect(port="COM5") as band:
+    counts = {"emg": 0, "imu": 0}
+    for block in band.stream(seconds=10):
+        counts[block.kind] += len(block.values)
+    print(counts)
+    print("Complete", band.health()["complete"])
+```
+
+要保存数据，运行[录制脚本](examples/python/03_record.py)。同样需要替换端口号。
+
+```shell
+python examples/python/03_record.py --port COM5 --seconds 10
+```
+
+## 数据文件
+
+上面的 Python 录制脚本会在 `recordings/` 下新建目录。正常收到两路数据时，目录中有以下三个文件。
+
+| 文件 | 内容 |
+| --- | --- |
+| `emg.csv` | 各通道肌电原始码值、序号和设备时间 |
+| `imu.csv` | 加速度、角速度、磁场和时间信息 |
+| `quality.json` | 采集完整性、样本数、采样率估计和数据缺口 |
+
+先查看 `quality.json` 中的 `complete`。若为 `false`，请查看各路的 `gaps`、`interruptions`、`time_errors` 和整次采集的 `rejected`。[检查采集质量](docs/data-files.md#如何检查采集质量)
+
+> **比较肌电幅值前请核对单位。** Viewer 普通录制使用 µV，Python SDK 保存原始整数码值。[电极对照与单位换算](docs/protocol/electrodes.md#简体中文)
 
 ## 快速导航
 
-[Python 安装](sdk/python/README_ZH.md#安装与自检) · [C / C++ 编译](sdk/c/README_ZH.md) · [ROS 2 Jazzy](ros2/README_ZH.md#1--构建) · [Python 示例](examples/python/README_ZH.md)
-
-**手环版 0.4.16** · [单手环采集](examples/python/README_ZH.md#单腕带采集) · [双手环采集](examples/python/README_ZH.md#双腕带采集) <!-- band -->
-
-**手环 + Ego 版 0.4.16** · [联合录制](ego/README_ZH.md) · [UVC（默认）](ego/README_ZH.md#方式一--uvc-实机录制默认) · [Orbbec 原生 SDK](ego/README_ZH.md#方式二--orbbec-ego-原生录制) <!-- ego -->
+[Python API](sdk/python/README_ZH.md#接口速查) · [Python 示例](examples/python/README_ZH.md) · [C / C++ 接入](sdk/c/README_ZH.md#3--接入工程) · [ROS 2 构建](ros2/README_ZH.md#1--构建) · [Viewer 指南](tools/viewer/README_ZH.md)
 
 <details>
 <summary>通信协议、设备操作与固件更新</summary>
 
-- [通信协议](docs/protocol/README_ZH.md) · [USB](docs/protocol/usb.md#简体中文) · [BLE](docs/protocol/ble.md#简体中文) · [Wi-Fi](docs/protocol/wifi.md#简体中文) · [接收器](docs/protocol/gateway.md#简体中文) · [控制命令](docs/protocol/controls.md#简体中文)
+- [协议总览](docs/protocol/README_ZH.md) · [USB](docs/protocol/usb.md#简体中文) · [BLE](docs/protocol/ble.md#简体中文) · [Wi-Fi](docs/protocol/wifi.md#简体中文) · [接收器](docs/protocol/gateway.md#简体中文) · [控制命令](docs/protocol/controls.md#简体中文)
 - [按键与灯效](docs/sop/buttons-leds.md) · [切换模式](docs/sop/buttons-leds.md#按键与模式切换) · [充电](docs/sop/charging.md)
 - [OTA 无线升级](docs/sop/firmware.md#腕带-ota-无线升级) · [USB 烧录](docs/sop/firmware.md#usb-烧录准备) · [每分钟上传（需固件支持）](docs/protocol/wifi.md#4--psram-分钟上传扩展)
 
-[查看字段与单位](docs/data-files.md)
-
 </details>
 
-## 让 AI 部署 SDK
+### 使用 AI 助手安装
 
-在源码根目录打开项目，将下面的指令交给 AI 助手。[AGENTS.md](AGENTS.md) 和 [SDK Skill](.agents/skills/embodiedband-sdk/SKILL.md) 也提供 Viewer、C/C++ 和 ROS 2 的部署说明。
+用 AI 编程助手打开源码根目录。[AGENTS.md](AGENTS.md) 会引导助手读取项目内置的 Skill，无需全局安装。以 Python 为例，可以直接发送下面这段指令。
 
-> 读取 `.agents/skills/embodiedband-sdk/SKILL.md`，在这台机器上安装 Python SDK，检查安装结果，不改动设备设置。
+> 读取 `.agents/skills/embodiedband-sdk/SKILL.md`，在当前项目的虚拟环境中安装 Python SDK，运行安装自检，报告 SDK 版本和检查结果。指出哪个示例可以录制 10 秒数据。不要连接设备或修改设备设置。
 
----
+也可以指定 Viewer、C / C++ 或 ROS 2。[SDK Skill](.agents/skills/embodiedband-sdk/SKILL.md) 为每个组件提供了相应的安装步骤和自检通过条件。
 
-[故障排查](docs/sop/troubleshooting.md) · [兼容范围](docs/compatibility.md) · [更新记录](CHANGELOG.md) · [下载与校验](docs/release.md) · [↑ 返回顶部](#snow-origin-embodiedband-sdk)
+## 技术支持
+
+遇到问题时请先[按现象排查](docs/sop/troubleshooting.md)。若仍未解决，请[提交 Issue](https://github.com/Snow-Origin/EmbodiedBand-SDK/issues/new)，附上系统、SDK 与固件版本、连接方式和复现步骤。请隐去设备标识、配网信息及个人采集数据。
+
+有关 SDK 使用授权和合作，请联系[雪梦未来](https://snoworigin.tech/zh)。
+
+[兼容范围](docs/compatibility.md) · [更新记录](CHANGELOG.md) · [↑ 返回顶部](#snow-origin-embodiedband-sdk)
