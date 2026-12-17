@@ -115,7 +115,8 @@ def verify(path, tag, commit):
                     download = page.find("/EmbodiedBand-SDK/releases")
                     logo = page.find('src="docs/assets/snow-origin-on-black.svg"')
                     photo = page.find("](docs/assets/wearing.png)")
-                    require(0 <= download < logo < photo, "Expected SDK download, logo and product image: " + name)
+                    require(0 <= logo < page.find("# ") < download < photo,
+                            "Expected SDK logo, title, download and product image: " + name)
         bundle.getinfo(f"{root}/docs/assets/snow-origin-on-black.svg")
         bundle.getinfo(f"{root}/docs/assets/wearing.png")
         for file in ("sdk/c/examples/replay.c", "sdk/c/examples/capture.c",

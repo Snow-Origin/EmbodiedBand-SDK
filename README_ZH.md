@@ -1,3 +1,7 @@
+<p align="center">
+  <img src="docs/assets/snow-origin-on-black.svg" width="100%" alt="雪梦未来 · Snow Origin">
+</p>
+
 # Snow Origin EmbodiedBand SDK
 
 [English](README.md) · **简体中文**　｜　[全部文档](docs/README_ZH.md) · [故障排查](docs/sop/troubleshooting.md)
@@ -20,10 +24,6 @@
 **手环 + Ego 版 0.4.16** · [联合录制](ego/README_ZH.md) · [UVC（默认）](ego/README_ZH.md#方式一--uvc-实机录制默认) · [Orbbec 原生 SDK](ego/README_ZH.md#方式二--orbbec-ego-原生录制) · [合成示例](ego/README_ZH.md#先运行两秒合成示例) <!-- ego -->
 
 [手环使用手册 · PDF](docs/EmbodiedBand-Guide-ZH.pdf) · [查看已发布的 ZIP](https://github.com/Snow-Origin/EmbodiedBand-SDK/releases) · [兼容范围](docs/compatibility.md)
-
-<p align="center">
-  <img src="docs/assets/snow-origin-on-black.svg" width="100%" alt="雪梦未来 · Snow Origin">
-</p>
 
 ![XJ002 手环佩戴位置示意，方向以实物标识为准](docs/assets/wearing.png)
 

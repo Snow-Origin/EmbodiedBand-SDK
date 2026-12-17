@@ -1,3 +1,7 @@
+<p align="center">
+  <img src="docs/assets/snow-origin-on-black.svg" width="100%" alt="雪梦未来 · Snow Origin">
+</p>
+
 # Snow Origin EmbodiedBand SDK
 
 **English** · [简体中文](README_ZH.md)　｜　[All guides](docs/README.md) · [Troubleshooting](docs/sop/troubleshooting_EN.md)
@@ -20,10 +24,6 @@ The XJ002 V1.68 wristband records **16 channels of surface EMG and nine axes of 
 **Band + Ego edition 0.4.16** · [Joint recording](ego/README.md) · [UVC (default)](ego/README.md#option-1--record-with-uvc-default) · [Native Orbbec SDK](ego/README.md#option-2--record-with-the-native-orbbec-ego-sdk) · [Synthetic demo](ego/README.md#try-a-two-second-synthetic-session) <!-- ego -->
 
 [Wristband guide · PDF in Chinese](docs/EmbodiedBand-Guide-ZH.pdf) · [Published ZIPs](https://github.com/Snow-Origin/EmbodiedBand-SDK/releases) · [Compatibility](docs/compatibility_EN.md)
-
-<p align="center">
-  <img src="docs/assets/snow-origin-on-black.svg" width="100%" alt="雪梦未来 · Snow Origin">
-</p>
 
 ![Illustration of the XJ002 on the forearm. Follow the markings on your band for orientation.](docs/assets/wearing.png)
 
