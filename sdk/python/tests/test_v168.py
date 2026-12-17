@@ -9,8 +9,9 @@ from embodiedband import Band, v168
 class DefinitionTests(unittest.TestCase):
     def test_bilingual_map_matches_sdk(self):
         docs = Path(__file__).resolve().parents[3] / "docs"
-        for suffix, folder in (("", ""), ("_EN", "en")):
-            guide = (docs / f"protocol/electrodes{suffix}.md").read_text(encoding="utf-8")
+        page = (docs / "protocol/electrodes.md").read_text(encoding="utf-8")
+        english, chinese = page.split("\n## 简体中文\n")
+        for guide, folder in ((english, "en"), (chinese, "")):
             picture = ElementTree.parse(docs / "assets" / folder / "electrodes.svg")
             labels = [t.text for t in picture.iter("{http://www.w3.org/2000/svg}text")]
             for ch, s in enumerate(v168.ELECTRODES, 1):
