@@ -4,7 +4,7 @@
 
 # Snow Origin EmbodiedBand SDK
 
-[English](README.md) · **简体中文** · [全部文档](docs/README_ZH.md)
+[English](README.md) · **简体中文** · [全部文档](docs/README_ZH.md) · [已发布版本](https://github.com/Snow-Origin/EmbodiedBand-SDK/releases)
 
 **[下载源码](https://github.com/Snow-Origin/EmbodiedBand-SDK/archive/refs/heads/ZK.zip)** · [离线回放](#无设备回放) · [连接手环](#usb-实时演示) · [Viewer 录制](#viewer-录制)
 
@@ -26,8 +26,6 @@ https://github.com/user-attachments/assets/68df306d-b472-4968-b8f0-5586251f26e1
 </details>
 
 ## 从这里开始
-
-本页对应 **ZK 分支的 SDK 0.4.16**。体验新版演示请使用顶部的「下载源码」。[已发布版本](https://github.com/Snow-Origin/EmbodiedBand-SDK/releases)中的示例可能不同。
 
 ### 无设备回放
 

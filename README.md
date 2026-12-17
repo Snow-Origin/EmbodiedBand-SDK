@@ -4,9 +4,9 @@
 
 # Snow Origin EmbodiedBand SDK
 
-**English** · [简体中文](README_ZH.md) · [All guides](docs/README.md)
+**English** · [简体中文](README_ZH.md) · [All guides](docs/README.md) · [Releases](https://github.com/Snow-Origin/EmbodiedBand-SDK/releases)
 
-**[Download ZK source](https://github.com/Snow-Origin/EmbodiedBand-SDK/archive/refs/heads/ZK.zip)** · [Offline replay](#replay-data-without-a-band) · [Connect a band](#live-usb-demo) · [Record in Viewer](#record-in-viewer)
+**[Download source](https://github.com/Snow-Origin/EmbodiedBand-SDK/archive/refs/heads/ZK.zip)** · [Offline replay](#replay-data-without-a-band) · [Connect a band](#live-usb-demo) · [Record in Viewer](#record-in-viewer)
 
 ## Compare movements
 
@@ -26,8 +26,6 @@ After the Python setup below, run `python examples/python/07_motion.py --demo --
 </details>
 
 ## Start here
-
-This guide covers **SDK 0.4.16 on the ZK branch**. Use the source ZIP linked above for the latest demos. [Published releases](https://github.com/Snow-Origin/EmbodiedBand-SDK/releases) may include different examples.
 
 ### Replay data without a band
 
