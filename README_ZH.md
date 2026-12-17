@@ -74,7 +74,7 @@ python examples/python/01_replay.py
 
 解压 SDK 后，双击 [examples/motion/index.html](examples/motion/index.html) 即可离线演示，无需手环或 Python。**力感知回放**展示[雪梦未来官网](https://snoworigin.tech/zh) EmgForce–4D 的五段任务。鼠标悬停在指尖上可跨视图追踪同一根手指，点击任一画面可放大。力感知结果来自原片，SDK 未执行力解码。
 
-![S01 录制回放中同步显示的双目画面、腕部肌电与四种五指受力视图](docs/assets/motion-demo.png)
+https://github.com/user-attachments/assets/68df306d-b472-4968-b8f0-5586251f26e1
 
 **动作示例**和**指标对比**使用独立的合成肌电与角速度数据。运行 `python examples/python/07_motion.py --demo` 可生成包含三页演示的单文件 `motion.html`。[接入手环对比自己的动作](examples/python/README_ZH.md#动作对照)
 

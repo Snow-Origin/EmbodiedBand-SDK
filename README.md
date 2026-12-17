@@ -74,7 +74,7 @@ Run `python examples/python/03_record.py --replay` to export `emg.csv`, `imu.csv
 
 After extracting the SDK, open [examples/motion/index.html](examples/motion/index.html) in a browser and select **EN**. **Force replay** shows five tasks from the [Snow Origin EmgForce–4D film](https://snoworigin.tech/zh). Hover over a fingertip to follow one finger across the views, or click a panel to enlarge it. The recorded forces are part of the film. The SDK does not infer them.
 
-![Synchronized stereo video, wrist EMG and four views of finger forces in the S01 replay](docs/assets/en/motion-demo.png)
+https://github.com/user-attachments/assets/d288c141-b7b4-4be7-90e6-34096e42c120
 
 **Motion demo** and **Compare** use separate synthetic EMG and gyroscope data. All three views work offline. Run `python examples/python/07_motion.py --demo --lang en` to create a portable `motion.html`. [Compare your own movements with a band](examples/python/README.md#motion-comparison)
 
