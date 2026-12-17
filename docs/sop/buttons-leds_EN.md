@@ -1,16 +1,18 @@
 # Button, LEDs and vibration
 
-> Fast flashes describe earlier firmware. The new design uses a two-second breathing cycle while waiting, yellow for USB, blue for BLE and white for Wi-Fi. Streaming stays green. A double-click changes this power session only. Cold starts restore the saved mode. Hardware verification is pending.
-
 **English** · [简体中文](buttons-leds.md)
 
 [Quick start](../quick-start_EN.md) · [Connections](connection_EN.md) · [Charging](charging_EN.md)
 
 First check USB power and whether the band is on. Then check the color and flash pattern. See [compatibility](../compatibility_EN.md) for the reference build.
 
+## Buttons and mode switching
+
+Double-click to cycle through **wired USB → BLE → regular Wi-Fi → wired USB**. The change lasts for this power session only. Cold starts restore the saved mode. Stop recording and disconnect before switching. Wait for each restart.
+
 ![Double-click to cycle from wired to BLE to Wi-Fi and back](../assets/en/mode-cycle.svg)
 
-Stop recording and disconnect before switching modes. Wait for each restart.
+The illustration shows fast flashes on earlier firmware while waiting to connect. See [LED status](#led-status) for the new design.
 
 | Button action | Result |
 | --- | --- |
@@ -20,6 +22,10 @@ Stop recording and disconnect before switching modes. Wait for each restart.
 | Hold for about 1.5 s on battery | Slow white flashes. Release now to cancel shutdown. |
 | Keep holding to about 3 s on battery | Release as soon as the LED goes out to shut down. |
 | Try to shut down while plugged in | Three orange flashes. Disconnect the session and unplug first. |
+
+## LED status
+
+While waiting, USB uses yellow, BLE uses blue and Wi-Fi uses white. Fast flashes in the table refer to earlier firmware. The planned two-second breathing cycle awaits hardware verification. Steady green indicates streaming.
 
 | State | LED | What to check |
 | --- | --- | --- |

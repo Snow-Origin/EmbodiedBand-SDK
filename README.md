@@ -1,12 +1,23 @@
 # Snow Origin EmbodiedBand SDK
 
-**English** · [简体中文](#简体中文)　｜　[SDK index](sdk/README.md) · [Documentation](docs/README.md) · [Troubleshooting](docs/sop/troubleshooting_EN.md)
+**English** · [简体中文](#简体中文)　｜　[All guides](docs/README.md) · [Troubleshooting](docs/sop/troubleshooting_EN.md)
 
-The XJ002 V1.68 wristband records **16 channels of surface EMG and nine axes of motion data**. Use the Viewer to inspect signals and save CSV files, or stream data to an application or robot with Python, C/C++ or ROS 2.
+The XJ002 V1.68 wristband records **16 channels of surface EMG and nine axes of motion data**. Start with a direct USB connection.
 
-**Band edition 0.4.15** · Record one or two wristbands without camera dependencies. <!-- band -->
+## Quick navigation
 
-**Band + Ego edition 0.4.15** · [Record a USB band with a first-person camera](ego/README.md) using UVC (default) or the native Orbbec SDK. <!-- ego -->
+| Topic | Jump to |
+| --- | --- |
+| **[01 · SDK](sdk/README.md)** | [C / C++ build](sdk/c/README.md#1--build-and-replay) · [Python setup](sdk/python/README.md#installation-and-self-check) · [ROS 2](ros2/README.md#1--build) |
+| **[02 · Protocols](docs/protocol/README.md)** | [USB](docs/protocol/usb.md) · [BLE](docs/protocol/ble.md) · [Wi-Fi](docs/protocol/wifi.md) · [Gateways](docs/protocol/gateway.md) · [Commands](docs/protocol/controls.md) |
+| **[03 · Viewer & OTA](tools/viewer/README.md)** | [Install the Viewer](docs/quick-start_EN.md#1-install-and-launch) · [Record data](docs/quick-start_EN.md#4-save-a-short-recording) · [Wireless OTA](docs/sop/firmware_EN.md#band-ota-update) · [USB flashing](docs/sop/firmware_EN.md#usb-flash-preparation) |
+| **[04 · Skills & demos](#deploy-with-an-ai-agent)** | [SDK Skill](.agents/skills/embodiedband-sdk/SKILL.md) · [Offline replay](#replay-data-without-a-band) · [Motion demo](#compare-movements) · [Python examples](examples/python/README.md) |
+| **[05 · Connections](docs/sop/connection_EN.md)** | [USB (default)](docs/sop/connection_EN.md#direct-usb-by-default) · [Direct BLE](examples/python/README.md#direct-ble) · [Wi-Fi UDP](examples/python/README.md#wi-fi-udp) · [Minute uploads (optional firmware)](docs/protocol/wifi.md#4--psram-minute-upload-extension) |
+| **[06 · Device status](docs/sop/buttons-leds_EN.md)** | [LED colors and patterns](docs/sop/buttons-leds_EN.md#led-status) · [Double-click to switch modes](docs/sop/buttons-leds_EN.md#buttons-and-mode-switching) · [Charging](docs/sop/charging_EN.md) |
+
+**Band edition 0.4.15** · [Record one band](examples/python/README.md#one-band) · [Record two bands](examples/python/README.md#two-bands) <!-- band -->
+
+**Band + Ego edition 0.4.15** · [Joint recording](ego/README.md) · [UVC (default)](ego/README.md#option-1--record-with-uvc-default) · [Native Orbbec SDK](ego/README.md#option-2--record-with-the-native-orbbec-ego-sdk) · [Synthetic demo](ego/README.md#try-a-two-second-synthetic-session) <!-- ego -->
 
 [Wristband guide · PDF in Chinese](docs/EmbodiedBand-Guide-ZH.pdf) · [Published ZIPs](https://github.com/Snow-Origin/EmbodiedBand-SDK/releases) · [Compatibility](docs/compatibility_EN.md)
 
@@ -67,19 +78,30 @@ Run `python examples/python/07_motion.py --demo --lang en` and open `motion.svg`
 
 These synthetic signals use separate scales. With a band, follow four prompts to compare your own movements. [See the motion example](examples/python/README.md#motion-comparison)
 
-[Nine Python examples](examples/python/README.md) · [Electrodes and units](docs/protocol/electrodes.md) · [Protocols](docs/protocol/README.md) · [Changelog](CHANGELOG_EN.md) · [Downloads and verification](docs/release_EN.md)
+[↑ Quick navigation](#quick-navigation) · [Electrodes and units](docs/protocol/electrodes.md) · [Changelog](CHANGELOG_EN.md) · [Downloads and verification](docs/release_EN.md)
 
 ---
 
 ## 简体中文
 
-[English](#snow-origin-embodiedband-sdk) · **Snow Origin EmbodiedBand SDK**　｜　[SDK 总览](sdk/README.md#简体中文) · [全部文档](docs/README.md#简体中文) · [故障排查](docs/sop/troubleshooting.md)
+[English](#snow-origin-embodiedband-sdk) · **Snow Origin EmbodiedBand SDK**　｜　[全部文档](docs/README.md#简体中文) · [故障排查](docs/sop/troubleshooting.md)
 
-雪梦未来 XJ002 V1.68 手环可采集 **16 通道表面肌电（EMG）和九轴运动数据（IMU）**。通过 Viewer 查看波形、录制 CSV，或用 Python、C/C++ 和 ROS 2 将数据接入应用或机器人。
+雪梦未来 XJ002 V1.68 手环可采集 **16 通道表面肌电（EMG）和九轴运动数据（IMU）**。首次使用建议通过 USB 有线直连。
 
-**手环版 0.4.15** · 单手或双手采集，无需相机组件。 <!-- band -->
+### 快速导航
 
-**手环 + Ego 版 0.4.15** · [USB 腕带与第一视角相机联合录制](ego/README.md#简体中文) · 默认 UVC，可选 Orbbec 原生 SDK。 <!-- ego -->
+| 模块 | 直接跳转 |
+| --- | --- |
+| **[01 · SDK](sdk/README.md#简体中文)** | [C / C++ 编译](sdk/c/README.md#1--编译与回放) · [Python 安装](sdk/python/README.md#安装与自检) · [ROS 2 构建](ros2/README.md#1--构建) |
+| **[02 · 通信协议](docs/protocol/README.md#简体中文)** | [USB](docs/protocol/usb.md#简体中文) · [BLE](docs/protocol/ble.md#简体中文) · [Wi-Fi](docs/protocol/wifi.md#简体中文) · [接收器](docs/protocol/gateway.md#简体中文) · [控制命令](docs/protocol/controls.md#简体中文) |
+| **[03 · 上位机与 OTA](tools/viewer/README.md#简体中文)** | [安装 Viewer](docs/quick-start.md#1-安装并试运行) · [录制数据](docs/quick-start.md#4-保存第一份数据) · [OTA 无线升级](docs/sop/firmware.md#腕带-ota-无线升级) · [USB 烧录](docs/sop/firmware.md#usb-烧录准备) |
+| **[04 · Skills 与示例](#让-ai-部署-sdk)** | [SDK Skill](.agents/skills/embodiedband-sdk/SKILL.md) · [无设备回放](#无设备回放) · [动作 Demo](#看动作怎样影响信号) · [Python 示例](examples/python/README.md#简体中文) |
+| **[05 · 连接与上传](docs/sop/connection.md)** | [USB 有线（默认）](docs/sop/connection.md#默认-usb-有线直连) · [BLE 直连](examples/python/README.md#ble-直连) · [Wi-Fi UDP](examples/python/README.md#普通-wi-fi-udp) · [每分钟上传（需固件支持）](docs/protocol/wifi.md#4--psram-分钟上传扩展) |
+| **[06 · 设备状态](docs/sop/buttons-leds.md)** | [LED 颜色与灯效](docs/sop/buttons-leds.md#led-状态指示) · [双击切换模式](docs/sop/buttons-leds.md#按键与模式切换) · [充电说明](docs/sop/charging.md) |
+
+**手环版 0.4.15** · [单手环采集](examples/python/README.md#单腕带采集) · [双手环采集](examples/python/README.md#双腕带采集) <!-- band -->
+
+**手环 + Ego 版 0.4.15** · [联合录制](ego/README.md#简体中文) · [UVC（默认）](ego/README.md#方式一--uvc-实机录制默认) · [Orbbec 原生 SDK](ego/README.md#方式二--orbbec-ego-原生录制) · [合成示例](ego/README.md#先运行两秒合成示例) <!-- ego -->
 
 [手环使用手册 · PDF](docs/EmbodiedBand-Guide-ZH.pdf) · [查看已发布的 ZIP](https://github.com/Snow-Origin/EmbodiedBand-SDK/releases) · [兼容范围](docs/compatibility.md)
 
@@ -140,4 +162,4 @@ python examples/python/01_replay.py
 
 图中为合成数据，两张图各自缩放。接入手环后，可以按提示完成四个动作，查看自己的结果。[查看动作示例](examples/python/README.md#动作对照)
 
-[九个 Python 示例](examples/python/README.md#简体中文) · [电极与单位](docs/protocol/electrodes.md#简体中文) · [通信协议](docs/protocol/README.md#简体中文) · [更新记录](CHANGELOG.md) · [下载与校验](docs/release.md)
+[↑ 返回快速导航](#快速导航) · [电极与单位](docs/protocol/electrodes.md#简体中文) · [更新记录](CHANGELOG.md) · [下载与校验](docs/release.md)
