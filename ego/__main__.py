@@ -1,10 +1,10 @@
-"""Capture one USB band + UVC camera or index an existing recording."""
+"""Capture one USB band + UVC or Orbbec camera or index an existing recording."""
 import argparse
 from datetime import datetime
 import json
 from pathlib import Path
 
-from . import align, record
+from . import align, orbbec, record
 from .replay import SIDES, VIEWS
 
 parser = argparse.ArgumentParser(description=__doc__)
@@ -14,7 +14,13 @@ demo.add_argument("--out", type=Path)
 live = commands.add_parser("record", help="Write a new session")
 live.add_argument("out", type=Path)
 live.add_argument("--port", required=True, help="USB band port, e.g. COM5 or /dev/ttyACM0")
-live.add_argument("--camera", type=int, required=True, help="Local UVC camera index")
+live.add_argument("--backend", choices=("uvc", "orbbec"), default="uvc")
+live.add_argument("--camera", type=int, help="Local UVC camera index")
+live.add_argument("--uid", help="Orbbec device UID from the devices command")
+live.add_argument("--stream", choices=orbbec.STREAMS, help="Native H.264 stream (default color)")
+devices = commands.add_parser("devices", help="List Orbbec devices without recording")
+for command in (live, devices):
+    command.add_argument("--orbbec-sdk", type=Path, help="SDK root or library (default ORBBEC_SDK_ROOT)")
 live.add_argument("--duration", type=float, default=10, help="Wristband capture seconds")
 offline = commands.add_parser("replay", help="Build an alignment CSV from one unpacked part")
 offline.add_argument("part", type=Path)
@@ -22,11 +28,16 @@ offline.add_argument("--out", type=Path, required=True, help="New alignment CSV 
 offline.add_argument("--check-video", action="store_true", help="Decode MP4 to verify frame count")
 for command in (live, offline):
     command.add_argument("--side", choices=SIDES, required=True)
-    command.add_argument("--view", choices=VIEWS, default="up")
+    command.add_argument("--view", choices=VIEWS, default="up" if command is offline else None)
     command.add_argument("--tolerance-us", type=int, default=5000)
 
 args = parser.parse_args()
-if args.command == "replay":
+if args.command == "devices":
+    found = orbbec.list_devices(args.orbbec_sdk)
+    print(f"Orbbec devices: {len(found)}")
+    for device in found:
+        print(device["name"], device["uid"], sep="\t")
+elif args.command == "replay":
     result = align(args.part, args.out, side=args.side, view=args.view,
                    tolerance_us=args.tolerance_us, check_video=args.check_video)
     print(json.dumps(result))
@@ -39,7 +50,8 @@ else:
         report = record(out, demo=True)
     else:
         report = record(out, port=args.port, camera=args.camera, side=args.side, view=args.view,
-                        seconds=args.duration, tolerance_us=args.tolerance_us)
+                        seconds=args.duration, tolerance_us=args.tolerance_us, backend=args.backend,
+                        orbbec_sdk=args.orbbec_sdk, uid=args.uid, stream=args.stream)
     print(report["source"], "frames", report["frames"], "matched", report["matched_frames"])
     if not report["complete"]:
         raise SystemExit("Incomplete session. Check quality.json and the retained files.")

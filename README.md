@@ -4,9 +4,9 @@
 
 The XJ002 V1.68 wristband records **16 channels of surface EMG and nine axes of motion data**. Use the Viewer to inspect signals and save CSV files, or stream data to an application or robot with Python, C/C++ or ROS 2.
 
-<!-- band -->**Band edition 0.4.13** · Record one or two wristbands without camera dependencies.
+<!-- band -->**Band edition 0.4.14** · Record one or two wristbands without camera dependencies.
 
-<!-- ego -->**Band + Ego edition 0.4.13** · [Record a USB band with a first-person UVC camera](ego/README.md) or try the synthetic demo.
+<!-- ego -->**Band + Ego edition 0.4.14** · [Record a USB band with a first-person camera](ego/README.md) using UVC (default) or the native Orbbec SDK.
 
 [Wristband guide · PDF in Chinese](docs/EmbodiedBand-Guide-ZH.pdf) · [Published ZIPs](https://github.com/Snow-Origin/EmbodiedBand-SDK/releases) · [Compatibility](docs/compatibility_EN.md)
 

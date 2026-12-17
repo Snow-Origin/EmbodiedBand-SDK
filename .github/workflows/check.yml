@@ -96,6 +96,8 @@ jobs:
               if [[ -d ego ]]; then
                 python -m pip install -r ego/requirements.txt
                 python -m unittest ego.test_record
+                python -m pip install -r ego/requirements-orbbec.txt
+                python -m unittest ego.test_orbbec
               fi
             )
           done

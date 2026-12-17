@@ -23,6 +23,8 @@ def manifest_for(matrix, commit, edition):
     manifest = dict(matrix, commit=commit, edition=edition)
     if edition == "ego":
         manifest["ego"] = {"camera": "UVC", "wrist": "usb", "entry": "python -m ego",
+                           "backends": ["uvc", "orbbec"], "orbbec_reference": "2.10.6_202611211506_2cabec04",
+                           "orbbec_runtime_included": False,
                            "live_validation": "pending", "physical_sync_accuracy_verified": False}
     return manifest
 
@@ -47,7 +49,8 @@ def verify(path, tag, commit):
         require(len(names) == len(set(names)), "Duplicate ZIP entry")
         for name in names:
             require(name.startswith(root + "/") and ".." not in PurePosixPath(name).parts
-                    and "\\" not in name and not name.lower().endswith(".zip"), "Unexpected ZIP entry")
+                    and "\\" not in name and not name.lower().endswith(
+                        (".zip", ".h264", ".dll", ".lib", ".so", ".dylib")), "Unexpected ZIP entry")
         def read(rel):
             return bundle.read(root + "/" + rel)
         paths = [n[len(root)+1:] for n in names if not n.endswith("/")]
@@ -58,6 +61,7 @@ def verify(path, tag, commit):
         extra = {n for n in paths if n.startswith("ego/")}
         if edition == "ego":
             require({"ego/__init__.py", "ego/__main__.py", "ego/README.md", "ego/README_ZH.md",
+                     "ego/orbbec.py", "ego/requirements-orbbec.txt", "ego/test_orbbec.py",
                      "ego/requirements.txt", "ego/replay.py", "ego/test_record.py"} <= extra, "Incomplete Ego extension")
         else:
             require(not extra, "Ego components in the band SDK")

@@ -1,4 +1,4 @@
-"""First-person UVC recording alongside the EmbodiedBand Python SDK."""
+"""First-person UVC or Orbbec recording alongside the EmbodiedBand Python SDK."""
 import csv
 from dataclasses import replace
 from itertools import chain
@@ -15,6 +15,7 @@ from embodiedband.clock import Clock
 from embodiedband.quality import Quality
 
 from .replay import SIDES, VIEWS, align, replay
+from . import orbbec
 
 
 def _video(stem, frames, fps):
@@ -52,7 +53,7 @@ def _camera_frames(cam, clock, stop):
         yield t, image
 
 
-def _live(out, stem, port, camera, seconds):
+def _live(out, stem, port, camera, seconds, backend, orbbec_sdk, uid, stream):
     stop = Event()
     ready = Event()
     result = {}
@@ -60,6 +61,9 @@ def _live(out, stem, port, camera, seconds):
     def capture():
         cam = None
         try:
+            if backend == "orbbec":
+                result.update(orbbec.capture(stem, clock, stop, ready, orbbec_sdk, uid, stream))
+                return
             cam = cv2.VideoCapture(camera)
             if not cam.isOpened():
                 raise OSError("Cannot open UVC camera")
@@ -97,6 +101,8 @@ def _live(out, stem, port, camera, seconds):
         raise TimeoutError("Camera shutdown timed out")
     if "error" in result:
         raise result["error"]
+    if backend == "orbbec":
+        orbbec.mux(stem, result["playback_fps"])
     return health, result
 
 
@@ -129,15 +135,28 @@ def _demo(out, stem):
     return quality.report(), {"frames": _video(stem, frames(), 30), "playback_fps": 30}
 
 
-def record(directory, *, port=None, camera=None, side=None, view="up", seconds=10,
-           demo=False, tolerance_us=5000):
-    """Create a fresh directory. Live use requires an explicit USB port and camera index."""
+def record(directory, *, port=None, camera=None, side=None, view=None, seconds=10,
+           demo=False, tolerance_us=5000, backend="uvc", orbbec_sdk=None, uid=None, stream=None):
+    """Record a USB band with an explicit UVC index or native Orbbec UID."""
+    if backend == "uvc":
+        if any(arg is not None for arg in (orbbec_sdk, uid, stream)):
+            raise ValueError("Orbbec options require --backend orbbec")
+    elif backend == "orbbec":
+        if demo or camera is not None or not uid or not uid.strip():
+            raise ValueError("Orbbec requires --uid and cannot use --camera or demo")
+        stream = "color" if stream is None else stream
+        if stream not in orbbec.STREAMS:
+            raise ValueError("Unknown Orbbec stream")
+    else:
+        raise ValueError("Unknown camera backend")
+    if view is None:
+        view = stream if stream in ("left", "right") else "up"
     if demo:
         side = side or "left"
         if port is not None or camera is not None:
             raise ValueError("Demo cannot select devices")
-    elif not port or not isinstance(camera, int) or camera < 0:
-        raise ValueError("Provide a port and a non-negative camera index")
+    elif not port or (backend == "uvc" and (not isinstance(camera, int) or camera < 0)):
+        raise ValueError("Provide a band port and, for UVC, a non-negative camera index")
     if side not in SIDES or view not in VIEWS:
         raise ValueError("Provide the wrist side and a valid view")
     if not 0 < seconds < math.inf or not 0 <= tolerance_us < math.inf:
@@ -147,10 +166,11 @@ def record(directory, *, port=None, camera=None, side=None, view="up", seconds=1
     part = out / "part0001"
     part.mkdir()
     stem = part / f"session_camera_{view}_{part.name}"
-    report = dict(source="synthetic" if demo else "usb+uvc", side=side, view=view, complete=False,
+    report = dict(source="synthetic" if demo else "usb+" + backend, side=side, view=view, complete=False,
                   tolerance_us=tolerance_us, matched_frames=0, physical_sync_accuracy_verified=False)
     try:
-        health, video = _demo(part, stem) if demo else _live(part, stem, port, camera, seconds)
+        health, video = _demo(part, stem) if demo else _live(
+            part, stem, port, camera, seconds, backend, orbbec_sdk, uid, stream)
         report.update(video, band=health)
         for sensor in ("emg", "imu"):
             raw = part / f"{sensor}.csv"
@@ -162,7 +182,10 @@ def record(directory, *, port=None, camera=None, side=None, view="up", seconds=1
             if stats["frames"] != video["frames"]:
                 raise OSError("Frame count differs from capture")
             report.update(stats)
-        report["complete"] = health["complete"] and report["matched_frames"] > 0
+            if backend == "orbbec":
+                stem.with_suffix(".h264").unlink()
+        report["complete"] = (health["complete"] and report["matched_frames"] > 0
+                              and not video.get("frame_discontinuities"))
         return report
     except BaseException as exc:
         report["error"] = type(exc).__name__

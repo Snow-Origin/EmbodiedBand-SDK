@@ -10,7 +10,7 @@
 #ifdef __cplusplus
 extern "C" {
 #endif
-#define WRIST_SDK_VERSION "0.4.13"
+#define WRIST_SDK_VERSION "0.4.14"
 #define WRIST_MAX_EMG 64
 #define WRIST_MAX_IMU 24
 /** @brief 函数返回码。数据包有错时不输出样本。 */

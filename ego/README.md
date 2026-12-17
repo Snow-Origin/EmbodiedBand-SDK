@@ -2,7 +2,7 @@
 
 **English** · [简体中文](README_ZH.md)　｜　[SDK home](../README.md) · [Band fields and units](../docs/data-files_EN.md)
 
-Record one USB XJ002 wristband and one first-person USB/UVC camera on the same host with Python. For existing sessions you can select a wrist and a view independently. The Viewer remains a wristband tool. Live compatibility, sustained performance and physical sync accuracy require hardware validation.
+Record one USB XJ002 wristband and one first-person camera on the same host with Python. Choose UVC (default) or the native Orbbec SDK. For existing sessions you can select a wrist and a view independently. The Viewer remains a wristband tool. Live compatibility, sustained performance and physical sync accuracy require hardware validation.
 
 ## Try a two-second synthetic session
 
@@ -16,7 +16,7 @@ python -m ego replay recordings/demo01/part0001 --side left --view up --check-vi
 
 The demo repeats the bundled synthetic signal to produce 60 MP4 frames, 4,000 EMG and 1,600 IMU samples. Open `recordings/demo01/part0001/session_camera_up_part0001.mp4` to see the frame numbers. Expect 60 matched frames. Use fresh paths for another run.
 
-## Record devices
+## Option 1 · Record with UVC (default)
 
 Check camera permission, camera index, serial port and wrist side. Close other programs using the devices, including the Viewer. Index 0 may be the built-in webcam. Replace the example port and camera index. The wrist side and view are manual labels.
 
@@ -26,6 +26,23 @@ python -m ego record recordings/run01 --port COM5 --side right --camera 1 --view
 ```
 
 A Linux port might be `/dev/ttyACM0`. The camera starts first. The band records for ten seconds, then the video is decoded to verify its frame count. Start with a short run. The camera must provide color frames with even dimensions at its default resolution. Local MP4 encoding is required. Inspect `quality.json` and retained files after an interruption. Keep personal recordings and device data private.
+
+## Option 2 · Record with the native Orbbec Ego SDK
+
+The Windows x64 reference build is `OrbbecSDK_v2.10.6_202611211506_2cabec04_win_x64.zip` from the vendor's 2026-12-01 beta folder. Obtain and extract it separately. Keep the configuration, dependencies and `extensions` in `bin`. Other 2.10.6 builds may lack Ego support. The adapter checks the version and symbols. Check the build in the archive name and use a matching Python architecture.
+
+Install the dependencies, adjust the SDK path and list devices without streaming. Confirm permission and close other camera applications. Replace `CAMERA_UID` in the last line with the selected UID, then set the band port and wrist side. Keep IDs and vendor logs private.
+
+```shell
+python -m pip install ./sdk/python -r ego/requirements-orbbec.txt
+python -m ego devices --orbbec-sdk "D:/OrbbecSDK"
+python -m ego record recordings/native01 --port COM5 --side right --backend orbbec --orbbec-sdk "D:/OrbbecSDK" --uid "CAMERA_UID" --stream color --duration 10
+```
+
+- Point `--orbbec-sdk` or `ORBBEC_SDK_ROOT` at the directory containing `bin/OrbbecSDK.dll` or the library itself. The Linux `lib/libOrbbecSDK.so` path is unverified. Native mode rejects `--camera` and never falls back to UVC.
+- Choose one supported H.264 `--stream` per run. Use `color` (default), `left` or `right` on applicable stereo models, or `top`. Left and right default to matching file labels, others to `up`. Use `--view` to override the label only. Replay with the same label.
+- Allow space for the temporary `.h264` and MP4. After capture PyAV remuxes without recompression, then replay checks the frame count. Expect one Annex B picture per SDK frame, a leading keyframe and no B-frame reordering. A failed remux retains the raw stream.
+- In `_pts.csv`, `timestamp_us` is host time at frameset receipt, used for alignment. Separate fields preserve device time `device_us`, SDK system time `sdk_system_us`, `frame_index`, optional `sensor_frame_number` and `payload_bytes`. Keep the clock domains separate. Counter jumps increase `frame_discontinuities` and set `complete` to false in `quality.json`.
 
 ## Read the timeline
 

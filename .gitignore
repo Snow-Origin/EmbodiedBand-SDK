@@ -6,6 +6,7 @@ __pycache__/
 build/
 /install/
 /log/
+/Log/
 dist/
 .pytest_cache/
 recordings/
@@ -27,3 +28,4 @@ Thumbs.db
 *.mp4
 *.avi
 *.mcap
+*.h264

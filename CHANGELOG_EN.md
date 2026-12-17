@@ -4,6 +4,11 @@
 
 ![Viewer live and firmware controls](docs/assets/en/viewer-guide.svg)
 
+## 0.4.14 · Optional native Orbbec capture in the combined edition
+
+- UVC remains the default. Select one Orbbec Ego device by UID to record one H.264 stream into MP4. Install the vendor SDK 2.10.6 separately.
+- Preserve device, SDK system and host receipt timestamps per frame. Frame counter discontinuities flag an incomplete recording. Live capture and physical sync accuracy await validation.
+
 ## 0.4.13 · Wireless band updates in the Viewer
 
 - The Firmware page now supports direct BLE and Wi-Fi OTA from the same V1.68 format 2 package used for USB flashing. Band and dongle USB updates remain available.
