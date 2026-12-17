@@ -72,10 +72,10 @@ Run `python examples/python/03_record.py --replay` to export `emg.csv`, `imu.csv
 
 ## Compare movements
 
-Run `python examples/python/07_motion.py --demo --lang en` and open `motion.svg` in the output folder. Look for a rise in EMG during a grip and in angular velocity during wrist rotation.
+After extracting the SDK, open [examples/motion/index.html](examples/motion/index.html) in a browser and select **EN**. **Force replay** shows five tasks from the [Snow Origin EmgForce–4D film](https://snoworigin.tech/zh). Hover over a fingertip to follow one finger across the views, or click a panel to enlarge it. The recorded forces are part of the film. The SDK does not infer them.
 
-![Synthetic demo showing the EMG response to a grip and angular velocity during rotation](docs/assets/en/motion.svg)
+![Synchronized stereo video, wrist EMG and four views of finger forces in the S01 replay](docs/assets/en/motion-demo.png)
 
-These synthetic signals use separate scales. With a band, follow four prompts to compare your own movements. [See the motion example](examples/python/README.md#motion-comparison)
+**Motion demo** and **Compare** use separate synthetic EMG and gyroscope data. All three views work offline. Run `python examples/python/07_motion.py --demo --lang en` to create a portable `motion.html`. [Compare your own movements with a band](examples/python/README.md#motion-comparison)
 
 [↑ Quick navigation](#quick-navigation) · [Electrodes and units](docs/protocol/electrodes.md) · [Changelog](CHANGELOG_EN.md) · [Downloads and verification](docs/release_EN.md)

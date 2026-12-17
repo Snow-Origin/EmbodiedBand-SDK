@@ -1,0 +1,149 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="dark">
+<title>Snow Origin · EmgForce–4D / EmbodiedBand SDK</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header>
+  <div class="wrap bar">
+    <div class="brand"><img src="../../docs/assets/snow-origin.png" alt="雪梦未来 Snow Origin"><span>EmbodiedBand SDK</span></div>
+    <nav>
+      <button id="showcase" data-text="showcase" aria-pressed="true"></button>
+      <button id="replay" data-text="replay" aria-pressed="false"></button>
+      <button id="compare" data-text="compare" aria-pressed="false"></button>
+    </nav>
+    <div class="utilities">
+      <button id="lang">EN</button>
+      <button id="full"><svg viewBox="0 0 24 24"><path d="M3 9V3h6m6 0h6v6m0 6v6h-6m-6 0H3v-6"/></svg></button>
+    </div>
+  </div>
+</header>
+<main id="force">
+  <video id="film" src="emgforce-s01.webm" muted playsinline preload="auto" hidden></video>
+  <div class="workbench">
+    <aside>
+      <div class="identity">
+        <div class="source"><i></i><span data-text="recording"></span> &nbsp; / &nbsp; S01</div>
+        <h1>EmgForce–4D</h1>
+      </div>
+      <div id="chapters"></div>
+      <button id="repeat" aria-pressed="false">
+        <svg viewBox="0 0 24 24"><path d="m15 2 4 4-4 4M19 6H7a4 4 0 0 0-4 4v2m6 10-4-4 4-4m-4 4h12a4 4 0 0 0 4-4v-2"/></svg>
+        <span data-text="repeat"></span>
+      </button>
+    </aside>
+    <section class="views">
+      <div class="legend">
+        <span id="task"></span>
+        <span id="finger"></span>
+        <span class="key hit" data-text="contact"></span>
+        <span class="key miss" data-text="free"></span>
+        <span class="scale"><span data-text="pointForce"></span> 0 <i></i> ≥ 2 N</span>
+      </div>
+      <div id="panels"></div>
+      <p id="mediaError" hidden data-text="mediaError"></p>
+    </section>
+  </div>
+  <div class="transport">
+    <button id="run"><svg viewBox="0 0 24 24"><path fill="currentColor" stroke="none"/></svg></button>
+    <button id="back"><svg viewBox="0 0 24 24"><path d="M5 5v14M18 5l-10 7 10 7z"/></svg></button>
+    <button id="forward"><svg viewBox="0 0 24 24"><path d="M19 5v14M6 5l10 7-10 7z"/></svg></button>
+    <time id="elapsed"></time>
+    <div class="scrub">
+      <div class="marks"></div>
+      <input id="filmSeek" type="range" min="0" value="0" step="1" max="719">
+    </div>
+    <time>00:24</time>
+    <select id="filmRate">
+      <option value=".25">0.25×</option><option value=".5">0.5×</option>
+      <option value="1" selected>1×</option><option value="2">2×</option>
+    </select>
+  </div>
+</main>
+<main id="motion" hidden>
+  <div class="labHeader">
+    <h2 id="labName"></h2>
+    <span class="source"><i></i><span data-text="synthetic"></span></span>
+    <span class="spec">XJ002 &nbsp; / &nbsp; V1.68</span>
+    <div class="spacer"></div>
+    <span class="spec" data-text="units"></span>
+    <select id="channel"></select>
+  </div>
+  <section id="scene">
+    <article class="posePanel">
+      <div class="title"><span id="pose"></span><small data-text="illustration"></small></div>
+      <div class="chart"><canvas id="hand" aria-hidden="true"></canvas></div>
+      <p id="caption"></p>
+      <div class="metrics">
+        <div><span class="emg" data-text="emg"></span><strong id="emg"></strong></div>
+        <div><span class="gyro" data-text="gyro"></span><strong id="gyro"></strong></div>
+      </div>
+    </article>
+    <article class="strip">
+      <div class="title"><span data-text="raw"></span><small>16 CH &nbsp; / &nbsp; 1 kHz</small></div>
+      <div class="chart"><canvas id="raw"></canvas></div>
+    </article>
+    <article class="wheel">
+      <div class="title"><span data-text="activity"></span><small>100 ms RMS</small></div>
+      <div class="chart"><canvas id="ring"></canvas></div>
+    </article>
+    <article class="detail">
+      <div class="title"><span id="traceName"></span><small>100 ms &nbsp; / &nbsp; 1 kHz</small></div>
+      <div class="chart"><canvas id="trace"></canvas></div>
+    </article>
+    <article class="rotation">
+      <div class="title"><span data-text="rotation"></span><small>GYRO &nbsp; / &nbsp; 100 Hz</small></div>
+      <div class="chart"><canvas id="rotation"></canvas></div>
+    </article>
+    <article class="timeline">
+      <div class="phases"></div>
+      <div class="plot">
+        <canvas id="waves"></canvas>
+        <div id="cursor"></div>
+        <input type="range" id="seek" min="0" step="1" value="0">
+      </div>
+    </article>
+  </section>
+  <section id="report" hidden>
+    <div id="cards"></div>
+    <article class="mapPanel">
+      <div class="title"><span data-text="heat"></span><small class="heatKey">0 <i></i> <span id="ceiling"></span> RMS</small></div>
+      <div class="chart"><canvas id="heat"></canvas></div>
+      <button class="readout" id="inspect"></button>
+    </article>
+    <article class="profile">
+      <div class="title"><span data-text="profile"></span><small id="radarScale"></small></div>
+      <div class="chart"><canvas id="profile"></canvas></div>
+      <div id="legend"></div>
+    </article>
+    <article class="comparison">
+      <div class="title"><span id="comparisonTitle"></span><small>100 ms RMS</small></div>
+      <div class="chart"><canvas id="overlay"></canvas></div>
+    </article>
+    <p id="method" data-text="method"></p>
+  </section>
+    <div class="controls">
+      <button id="play">
+        <svg viewBox="0 0 24 24"><path id="symbol" fill="currentColor" stroke="none"/></svg>
+      </button>
+      <button id="reset"><svg viewBox="0 0 24 24"><path d="M3 10a9 9 0 1 1 2 8M3 4v6h6"/></svg></button>
+      <div class="clock"><time id="now"></time><span>/</span><time id="duration"></time></div>
+      <div class="spacer"></div>
+      <span class="note" data-text="note"></span>
+      <select id="speed">
+        <option value=".25">0.25×</option><option value=".5">0.5×</option>
+        <option value="1" selected>1×</option><option value="2">2×</option>
+      </select>
+    </div>
+</main>
+<script src="synthetic.js"></script>
+<script src="hand.js"></script>
+<script src="force.js"></script>
+<script src="signals.js"></script>
+<script src="player.js"></script>
+</body>
+</html>

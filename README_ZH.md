@@ -72,10 +72,10 @@ python examples/python/01_replay.py
 
 ## 看动作怎样影响信号
 
-运行 `python examples/python/07_motion.py --demo`，打开输出目录中的 `motion.svg`。轻握时看左图的肌电变化，转腕时看右图的角速度变化。
+解压 SDK 后，双击 [examples/motion/index.html](examples/motion/index.html) 即可离线演示，无需手环或 Python。**力感知回放**展示[雪梦未来官网](https://snoworigin.tech/zh) EmgForce–4D 的五段任务。鼠标悬停在指尖上可跨视图追踪同一根手指，点击任一画面可放大。力感知结果来自原片，SDK 未执行力解码。
 
-![合成数据演示，轻握时肌电增大，缓慢转腕时角速度增大](docs/assets/motion.svg)
+![S01 录制回放中同步显示的双目画面、腕部肌电与四种五指受力视图](docs/assets/motion-demo.png)
 
-图中为合成数据，两张图各自缩放。接入手环后，可以按提示完成四个动作，查看自己的结果。[查看动作示例](examples/python/README_ZH.md#动作对照)
+**动作示例**和**指标对比**使用独立的合成肌电与角速度数据。运行 `python examples/python/07_motion.py --demo` 可生成包含三页演示的单文件 `motion.html`。[接入手环对比自己的动作](examples/python/README_ZH.md#动作对照)
 
 [↑ 返回快速导航](#快速导航) · [电极与单位](docs/protocol/electrodes.md#简体中文) · [更新记录](CHANGELOG.md) · [下载与校验](docs/release.md)
