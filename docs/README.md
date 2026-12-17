@@ -20,7 +20,7 @@ Use two direct USB connections or two standard Wi-Fi UDP connections. Both bands
 | Integration | Start here | Next steps |
 | --- | --- | --- |
 | Python | [Installation](../sdk/python/README.md#installation-and-self-check) · [API reference](../sdk/python/README.md#api-reference) | [Offline](../examples/python/README.md#without-a-band) · [USB](../examples/python/README.md#one-band) · [Wireless](../examples/python/README.md#wireless-examples) · [Two bands](../examples/python/README.md#two-bands) |
-| C / C++ | [Build and replay with CMake](../sdk/c/README.md) | [C header](../sdk/c/include/wrist_sdk.h) · [Linux capture example](../sdk/c/examples/linux_capture.c) |
+| C / C++ | [Build and replay with CMake](../sdk/c/README.md) | [C header](../sdk/c/include/wrist_sdk.h) · [Desktop capture example](../sdk/c/examples/capture.c) |
 | ROS 2 Jazzy | [Build, replay and record](../ros2/README.md) | [Wireless startup](../ros2/README.md#wireless-startup) · [EMG message](../ros2/embodiedband_ros/msg/EmgBlock.msg) |
 
 ## Data and protocols

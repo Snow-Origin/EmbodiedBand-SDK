@@ -28,6 +28,20 @@ Expect `EMG 16 / IMU 10 samples`. Replay prints first-channel counts and nominal
 | L | 3 | 00000 11100 | 0x1C |
 | R | 4 | 00100 01001 | 0x89 |
 
+The same USB capture command runs on Windows, macOS and Linux. Substitute your actual port and check permissions. Close the Viewer first. The Windows C example supports USB only. Use Python for Wi-Fi on Windows. macOS and Linux also include a UDP reference. Physical validation is pending on all platforms.
+
+```shell
+# Windows / MSVC
+build/Release/wrist_capture.exe usb COM5 10 left
+# Windows / MinGW GCC
+cmake -S . -B build/gcc -G Ninja -DCMAKE_C_COMPILER=gcc -DCMAKE_BUILD_TYPE=Release
+cmake --build build/gcc
+ctest --test-dir build/gcc --output-on-failure
+build/gcc/wrist_capture.exe usb COM5 10 left
+# macOS
+./build/wrist_capture usb /dev/cu.usbmodem101 10 left
+```
+
 On Linux, check serial permissions and close the Viewer. Replace the example paths. The optional last argument verifies the expected hand. Run one process per band on separate ports and write to new files.
 
 ```bash

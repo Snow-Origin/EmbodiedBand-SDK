@@ -1,19 +1,27 @@
-/* Linux USB capture with verified identity. Legacy UDP requires explicit metadata. */
+/* Cross-platform USB capture with verified identity. Legacy UDP requires explicit metadata. */
+#ifdef _WIN32
+#define WIN32_LEAN_AND_MEAN
+#include <windows.h>
+#include <bcrypt.h>
+#else
+#ifndef __APPLE__
 #include <sys/random.h>
-#include "wrist_sdk.h"
+#endif
 #include <arpa/inet.h>
+#include <poll.h>
+#include <sys/socket.h>
+#include <termios.h>
+#include <unistd.h>
+#endif
+#include "wrist_sdk.h"
 #include <errno.h>
 #include <fcntl.h>
-#include <poll.h>
 #include <signal.h>
 #include <stdint.h>
 #include <stdio.h>
 #include <stdlib.h>
 #include <string.h>
-#include <sys/socket.h>
-#include <termios.h>
 #include <time.h>
-#include <unistd.h>
 
 typedef struct {
   int fd, usb, ready, have_status, have_hand, fallback, failed;
@@ -24,32 +32,61 @@ typedef struct {
   char masked[12];
   uint64_t emitted_emg, emitted_imu, last_emg, last_imu;
   const char *identity, *side;
+#ifdef _WIN32
+  HANDLE serial;
+#else
   struct sockaddr_in sync_peer;
+#endif
 } platform;
 static volatile sig_atomic_t running = 1;
 static void stop(int sig) {
   (void)sig;
   running = 0;
 }
+#ifdef _WIN32
+enum { REALTIME_US, MONOTONIC_US };
+static uint64_t clock_us(int id) {
+  if (id == MONOTONIC_US) {
+    LARGE_INTEGER ticks, freq;
+    QueryPerformanceCounter(&ticks);
+    QueryPerformanceFrequency(&freq);
+    return ticks.QuadPart / freq.QuadPart * 1000000 +
+           ticks.QuadPart % freq.QuadPart * 1000000 / freq.QuadPart;
+  }
+  FILETIME time;
+  ULARGE_INTEGER stamp;
+  GetSystemTimePreciseAsFileTime(&time);
+  stamp.LowPart = time.dwLowDateTime;
+  stamp.HighPart = time.dwHighDateTime;
+  return stamp.QuadPart / 10 - UINT64_C(11644473600000000);
+}
+#else
+#define REALTIME_US CLOCK_REALTIME
+#define MONOTONIC_US CLOCK_MONOTONIC
 static uint64_t clock_us(clockid_t id) {
   struct timespec t;
   if (clock_gettime(id, &t))
     return 0;
   return (uint64_t)t.tv_sec * 1000000 + (uint64_t)t.tv_nsec / 1000;
 }
+#endif
 static int64_t host_clock(void *user) {
   (void)user;
-  return (int64_t)clock_us(CLOCK_REALTIME);
+  return (int64_t)clock_us(REALTIME_US);
 }
 static int send_bytes(void *user, unsigned stream, const uint8_t *p, size_t n) {
   platform *s = user;
   (void)stream;
+#ifdef _WIN32
+  DWORD written = 0;
+  return WriteFile(s->serial, p, (DWORD)n, &written, NULL) && written == n ? 0 : -1;
+#else
   if (!s->usb)
     return sendto(s->fd, p, n, 0, (struct sockaddr *)&s->sync_peer,
                   sizeof(s->sync_peer)) == (ssize_t)n
                ? 0
                : -1;
-  uint64_t until = clock_us(CLOCK_MONOTONIC) + 1000000;
+  uint64_t until = clock_us(MONOTONIC_US) + 1000000;
   size_t done = 0;
   while (done < n) {
     ssize_t k = write(s->fd, p + done, n - done);
@@ -59,13 +96,14 @@ static int send_bytes(void *user, unsigned stream, const uint8_t *p, size_t n) {
     }
     if (k < 0 && errno != EINTR && errno != EAGAIN)
       return -1;
-    if (clock_us(CLOCK_MONOTONIC) > until)
+    if (clock_us(MONOTONIC_US) > until)
       return -1;
     struct pollfd fd = {s->fd, POLLOUT, 0};
     if (poll(&fd, 1, 20) < 0 && errno != EINTR)
       return -1;
   }
   return done == n ? 0 : -1;
+#endif
 }
 static void on_emg(void *user, const wrist_emg *s, int valid, int64_t host) {
   platform *p = user;
@@ -78,7 +116,7 @@ static void on_emg(void *user, const wrist_emg *s, int valid, int64_t host) {
   printf(",%02x%02x%02x%02x%02x%02x\n", s->status[0], s->status[1],
          s->status[2], s->status[3], s->status[4], s->status[5]);
   p->emitted_emg++;
-  p->last_emg = clock_us(CLOCK_MONOTONIC);
+  p->last_emg = clock_us(MONOTONIC_US);
 }
 static void on_imu(void *user, const wrist_imu *s, int valid, int64_t host) {
   platform *p = user;
@@ -92,7 +130,7 @@ static void on_imu(void *user, const wrist_imu *s, int valid, int64_t host) {
     printf(",%d", s->q15[i]);
   printf(",%u,%u\n", s->mag_device_us, s->time_flags);
   p->emitted_imu++;
-  p->last_imu = clock_us(CLOCK_MONOTONIC);
+  p->last_imu = clock_us(MONOTONIC_US);
 }
 static void control(void *user, unsigned stream, const uint8_t *p, size_t n) {
   platform *s = user;
@@ -138,27 +176,39 @@ static int command(platform *p, unsigned stream, const uint8_t *data, size_t len
   return n ? send_bytes(p, stream, bytes, n) : -1;
 }
 
+/* Return bytes, zero on timeout, or -1 on disconnect. */
+static int receive_usb(platform *p, uint8_t *buf, size_t capacity) {
+#ifdef _WIN32
+  DWORD got = 0;
+  return ReadFile(p->serial, buf, (DWORD)capacity, &got, NULL) ? (int)got : -1;
+#else
+  struct pollfd fd = {p->fd, POLLIN, 0};
+  int rc = poll(&fd, 1, 50);
+  if (rc < 0 && errno == EINTR) return 0;
+  if (rc < 0 || (fd.revents & (POLLERR|POLLHUP|POLLNVAL))) return -1;
+  if (!(fd.revents & POLLIN)) return 0;
+  ssize_t n = read(p->fd, buf, capacity);
+  if (n < 0 && (errno == EAGAIN || errno == EINTR)) return 0;
+  return n > 0 ? (int)n : -1;
+#endif
+}
+
 /* Until the route is known, only accept the 64-byte diagnostic response. */
 static int probe(platform *p) {
   uint8_t window[92];
   size_t used = 0;
-  uint64_t until = clock_us(CLOCK_MONOTONIC) + 3000000, next = 0;
-  while (running && clock_us(CLOCK_MONOTONIC) < until) {
-    uint64_t now = clock_us(CLOCK_MONOTONIC);
+  uint64_t until = clock_us(MONOTONIC_US) + 3000000, next = 0;
+  while (running && clock_us(MONOTONIC_US) < until) {
+    uint64_t now = clock_us(MONOTONIC_US);
     if (now >= next) {
       if (command(p, 4, NULL, 0))
         return 1;
       next = now + 500000;
     }
-    struct pollfd fd = {p->fd, POLLIN, 0};
-    int rc = poll(&fd, 1, 50);
-    if ((rc < 0 && errno != EINTR) || (fd.revents & (POLLERR|POLLHUP|POLLNVAL)))
-      return 1;
-    if (rc <= 0)
-      continue;
     uint8_t buf[4096];
-    ssize_t n = read(p->fd, buf, sizeof(buf));
-    for (ssize_t i = 0; i < n; i++) {
+    int n = receive_usb(p, buf, sizeof(buf));
+    if (n < 0) return 1;
+    for (int i = 0; i < n; i++) {
       window[used++] = buf[i];
       if (used != sizeof(window))
         continue;
@@ -177,6 +227,28 @@ static int capture_usb(const char *path, wrist_context *ctx, platform *p,
                        const wrist_callbacks *cb, long seconds,
                        const uint8_t *expected_mac, const char *expected_sn,
                        wrist_side expected_side) {
+#ifdef _WIN32
+  char device[24];
+  if (_strnicmp(path, "COM", 3) || !path[3] || strlen(path) > 8 ||
+      strspn(path + 3, "0123456789") != strlen(path + 3)) return 1;
+  snprintf(device, sizeof(device), "\\\\.\\%s", path);
+  p->serial = CreateFileA(device, GENERIC_READ | GENERIC_WRITE, 0, NULL,
+                          OPEN_EXISTING, FILE_ATTRIBUTE_NORMAL, NULL);
+  DCB dcb = {0};
+  dcb.DCBlength = sizeof(dcb);
+  COMMTIMEOUTS t = {MAXDWORD, MAXDWORD, 50, 0, 1000};
+  if (p->serial == INVALID_HANDLE_VALUE || !GetCommState(p->serial, &dcb)) return 1;
+  dcb.BaudRate = CBR_115200;
+  dcb.ByteSize = 8;
+  dcb.Parity = NOPARITY;
+  dcb.StopBits = ONESTOPBIT;
+  dcb.fBinary = TRUE;
+  dcb.fParity = dcb.fOutxCtsFlow = dcb.fOutxDsrFlow = FALSE;
+  dcb.fOutX = dcb.fInX = dcb.fDsrSensitivity = dcb.fAbortOnError = FALSE;
+  dcb.fDtrControl = DTR_CONTROL_ENABLE;
+  dcb.fRtsControl = RTS_CONTROL_ENABLE;
+  if (!SetCommState(p->serial, &dcb) || !SetCommTimeouts(p->serial, &t)) return 1;
+#else
   struct termios tty;
   p->fd = open(path, O_RDWR | O_NOCTTY | O_NONBLOCK);
   if (p->fd < 0 || tcgetattr(p->fd, &tty)) {
@@ -188,14 +260,23 @@ static int capture_usb(const char *path, wrist_context *ctx, platform *p,
   tty.c_cflag &= ~(HUPCL | CRTSCTS);
   cfsetispeed(&tty, B115200);
   cfsetospeed(&tty, B115200);
-  if (tcsetattr(p->fd, TCSANOW, &tty) || probe(p) ||
+  if (tcsetattr(p->fd, TCSANOW, &tty)) return 1;
+#endif
+  if (probe(p) ||
       (expected_mac && memcmp(p->mac, expected_mac, 6)) ||
       wrist_init(ctx, p->mac, WRIST_SIDE_UNKNOWN, cb)) {
     fprintf(stderr, "No matching wired wristband\n");
     return 1;
   }
+#if defined(_WIN32)
+  if (BCryptGenRandom(NULL, (PUCHAR)&p->token, sizeof(p->token), BCRYPT_USE_SYSTEM_PREFERRED_RNG))
+    return 1;
+#elif defined(__APPLE__)
+  arc4random_buf(&p->token, sizeof(p->token));
+#else
   if (getrandom(&p->token, sizeof(p->token), 0) != sizeof(p->token))
     return 1;
+#endif
   if (!p->token)
     p->token = 1;
   uint8_t request[20];
@@ -203,24 +284,14 @@ static int capture_usb(const char *path, wrist_context *ctx, platform *p,
   const uint8_t status[] = {1,1}, release[] = {1,2};
   if (!n || command(p, 10, status, 2) || send_bytes(p, 10, request, n))
     return 1;
-  uint64_t start = clock_us(CLOCK_MONOTONIC), until = start + 2500000, renew = 0;
+  uint64_t start = clock_us(MONOTONIC_US), until = start + 2500000, renew = 0;
   int result = 1;
-  while (running && clock_us(CLOCK_MONOTONIC) < until) {
-    struct pollfd fd = {p->fd, POLLIN, 0};
-    int rc = poll(&fd, 1, 50);
-    if (rc < 0 && errno == EINTR)
-      continue;
-    if (rc < 0 || (fd.revents & (POLLERR|POLLHUP|POLLNVAL)))
+  while (running && clock_us(MONOTONIC_US) < until) {
+    uint8_t buf[4096];
+    int count = receive_usb(p, buf, sizeof(buf));
+    uint64_t now = clock_us(MONOTONIC_US);
+    if (count < 0 || (count && wrist_usb_feed(ctx, buf, (size_t)count, host_clock(NULL), now) == WRIST_IO))
       goto cleanup;
-    uint64_t now = clock_us(CLOCK_MONOTONIC);
-    if (fd.revents & POLLIN) {
-      uint8_t buf[4096];
-      ssize_t count = read(p->fd, buf, sizeof(buf));
-      if (count < 0 && (errno == EAGAIN || errno == EINTR))
-        continue;
-      if (count <= 0 || wrist_usb_feed(ctx, buf, (size_t)count, host_clock(NULL), now) == WRIST_IO)
-        goto cleanup;
-    }
     if (p->failed)
       goto cleanup;
     if (!p->have_hand && !p->fallback && now - start >= 650000) {
@@ -273,6 +344,7 @@ cleanup:
     fprintf(stderr, "USB session failed. Check serial number, side, firmware and cable.\n");
   return result;
 }
+#ifndef _WIN32
 static int capture_udp(wrist_context *ctx, platform *p, uint64_t deadline) {
   int ports[4] = {3399, 3333, 3334, 3340};
   struct pollfd fds[4];
@@ -299,7 +371,7 @@ static int capture_udp(wrist_context *ctx, platform *p, uint64_t deadline) {
       goto cleanup;
     }
   }
-  while (running && clock_us(CLOCK_MONOTONIC) < deadline) {
+  while (running && clock_us(MONOTONIC_US) < deadline) {
     int rc = poll(fds, 4, 100);
     if (rc < 0) {
       if (errno == EINTR)
@@ -315,7 +387,7 @@ static int capture_udp(wrist_context *ctx, platform *p, uint64_t deadline) {
                              (struct sockaddr *)&peer, &size);
         if (n <= 0 || n > 4096)
           continue;
-        uint64_t now = clock_us(CLOCK_MONOTONIC);
+        uint64_t now = clock_us(MONOTONIC_US);
         int64_t host = host_clock(NULL);
         if (i == 0) {
           if (!wrist_wifi_discovery(ctx, bytes, (size_t)n))
@@ -347,6 +419,7 @@ cleanup:
   p->fd = -1;
   return result;
 }
+#endif
 /* Check the factory SN before opening the serial port. */
 static int valid_sn(const char *sn) {
   if (strlen(sn) != 11 || strncmp(sn, "02", 2) != 0)
@@ -360,6 +433,12 @@ static int valid_sn(const char *sn) {
 
 int main(int argc, char **argv) {
   int usb = argc >= 2 && !strcmp(argv[1], "usb");
+#ifdef _WIN32
+  if (!usb) {
+    fprintf(stderr, "Windows C capture supports USB only. Use Python for Wi-Fi.\n");
+    return 2;
+  }
+#endif
   int compat = argc == 7;
   if ((!compat && (!usb || argc < 3 || argc > 5)) ||
       (compat && !usb && strcmp(argv[1], "wifi"))) {
@@ -406,12 +485,17 @@ int main(int argc, char **argv) {
   signal(SIGINT, stop);
   signal(SIGTERM, stop);
   setvbuf(stdout, NULL, _IOFBF, 1024 * 1024);
-  uint64_t deadline = clock_us(CLOCK_MONOTONIC) + (uint64_t)seconds * 1000000;
-  int result = p.usb ? capture_usb(argv[2], &ctx, &p, &cb, seconds,
-                                   compat ? mac : NULL, compat ? argv[6] : NULL, side)
-                     : capture_udp(&ctx, &p, deadline);
-  if (p.fd >= 0)
-    close(p.fd);
+  int result = 1;
+  if (usb)
+    result = capture_usb(argv[2], &ctx, &p, &cb, seconds,
+                         compat ? mac : NULL, compat ? argv[6] : NULL, side);
+#ifdef _WIN32
+  if (p.serial && p.serial != INVALID_HANDLE_VALUE) CloseHandle(p.serial);
+#else
+  else
+    result = capture_udp(&ctx, &p, clock_us(MONOTONIC_US) + (uint64_t)seconds * 1000000);
+  if (p.fd >= 0) close(p.fd);
+#endif
   fprintf(
       stderr,
       "emg=%llu imu=%llu errors=%llu duplicates=%llu "

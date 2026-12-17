@@ -99,7 +99,7 @@ def verify(path, tag, commit):
                     require(0 <= download < logo < photo, "Expected SDK download, logo and product image: " + name)
         bundle.getinfo(f"{root}/docs/assets/snow-origin-on-black.svg")
         bundle.getinfo(f"{root}/docs/assets/wearing.png")
-        for file in ("sdk/c/examples/replay.c", "sdk/c/examples/linux_capture.c",
+        for file in ("sdk/c/examples/replay.c", "sdk/c/examples/capture.c",
                      "sdk/c/src/v168.c", "sdk/c/tests/vectors.h", "samples/session-01.hex",
                      "samples/protocol.json", "samples/check_protocol.py", "tools/viewer/EMGIMUViewer.py"):
             bundle.getinfo(f"{root}/{file}")

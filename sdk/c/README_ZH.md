@@ -28,6 +28,20 @@ ctest --test-dir build -C Release --output-on-failure
 | L | 3 | 00000 11100 | 0x1C |
 | R | 4 | 00100 01001 | 0x89 |
 
+在 Windows、macOS、Linux 上使用相同的 USB 采集命令。将端口换成实际名称。Windows 的 C 示例只支持 USB，Wi-Fi 请使用 Python。macOS 和 Linux 另提供 UDP 参考实现。命令运行前先关闭 Viewer，确认串口权限。三平台均需在目标腕带上验证。
+
+```shell
+# Windows / MSVC
+build/Release/wrist_capture.exe usb COM5 10 left
+# Windows / MinGW GCC
+cmake -S . -B build/gcc -G Ninja -DCMAKE_C_COMPILER=gcc -DCMAKE_BUILD_TYPE=Release
+cmake --build build/gcc
+ctest --test-dir build/gcc --output-on-failure
+build/gcc/wrist_capture.exe usb COM5 10 left
+# macOS
+./build/wrist_capture usb /dev/cu.usbmodem101 10 left
+```
+
 Linux 下检查端口权限，关闭占用串口的 Viewer。把下面的设备路径换成实际路径。最后一个参数仅作手别核对，省略时自动识别。两只腕带分别启动进程，使用不同端口和新文件。
 
 ```bash
