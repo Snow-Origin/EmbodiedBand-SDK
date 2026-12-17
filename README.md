@@ -6,8 +6,6 @@
 
 **English** · [简体中文](README_ZH.md) · [All guides](docs/README.md)
 
-The XJ002 V1.68 wristband records **16 channels of surface EMG at 2000 Hz per channel** and **nine axes of motion data (IMU)**.
-
 **[Download ZK source](https://github.com/Snow-Origin/EmbodiedBand-SDK/archive/refs/heads/ZK.zip)** · [Offline replay](#replay-data-without-a-band) · [Connect a band](#live-usb-demo) · [Record in Viewer](#record-in-viewer)
 
 ## Compare movements

@@ -6,8 +6,6 @@
 
 [English](README.md) · **简体中文** · [全部文档](docs/README_ZH.md)
 
-XJ002 V1.68 手环可采集 **16 通道表面肌电**（EMG）和 **九轴运动数据**（IMU）。肌电采样率为 **每通道 2000 Hz**。
-
 **[下载源码](https://github.com/Snow-Origin/EmbodiedBand-SDK/archive/refs/heads/ZK.zip)** · [离线回放](#无设备回放) · [连接手环](#usb-实时演示) · [Viewer 录制](#viewer-录制)
 
 ## 看动作怎样影响信号
