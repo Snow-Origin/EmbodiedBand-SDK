@@ -58,7 +58,7 @@ def build(destination, tag=None):
                         if path.endswith("/") or (edition == "band" and path.startswith("ego/")):
                             continue
                         data = source.read(path)
-                        if path == "README.md":
+                        if path in ("README.md", "README_ZH.md"):
                             lines = data.decode().splitlines()
                             data = "".join(line.removesuffix(f" <!-- {edition} -->") + "\n"
                                            for line in lines if not any(

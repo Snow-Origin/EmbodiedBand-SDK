@@ -2,7 +2,7 @@
 
 [English](release_EN.md) · **简体中文**
 
-[首页](../README.md#简体中文) · [更新记录](../CHANGELOG.md) · [兼容矩阵](compatibility.md)
+[首页](../README_ZH.md) · [更新记录](../CHANGELOG.md) · [兼容矩阵](compatibility.md)
 
 ![核对版本、离线测试、打包校验和硬件验收](assets/release.svg)
 
@@ -13,10 +13,10 @@
 | 下载内容 | Python SDK 安装方式 |
 | --- | --- |
 | `EmbodiedBand-SDK-0.4.16.zip` | 手环版。安装下方 wheel 和 pySerial。 |
-| `EmbodiedBand-Ego-SDK-0.4.16.zip` | 联合版。包含完整手环版，另按包内 `ego/README.md` 的中文说明安装相机依赖。 |
+| `EmbodiedBand-Ego-SDK-0.4.16.zip` | 联合版。包含完整手环版，另按包内 `ego/README_ZH.md` 的中文说明安装相机依赖。 |
 | [ZK 分支源码 ZIP](https://github.com/Snow-Origin/EmbodiedBand-SDK/archive/refs/heads/ZK.zip) | 运行 `python -m pip install ./sdk/python`。分支源码不含预构建的 wheel。 |
 
-ZK 分支会随提交变化。需要复现实验时请记录提交号和固件版本。[SDK 总览](../sdk/README.md#简体中文) · [Viewer 快速开始](quick-start.md)
+ZK 分支会随提交变化。需要复现实验时请记录提交号和固件版本。[SDK 总览](../sdk/README_ZH.md) · [Viewer 快速开始](quick-start.md)
 
 ### 从完整包安装 wheel
 
@@ -74,4 +74,4 @@ py -3.12 tools/verify_release.py dist/0.4.16 --tag v0.4.16 --commit (git rev-par
 | 0B 可选扩展 | 有能力的版本验证配对、忙态拒绝、切换到有线和已配网 Wi-Fi、重启后重新识别。旧版核对无写入退出 | 待测 |
 | 双 Wi-Fi | 示例 06、08 检查四路共同时间区间、缺口和匹配率。用共同事件对照首尾偏差并记录时长 | 待测 |
 
-[示例和命令](../examples/python/README.md#简体中文) · [灯效与按键](sop/buttons-leds.md) · [手环使用手册](EmbodiedBand-Guide-ZH.pdf)
+[示例和命令](../examples/python/README_ZH.md) · [灯效与按键](sop/buttons-leds.md) · [手环使用手册](EmbodiedBand-Guide-ZH.pdf)

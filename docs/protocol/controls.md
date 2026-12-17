@@ -84,7 +84,7 @@ The header is 20 B. Set request status and ack_op to zero. Only DATA carries a p
 
 [English](#shared-data-formats-and-commands) · **共享数据格式与控制命令**
 
-[协议索引](README.md#简体中文) · [USB](usb.md#简体中文) · [BLE](ble.md#简体中文) · [Wi-Fi](wifi.md#简体中文) · [Dongle](gateway.md#简体中文) · [报文样例](../../samples/protocol.json)
+[协议索引](README_ZH.md) · [USB](usb.md#简体中文) · [BLE](ble.md#简体中文) · [Wi-Fi](wifi.md#简体中文) · [Dongle](gateway.md#简体中文) · [报文样例](../../samples/protocol.json)
 
 以下为 XJ002 V1.68 的应用层格式。先确认固件能力、会话和目标地址。多字节整数默认小端，命令字节用十六进制，流号和端口用十进制。请求号 T 是非零 u32。只接收当前连接、来源、命令、长度和请求号都匹配的回包。设置、诊断与维护均为可选操作，日常采集无需发送。
 

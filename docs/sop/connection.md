@@ -4,7 +4,7 @@
 
 [English](connection_EN.md) · **简体中文**
 
-[快速开始](../quick-start.md) · [按键速查](buttons-leds.md) · [可选链路协议](../protocol/README.md#简体中文)
+[快速开始](../quick-start.md) · [按键速查](buttons-leds.md) · [可选链路协议](../protocol/README_ZH.md)
 
 ## 默认 USB 有线直连
 
@@ -20,7 +20,7 @@
 
 ![五种连接路径对照，USB 蓝牙网关和 Wi-Fi 私有协议需要接收器](../assets/paths.svg)
 
-以下方式可在 V1.68 Viewer 左上角选择，需要相应的固件或配件。[Python](../../sdk/python/README.md#简体中文) 和 [ROS 2](../../ros2/README.md#简体中文) 可通过 transport 选择同样的五种连接。
+以下方式可在 V1.68 Viewer 左上角选择，需要相应的固件或配件。[Python](../../sdk/python/README_ZH.md) 和 [ROS 2](../../ros2/README_ZH.md) 可通过 transport 选择同样的五种连接。
 
 | 接法 | 如何区分 |
 | --- | --- |

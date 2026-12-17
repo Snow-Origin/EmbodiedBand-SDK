@@ -40,37 +40,37 @@
 
 ## 0.4.9 · 双语指南与 SDK 下载
 
-- [首页](README.md#简体中文)可直接下载完整 SDK，内含 Python 安装包、C/C++ SDK、ROS 2 包和 Viewer。
-- 所有 README 默认显示英文，可切换简体中文。[文档导航](docs/README.md#简体中文)汇总快速开始、双手录制和应用接入示例。
+- [首页](README_ZH.md)可直接下载完整 SDK，内含 Python 安装包、C/C++ SDK、ROS 2 包和 Viewer。
+- 所有 README 默认显示英文，可切换简体中文。[文档导航](docs/README_ZH.md)汇总快速开始、双手录制和应用接入示例。
 - 更新 XJ002 佩戴示意图。Viewer 与设备协议沿用 0.4.8。
 
 ## 0.4.8 · 双手 Viewer
 
-- [双手模式](tools/viewer/README.md#简体中文)支持双 USB 直连和同一电脑上的双普通 Wi-Fi UDP。两侧各显示 16 通道肌电，分别统计接收速率、样本数和缺失率。单手保留五种连接，默认 USB。
+- [双手模式](tools/viewer/README_ZH.md)支持双 USB 直连和同一电脑上的双普通 Wi-Fi UDP。两侧各显示 16 通道肌电，分别统计接收速率、样本数和缺失率。单手保留五种连接，默认 USB。
 - 显示和录制范围可以分开选择。按回读手别保存，手别重复或不明时按设备 A、B 保存。Wi-Fi 波形显示和 CSV 录制分别处理迟到的补传数据。
 - 更新中英文入口、截图和[录制指南](docs/sop/dual-recording.md)。用户版烧录支持在兼容腕带上通过 USB 直接核验 U8。双腕带实机、同步精度与烧录待验。
 
 ## 0.4.7 · 同机双腕带
 
-- [Python 双腕带录制](docs/sop/dual-recording.md) 和 [ROS 2 双手启动](ros2/README.md#简体中文) 支持同一台电脑接两只普通 Wi-Fi 腕带。默认仍为双 USB。
+- [Python 双腕带录制](docs/sop/dual-recording.md) 和 [ROS 2 双手启动](ros2/README_ZH.md) 支持同一台电脑接两只普通 Wi-Fi 腕带。默认仍为双 USB。
 - 两路共用 UDP 监听端口，按地址和回报手别核对身份，分别处理时钟、缺口和文件。双腕带只接受同类 USB 或普通 Wi-Fi 连接。单腕带保留五种入口。
 
 ## 0.4.6 · 无线采集
 
 - Python 与 ROS 2 新增 BLE、普通 Wi-Fi UDP、BLE Dongle 和 ESP-NOW Dongle，默认仍为 USB 直连。
-- 新增按地址发现和核对手别、F2/F3 重组、ER/BP1 解码、缺口补发及链路状态。[连接示例](sdk/python/README.md#简体中文)
+- 新增按地址发现和核对手别、F2/F3 重组、ER/BP1 解码、缺口补发及链路状态。[连接示例](sdk/python/README_ZH.md)
 
 ## 0.4.5 · 统一 SDK 交付
 
-- C/C++、Python 和 ROS 2 统一使用 0.4.5，通过 [SDK 总览](sdk/README.md#简体中文) 分别接入。发布包内附 Python wheel 和校验清单。
+- C/C++、Python 和 ROS 2 统一使用 0.4.5，通过 [SDK 总览](sdk/README_ZH.md) 分别接入。发布包内附 Python wheel 和校验清单。
 
-- 新增 [C / C++ SDK](sdk/c/README.md#简体中文)、Linux USB 示例和虚拟串口测试。Python 新增出厂 SN、完整手别码和可选 Q15 录制。默认 CSV 保持原列。
+- 新增 [C / C++ SDK](sdk/c/README_ZH.md)、Linux USB 示例和虚拟串口测试。Python 新增出厂 SN、完整手别码和可选 Q15 录制。默认 CSV 保持原列。
 
-- 补充 [USB、BLE、Wi-Fi、BLE Dongle 和 ESP-NOW Dongle 协议](docs/protocol/README.md#简体中文)、共用控制与合成报文。C 新增无线手别 ID 及完整码解析。
+- 补充 [USB、BLE、Wi-Fi、BLE Dongle 和 ESP-NOW Dongle 协议](docs/protocol/README_ZH.md)、共用控制与合成报文。C 新增无线手别 ID 及完整码解析。
 
 ## 0.2.0a2 · ROS 2 预览
 
-- 增加 [Jazzy 节点](ros2/README.md#简体中文)、原始数据块、标准单位话题、设备状态与双腕带启动文件。
+- 增加 [Jazzy 节点](ros2/README_ZH.md)、原始数据块、标准单位话题、设备状态与双腕带启动文件。
 - 增加[候选电极图](docs/protocol/electrodes.md#简体中文)和 Python 单位换算，原有 CSV 列序不变。
 - 增加发布包核验与[固件申请入口](docs/release.md)。实机验收仍待完成。
 

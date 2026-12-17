@@ -51,7 +51,7 @@ The 64 B status is magic, 0, token, session, capacity, batch flag, sealed count,
 
 [English](#wi-fi-live-and-batch-capture) · **普通 Wi-Fi 实时与间歇上传**
 
-[协议索引](README.md#简体中文) · [共享控制](controls.md#简体中文) · [专用网关](gateway.md#简体中文)
+[协议索引](README_ZH.md) · [共享控制](controls.md#简体中文) · [专用网关](gateway.md#简体中文)
 
 ![Wi-Fi UDP](../assets/wifi.svg)
 

@@ -64,7 +64,7 @@ Write two bytes `01 mode` with response. Use hex `00` for previously configured 
 
 [English](#direct-ble-and-fragmentation) · **BLE 直连与分片**
 
-[协议索引](README.md#简体中文) · [共享控制](controls.md#简体中文) · [接收器](gateway.md#简体中文)
+[协议索引](README_ZH.md) · [共享控制](controls.md#简体中文) · [接收器](gateway.md#简体中文)
 
 ![BLE GATT](../assets/ble.svg)
 
@@ -118,4 +118,4 @@ flags bit0/1 是 EMG/IMU 已订阅，bit2/3 是相应流已就绪，bit4 表示 
 
 发送有响应写入 `01 mode`，十六进制模式为 `00` 已配网的普通 Wi-Fi、`02` 保持 BLE、`03` USB。C 可用 `wrist_ble_mode_request` 构造 2 字节，连接与写入由平台负责。固件拒绝私有模式、无可用网络配置的 Wi-Fi 切换和忙状态请求。已受理的切换约 400 ms 后尝试重启，低电或新订阅可能取消。重新扫描目标链路并核对身份。只影响本次通电，不能用该命令从非 BLE 链路唤醒蓝牙。旧版不提供 0B 时请用按键或 USB，禁止改写 07 代替。
 
-[Python 示例](../../examples/python/README.md#简体中文)
+[Python 示例](../../examples/python/README_ZH.md)

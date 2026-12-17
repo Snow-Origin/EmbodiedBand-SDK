@@ -64,7 +64,7 @@ BLE Dongle does not supply these band hardware counters. The nine u32 fields aft
 
 [English](#usb-gateways--ble-and-esp-now) · **USB 接收器 · BLE 与 ESP-NOW**
 
-[协议索引](README.md#简体中文) · [USB 帧头](usb.md#简体中文) · [控制和维护](controls.md#简体中文)
+[协议索引](README_ZH.md) · [USB 帧头](usb.md#简体中文) · [控制和维护](controls.md#简体中文)
 
 ![BLE / ESP-NOW](../assets/gateway.svg)
 

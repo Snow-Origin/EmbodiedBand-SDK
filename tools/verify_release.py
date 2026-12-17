@@ -88,23 +88,27 @@ def verify(path, tag, commit):
                     "Wrong latest changelog version")
             for guide in ("docs/compatibility", "docs/release"):
                 require(version in read(guide + lang + ".md").decode(), "Wrong guide version: " + guide)
-        bilingual = [folder + "README.md" for folder in (
-            "", "docs/", "docs/protocol/", "examples/python/", "ros2/", "samples/",
-            "sdk/", "sdk/c/", "sdk/python/", "tools/viewer/")]
-        bilingual.extend(f"docs/protocol/{name}.md" for name in (
-            "usb", "wifi", "ble", "gateway", "electrodes", "controls", "data-model"))
-        if edition == "ego":
-            bilingual.append("ego/README.md")
-        require(not any(re.search(r"(^|/)README[-_]ZH\.md$|^docs/protocol/.*_EN\.md$", path, re.I)
-                        for path in paths), "Unexpected separate language file")
-        for name in bilingual:
+        require(not any(re.search(r"^docs/protocol/.*_EN\.md$", path, re.I) for path in paths),
+                "Unexpected separate protocol chapter")
+        for chapter in ("usb", "wifi", "ble", "gateway", "electrodes", "controls", "data-model"):
+            name = f"docs/protocol/{chapter}.md"
             sections = read(name).decode().split("\n## 简体中文\n")
             require(len(sections) == 2 and "[简体中文](#简体中文)" in sections[0]
                     and "[English](#" in sections[1], "Missing bilingual navigation: " + name)
-            for page in sections:
-                if name in ("README.md", "sdk/README.md", "sdk/c/README.md"):
+        folders = ["", "docs/", "docs/protocol/", "examples/python/", "ros2/", "samples/",
+                   "sdk/", "sdk/c/", "sdk/python/", "tools/viewer/"]
+        if edition == "ego":
+            folders.append("ego/")
+        for folder in folders:
+            for filename, switch in (("README.md", "**English** · [简体中文](README_ZH.md)"),
+                                     ("README_ZH.md", "[English](README.md) · **简体中文**")):
+                name = folder + filename
+                page = read(name).decode()
+                require(switch in page and "\n## 简体中文\n" not in page,
+                        "Wrong README language navigation: " + name)
+                if folder in ("", "sdk/", "sdk/c/"):
                     require(version in page, "Wrong guide version: " + name)
-                if name == "README.md":
+                if not folder:
                     require(all(f"<!-- {key} -->" not in page for key in EDITIONS),
                             "Unprocessed edition marker: " + name)
                     require(("](ego/README" in page) == (edition == "ego"), "Wrong edition guide")
@@ -129,7 +133,7 @@ def verify(path, tag, commit):
             require(package.testzip() is None, "Corrupt wheel")
             require("opencv" not in str(meta).lower(), "Camera dependency in shared wheel")
         return [h for h in expected if h.split("  ", 1)[1] not in
-                {"manifest.json", "README.md"} | extra]
+                {"manifest.json", "README.md", "README_ZH.md"} | extra]
 
 
 if __name__ == "__main__":

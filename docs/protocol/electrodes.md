@@ -67,7 +67,7 @@ CH1 maps to S16. The first −8 counts give about −0.190735 µV. The reordered
 
 [English](#electrodes-and-physical-units) · **电极位置与物理单位**
 
-[佩戴检查](../sop/wearing.md) · [采样时间](data-model.md#简体中文) · [ROS 2](../../ros2/README.md#简体中文)
+[佩戴检查](../sop/wearing.md) · [采样时间](data-model.md#简体中文) · [ROS 2](../../ros2/README_ZH.md)
 
 **适用范围**　XJ002 V1.68，参考固件 0.3.7。以下为现行 Viewer 的候选电极标签和标称换算。装配方向、逐路导通、P/N 极性、增益与佩戴后的正轴仍需实机核对。
 
@@ -111,7 +111,7 @@ SDK 的 CSV 保留码值。Viewer 常规肌电录制已经是 µV，不要二次
 
 ### 用合成样例复核
 
-在仓库根目录安装 [Python SDK](../../sdk/python/README.md#简体中文) 后运行。
+在仓库根目录安装 [Python SDK](../../sdk/python/README_ZH.md) 后运行。
 
 ```python
 from embodiedband import Band, v168

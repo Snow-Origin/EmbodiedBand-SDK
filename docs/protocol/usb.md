@@ -129,7 +129,7 @@ This R6 HID extension only applies to builds that explicitly enable it. The SDK 
 
 [English](#native-wired-usb-protocol) · **原生 USB 有线协议**
 
-[协议索引](README.md#简体中文) · [解码示例](../../sdk/python/src/embodiedband/usb.py) · [测试向量](../../samples/README.md#简体中文)
+[协议索引](README_ZH.md) · [解码示例](../../sdk/python/src/embodiedband/usb.py) · [测试向量](../../samples/README_ZH.md)
 
 使用 Type-C 数据线将腕带直接接入电脑，按 115200、8N1 打开对应串口。以下偏移从 0 起，多字节字段默认小端，无结构体对齐填充。
 

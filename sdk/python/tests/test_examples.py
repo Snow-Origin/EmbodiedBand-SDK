@@ -226,9 +226,12 @@ class PublicFiles(unittest.TestCase):
 
     def test_readme_edition_markers(self):
         # A comment at the start of a line makes the rest of it raw HTML in GFM.
-        page = (ROOT / "README.md").read_text(encoding="utf-8")
-        for line in page.splitlines():
-            if "<!-- band -->" in line or "<!-- ego -->" in line:
+        for name in ("README.md", "README_ZH.md"):
+            page = (ROOT / name).read_text(encoding="utf-8")
+            for edition in ("band", "ego"):
+                marker = f"<!-- {edition} -->"
+                self.assertEqual(page.count(marker), 1, name)
+                line = next(line for line in page.splitlines() if marker in line)
                 self.assertRegex(line, r"^\*\*.+?\*\* .+ <!-- (band|ego) -->$")
 
     def test_links(self):
@@ -250,8 +253,14 @@ class PublicFiles(unittest.TestCase):
             if doc in (ROOT / "AGENTS.md", ROOT / "CLAUDE.md"):
                 continue
             body = doc.read_text(encoding="utf-8")
-            self.assertNotRegex(doc.name, r"(?i)^README[-_]ZH\.md$")
-            if doc.name == "README.md" or doc.parent == ROOT / "docs/protocol":
+            if doc.name in ("README.md", "README_ZH.md"):
+                is_english = doc.name == "README.md"
+                switch = ("**English** · [简体中文](README_ZH.md)" if is_english
+                          else "[English](README.md) · **简体中文**")
+                self.assertEqual(body.count(switch), 1, doc)
+                self.assertNotIn("\n## 简体中文\n", body, doc)
+                sections = [(body.replace(switch, "", 1), is_english)]
+            elif doc.parent == ROOT / "docs/protocol":
                 self.assertFalse(doc.stem.endswith("_EN"), doc)
                 self.assertEqual(body.count("\n## 简体中文\n"), 1, doc)
                 english, chinese = body.split("\n## 简体中文\n")
@@ -267,7 +276,10 @@ class PublicFiles(unittest.TestCase):
                 sections = [(body.replace(switch, "", 1), is_english)]
             for text, is_english in sections:
                 for target in re.findall(r"\]\(([^):#]+\.md)(?:#[^)]*)?\)", text):
-                    if Path(target).name in {"README.md", "AGENTS.md", "SKILL.md"}:
+                    if Path(target).name in {"README.md", "README_ZH.md"}:
+                        self.assertEqual(Path(target).name == "README.md", is_english, (doc, target))
+                        continue
+                    if Path(target).name in {"AGENTS.md", "SKILL.md"}:
                         continue  # Shared by both languages.
                     if (doc.parent / target).resolve().parent != ROOT / "docs/protocol":
                         self.assertEqual(Path(target).stem.endswith("_EN"), is_english, (doc, target))

@@ -13,7 +13,7 @@ Complete the offline check for the selected component first. Confirm the band an
 
   Check that both CSV streams have data and inspect `quality.json` for completeness, gaps and timing. If a port is missing or busy, check the cable, power, mode, OS permissions, and other clients before changing settings. Do not run as admin or weaken device permissions just to get past an access error.
 - **Viewer:** Open **Single → USB wired → Scan → Connect**. Verify that both EMG and IMU counters rise, then record for 10 seconds. Use **Settings → Open folder** to check the matching EMG and IMU CSV files. See [first USB recording](../../../../docs/quick-start_EN.md) ([中文](../../../../docs/quick-start.md)).
-- **C:** Use the Linux `wrist_capture usb` example. Verify the actual port and expected hand, and write to a fresh output file; the C core can also parse data supplied by an application's own transport. See [C capture and integration](../../../../sdk/c/README.md) ([中文](../../../../sdk/c/README.md#简体中文)).
+- **C:** Use the Linux `wrist_capture usb` example. Verify the actual port and expected hand, and write to a fresh output file; the C core can also parse data supplied by an application's own transport. See [C capture and integration](../../../../sdk/c/README.md) ([中文](../../../../sdk/c/README_ZH.md)).
 - **ROS 2:** Source both setup scripts and export `PYTHONPATH` as in [the setup reference](setup.md), then run `ros2 run embodiedband_ros bridge --ros-args -p port:=/dev/ttyACM0`, substituting the real port. Check `/xj002/single/status` and the EMG/IMU topics. Use `best_effort` for data topics; status is reliable. Do not pass replay and live parameters together.
 
 ## Choose a different transport only when requested
