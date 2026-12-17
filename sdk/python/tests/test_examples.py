@@ -77,10 +77,62 @@ class PublicFiles(unittest.TestCase):
             page = bundle.read(flash + "FlashPage.qml").decode("utf-8")
             for name in ("flashButton", "flashGatewayButton", "selectPackage", "flashProgress"):
                 self.assertIn(name, page)
+            for name in ("otaPanel", "otaBle", "otaWifi", "otaTargets", "otaScan", "otaConfirm",
+                         "otaStart", "otaCancel"):
+                self.assertIn(f'objectName: "{name}"', page)
+            self.assertIn("otaController: viewer", qml)
+            self.assertIn(b"packageLoaded.connect(controller.set_ota_package)", bundle.read(prefix + "main.py"))
             for name in ("eraseSnButton", "writeLeftIdButton", "writeRightIdButton"):
                 self.assertNotIn(name, page)
             for name in ("main.py", "job.py", "flash.py"):
                 self.assertIn(flash + name, bundle.namelist())
+
+    def test_viewer_ota_verification(self):
+        """Check the embedded modules with an in-memory band, without Qt, radios or firmware."""
+        package = ModuleType("viewer_test")
+        package.__path__ = []
+        modules = {package.__name__: package}
+        with viewer_bundle() as bundle, patch.dict(sys.modules, modules):
+            for name in ("ota_wire", "ota"):
+                path = f"tools/host/qml_viewer/{name}.py"
+                module = ModuleType(f"viewer_test.{name}")
+                module.__package__ = "viewer_test"
+                sys.modules[module.__name__] = module
+                setattr(package, name, module)
+                exec(compile(bundle.read(path), path, "exec"), module.__dict__)
+            ota = package.ota
+            target = {"address": "020000000001", "ip": "192.0.2.1"}
+            app = bytes(range(256))
+            role = Mock(role="wristband", sofw_format=2, model="XJ002-V1.68",
+                        images={0x20000: app}, build="test", version="test", u8_sha256="a"*64)
+            image = ota.image_from_package(role)
+            role.role = "gateway"
+            with self.assertRaises(ValueError):
+                ota.image_from_package(role)
+            self.assertEqual(image.data, app)
+            ota.transfer = Mock(return_value=target["address"])
+            ota.discover = Mock(return_value=[target])
+            ota.time = Mock(monotonic=Mock(side_effect=range(120)))
+
+            def reply(ip, frame):
+                self.assertEqual(ip, target["ip"])
+                self.assertEqual(frame[:5], b"OVQ1\x01")
+                self.assertEqual(frame[48:80], app[176:208])
+                return b"OVR1\x01\x02" + frame[6:]
+
+            ota._tcp_verify = Mock(side_effect=reply)
+            self.assertIn("test", ota.upgrade("udp", target, image, Mock(), Mock()))
+            self.assertEqual(ota._tcp_verify.call_count, 1)
+            # A lost U8 write acknowledgement must never cause an automatic second write.
+            def lost(ip, frame):
+                if frame[4] == 2:
+                    raise OSError("lost")
+                return b"OVR1\x01\x03" + frame[6:]
+
+            ota._tcp_verify = Mock(side_effect=lost)
+            with self.assertRaisesRegex(RuntimeError, "请勿重复写入"):
+                ota.upgrade("udp", target, image, Mock(), Mock())
+            self.assertEqual([call.args[1][4] for call in ota._tcp_verify.call_args_list], [1, 2])
 
     def test_flash_preflight(self):
         """Run the bundled writer against a fake ROM and synthetic segments only."""

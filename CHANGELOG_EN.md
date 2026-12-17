@@ -4,6 +4,11 @@
 
 ![Viewer live and firmware controls](docs/assets/en/viewer-guide.svg)
 
+## 0.4.13 · Wireless band updates in the Viewer
+
+- The Firmware page now supports direct BLE and Wi-Fi OTA from the same V1.68 format 2 package used for USB flashing. Band and dongle USB updates remain available.
+- Confirm the band and version, cancel before commit, and verify the build after reboot. Packages with U8 configuration check it and request USB power if a write is needed. Both editions include the bilingual Viewer. Firmware is supplied separately.
+
 ## 0.4.12 · Retransmission across large EMG gaps
 
 - The Python SDK now requests the most recent 200 missing EMG samples over Wi-Fi or ESP-NOW when a gap exceeds 200 samples. Previous versions skipped the entire gap.

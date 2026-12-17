@@ -1,4 +1,4 @@
-# Flash a band or dongle over USB
+# Band OTA updates and USB flashing
 
 **English** · [简体中文](firmware.md)
 
@@ -6,7 +6,17 @@
 
 Routine capture requires no update. Obtain an XJ002 V1.68 format 2 `.sofw` file for your device from product support. Confirm the source and intended version. A successful file check alone does not establish the origin. Firmware is distributed separately.
 
-## Prepare
+## Band OTA update
+
+Use Windows and Python 3.12 and follow the [Viewer setup](../../tools/viewer/README.md). Check that the band supports OTA and post-boot verification on the selected link. Save data before restarting to avoid losing buffered samples.
+
+1. Stop recording and disconnect both capture modes. Under **Firmware**, select or drop a trusted `.sofw` file. Use the OTA section below the two USB cards. OTA transfers the band app only (up to 2 MiB), leaving partitions and the bootloader unchanged. Use USB for dongles.
+2. Choose **Direct BLE** or **Wi-Fi** and click **Scan bands**. BLE needs an MTU of at least 247. Use the same trusted LAN for Wi-Fi. Resolve address conflicts before scanning again. Neither receiver mode supports OTA.
+3. Select the band. Check its address, model, version, build and U8 scope. Tick the confirmation box and choose **Update**. Reconfirm after changing targets or packages. Cancellation is available before commit. At 99%, maintain power and connectivity.
+4. After reboot, the Viewer checks the same band, build, app fingerprint and boot self-test. Packages with U8 settings compare them first. Matching settings are left unchanged. For a write, connect USB power when prompted and keep the wireless link. Hardware sync may require another reboot and relock.
+5. Wait for 100% and **Update verified**. If confirmation is missing or verification fails, preserve the log and check the running build and U8 status over USB before contacting support. Avoid repeat writes.
+
+## USB flash preparation
 
 ![Disconnect the session, load the package and choose the correct target](../assets/en/flash-target.svg)
 
@@ -14,7 +24,7 @@ Routine capture requires no update. Obtain an XJ002 V1.68 format 2 `.sofw` file 
 2. Stop recording and click **Disconnect** in **Single** or **Disconnect both** in **Dual**. Close other serial applications. Keep the device connected directly over USB. Prefer one target at a time.
 3. Click **Firmware**. Use **Select package** or drop the `.sofw` file onto the page. Check the target versions for the band and dongle.
 
-![A verified package loaded with no device selected](../assets/en/viewer-flash.png)
+![Firmware controls with a simulated band and example version](../assets/en/viewer-flash.png)
 
 ## Write and check
 

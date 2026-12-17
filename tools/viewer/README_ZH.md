@@ -43,9 +43,9 @@ py -3.12 tools/viewer/EMGIMUViewer.py
 
 ## 固件烧录
 
-停止录制并断开采集，保持 USB 连接。点击顶部「固件烧录」，导入 V1.68 格式 2 的 `.sofw` 文件。腕带和 Dongle 分别选择设备、分别烧录。点击烧录按钮即开始任务，操作前请阅读[固件烧录指南](../../docs/sop/firmware.md)。
+停止录制并断开单手和双手采集。在「固件烧录」页顶部选择适配的 V1.68 格式 2 `.sofw` 包。下方「腕带 OTA 无线升级」支持 BLE 直连和普通 Wi-Fi。USB 区域的腕带和 Dongle 按钮会立即启动有线烧录。操作前请阅读[固件升级指南](../../docs/sop/firmware.md)。
 
-![烧录页已载入固件包，尚未连接设备](../../docs/assets/viewer-flash.png)
+![使用模拟腕带和示例版本展示 USB 与 OTA 入口](../../docs/assets/viewer-flash.png)
 
 ## 采集界面预览
 

@@ -42,9 +42,9 @@ Disconnect the single session and select **Dual**. Connect both bands directly o
 
 ## Update firmware
 
-Stop capture, disconnect in the Viewer and leave USB plugged in. Read the [firmware guide](../../docs/sop/firmware_EN.md) before selecting **Firmware**. Use a compatible V1.68 format 2 `.sofw` package. Each role has a separate button that starts writing immediately.
+Stop recording and disconnect both capture modes. Under **Firmware**, select a compatible V1.68 format 2 `.sofw` file. Use **Band OTA update** for direct BLE or Wi-Fi. The USB buttons start flashing the band or dongle immediately. Read the [firmware guide](../../docs/sop/firmware_EN.md) first.
 
-![Firmware page with a verified package](../../docs/assets/en/viewer-flash.png)
+![USB and OTA controls with a simulated target and example version](../../docs/assets/en/viewer-flash.png)
 
 ## Preview
 
