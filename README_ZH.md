@@ -34,6 +34,14 @@ Viewer、Python 和 ROS 2 默认用 USB 直连。单腕带可选[五种连接方
 
 </details>
 
+## 让 AI 部署 SDK
+
+在 SDK 根目录打开项目后，把 [EmbodiedBand SDK Skill](.agents/skills/embodiedband-sdk/SKILL.md) 给你的 AI。只有 GitHub 地址时，先克隆 SDK 所在分支：`git clone --branch ZK https://github.com/Snow-Origin/EmbodiedBand-SDK.git`。[AGENTS.md](AGENTS.md) 是仓库给 AI 的入口。
+
+> 读 `.agents/skills/embodiedband-sdk/SKILL.md`，在这台机器上安装 Python SDK，运行无设备回放并报告结果，不改动设备设置。
+
+也可以把 Python 换成 Windows Viewer、C/C++ 或 ROS 2 Jazzy。
+
 ## 无设备回放
 
 准备 Python 3.10 或更高版本，无需安装 Viewer。解压 SDK 完整包，在包含 `sdk`、`examples` 和 `samples` 的目录打开终端。建议使用虚拟环境，首次安装需要联网。

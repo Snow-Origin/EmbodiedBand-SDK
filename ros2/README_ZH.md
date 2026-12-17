@@ -26,8 +26,8 @@ ros2 interface show embodiedband_ros/msg/EmgBlock
 先在终端 A 订阅，再到终端 B 启动一次回放。
 
 ```bash
-# A
-ros2 topic echo /xj002/single/emg --qos-reliability best_effort --once
+# A：显式指定消息类型，在回放还未发布时即可订阅。
+ros2 topic echo /xj002/single/emg embodiedband_ros/msg/EmgBlock --qos-reliability best_effort --once
 # B
 ros2 run embodiedband_ros bridge --ros-args -p replay:="$PWD/samples/session-01.hex"
 ```

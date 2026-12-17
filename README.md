@@ -34,6 +34,14 @@ The Viewer, Python SDK and ROS 2 default to direct USB. A single band supports [
 
 </details>
 
+## Deploy with an AI agent
+
+Open this checkout at the SDK root and point your agent to the [EmbodiedBand SDK skill](.agents/skills/embodiedband-sdk/SKILL.md). If you are starting from the GitHub URL, clone the SDK branch explicitly: `git clone --branch ZK https://github.com/Snow-Origin/EmbodiedBand-SDK.git`. [AGENTS.md](AGENTS.md) is the repo entry point for agents.
+
+> Read `.agents/skills/embodiedband-sdk/SKILL.md`. Set up the Python SDK on this machine, run the no-device replay, and report the result. Do not change device settings.
+
+You can ask for Windows Viewer, C/C++, or ROS 2 Jazzy instead of Python.
+
 ## Replay data without a band
 
 Use Python 3.10 or later. The Viewer is optional. Extract the SDK ZIP and open a terminal in the folder containing `sdk`, `examples` and `samples`. A virtual environment is recommended. The first installation needs internet access.

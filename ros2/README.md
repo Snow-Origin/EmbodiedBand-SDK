@@ -26,8 +26,8 @@ In each new terminal, repeat both `source` commands and the `export` line from t
 Subscribe in terminal A before starting a one-shot replay in terminal B.
 
 ```bash
-# A
-ros2 topic echo /xj002/single/emg --qos-reliability best_effort --once
+# A: pass the type so echo can subscribe before the publisher exists.
+ros2 topic echo /xj002/single/emg embodiedband_ros/msg/EmgBlock --qos-reliability best_effort --once
 # B
 ros2 run embodiedband_ros bridge --ros-args -p replay:="$PWD/samples/session-01.hex"
 ```
