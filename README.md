@@ -1,5 +1,5 @@
-<p align="center">
-  <img src="docs/assets/snow-origin-on-black.svg" width="100%" alt="雪梦未来 · Snow Origin">
+<p align="left">
+  <img src="docs/assets/snow-origin-on-black.svg" width="25%" alt="雪梦未来 · Snow Origin">
 </p>
 
 # Snow Origin EmbodiedBand SDK
