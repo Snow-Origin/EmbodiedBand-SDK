@@ -2,7 +2,7 @@
 
 [Home](../README.md) · **English** · [简体中文](README_ZH.md)　｜　[SDK index](../sdk/README.md) · [Compatibility](compatibility_EN.md) · [Troubleshooting](sop/troubleshooting_EN.md)
 
-With a band, [record 10 seconds in the Viewer](quick-start_EN.md). Without one, [replay synthetic samples in Python](../README.md#replay-data-without-a-band).
+Start by [recording 10 seconds in the Viewer](quick-start_EN.md).
 
 ## Connect and record
 
@@ -19,9 +19,9 @@ Use two direct USB connections or two standard Wi-Fi UDP connections. Both bands
 
 | Integration | Start here | Next steps |
 | --- | --- | --- |
-| Python | [Installation](../sdk/python/README.md#installation-and-self-check) · [API reference](../sdk/python/README.md#api-reference) | [Offline](../examples/python/README.md#without-a-band) · [USB](../examples/python/README.md#one-band) · [Wireless](../examples/python/README.md#wireless-examples) · [Two bands](../examples/python/README.md#two-bands) |
-| C / C++ | [Build and replay with CMake](../sdk/c/README.md) | [C header](../sdk/c/include/wrist_sdk.h) · [Desktop capture example](../sdk/c/examples/capture.c) |
-| ROS 2 Jazzy | [Build, replay and record](../ros2/README.md) | [Wireless startup](../ros2/README.md#wireless-startup) · [EMG message](../ros2/embodiedband_ros/msg/EmgBlock.msg) |
+| Python | [Installation](../sdk/python/README.md#installation-and-self-check) · [API reference](../sdk/python/README.md#api-reference) | [USB](../examples/python/README.md#one-band) · [Wireless](../examples/python/README.md#wireless-examples) · [Two bands](../examples/python/README.md#two-bands) |
+| C / C++ | [Build with CMake](../sdk/c/README.md) | [C header](../sdk/c/include/wrist_sdk.h) · [Desktop capture example](../sdk/c/examples/capture.c) |
+| ROS 2 Jazzy | [Build and record](../ros2/README.md) | [Wireless startup](../ros2/README.md#wireless-startup) · [EMG message](../ros2/embodiedband_ros/msg/EmgBlock.msg) |
 
 ## Data and protocols
 

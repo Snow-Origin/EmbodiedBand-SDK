@@ -10,22 +10,10 @@ Use Python 3.10+. You can run the SDK without installing the Viewer. Extract the
 
 ```shell
 python -m pip install ./sdk/python
-python examples/python/01_replay.py
+python -c "import embodiedband"
 ```
 
-Look for `EMG 16 / IMU 10 samples OK` before trying the Python snippets below. Replay uses synthetic data. Direct USB is the default. [Wireless and receiver options](#five-live-transports) are also available.
-
-![Both file replay and USB capture yield sampling blocks](../../docs/assets/en/sdk.svg)
-
-## Replay without hardware
-
-```python
-from embodiedband import Band
-
-with Band.replay("samples/session-01.hex") as band:
-    for block in band.stream():
-        print(block.kind, block.seq, block.device_time_us[0], block.values[0])
-```
+If the import succeeds, connect your band over USB or choose a [wireless or receiver connection](#five-live-transports).
 
 ## Direct USB
 

@@ -1,9 +1,9 @@
 """The offline motion example exports only metrics and a chart."""
 import json
-from base64 import b64decode
 from math import sqrt
-from statistics import pvariance
 from pathlib import Path
+import runpy
+from statistics import pvariance
 import subprocess
 import sys
 from tempfile import TemporaryDirectory
@@ -17,18 +17,27 @@ SCRIPT = ROOT / "examples/python/07_motion.py"
 
 class MotionDemo(unittest.TestCase):
     def test_offline_export(self):
-        fixture = (ROOT / "examples/motion/synthetic.js").read_text(encoding="utf-8")
-        demo = json.loads(fixture.split("const demo = ")[1].rstrip(";\n"))
-        rows = [b64decode(row) for row in demo["emg"]]
-        self.assertEqual(len(rows), 16)
-        self.assertEqual((demo["emgHz"], demo["imuHz"]), (2000, 200))
-        self.assertEqual({len(row) for row in rows}, {20000})
-        self.assertEqual(len(demo["gyro"]), 2000)
-        for i, phase in enumerate(demo["phases"]):
-            variances = [pvariance(row[i*5000:(i+1)*5000]) for row in rows]
-            gyro = demo["gyro"][i*500:(i+1)*500]
-            self.assertEqual(round(sqrt(sum(variances)/16), 3), phase["emg_rms"])
-            self.assertEqual(round(sqrt(sum(v*v for v in gyro)/len(gyro)), 3), phase["gyro_rms"])
+        blocks = list(runpy.run_path(str(SCRIPT))["synthetic"]())
+        expected = {"source": "synthetic"}
+        for i, name in enumerate(("rest", "grip", "relax", "rotate")):
+            emg, gyro = [], []
+            for phase, block in blocks:
+                if phase != i:
+                    continue
+                if block.kind == "emg":
+                    emg.extend(block.values)
+                else:
+                    gyro.extend(sum(x*x for x in row[3:6]) for row in block.values)
+            self.assertEqual((len(emg), len(gyro)), (5000, 500))
+            self.assertTrue(all(len(row) == 16 for row in emg))
+            expected[name] = {
+                "emg_rms": round(sqrt(sum(map(pvariance, zip(*emg))) / 16), 3),
+                "gyro_rms": round(sqrt(sum(gyro) / len(gyro)), 3),
+                "samples": {"emg": len(emg), "imu": len(gyro)},
+            }
+        for kind, step in (("emg", 500), ("imu", 5000)):
+            times = [t for _, b in blocks if b.kind == kind for t in b.device_time_us]
+            self.assertEqual(times, list(range(0, 10_000_000, step)))
         for lang in ("zh", "en"):
             with self.subTest(lang=lang), TemporaryDirectory() as folder:
                 out = Path(folder)
@@ -36,12 +45,13 @@ class MotionDemo(unittest.TestCase):
                                cwd=ROOT, check=True, capture_output=True)
                 self.assertEqual({f.name for f in out.iterdir()}, {"motion.json", "motion.svg"})
                 summary = json.loads((out / "motion.json").read_text())
-                self.assertEqual(summary["source"], "synthetic")
-                self.assertEqual(demo["phases"], [summary[p] for p in ("rest", "grip", "relax", "rotate")])
+                self.assertEqual(summary, expected)
                 chart = (out / "motion.svg").read_text(encoding="utf-8")
-                ElementTree.fromstring(chart)
-                asset = ROOT / "docs/assets" / ("en" if lang == "en" else "") / "motion.svg"
-                self.assertEqual(asset.read_text(encoding="utf-8"), chart)
+                labels = list(ElementTree.fromstring(chart).itertext())
+                self.assertIn("Grip" if lang == "en" else "轻握", labels)
+                for name in ("rest", "grip", "relax", "rotate"):
+                    for metric in ("emg_rms", "gyro_rms"):
+                        self.assertIn(f"{expected[name][metric]:g}", labels)
 
     def test_existing_chart_is_preserved(self):
         with TemporaryDirectory() as folder:

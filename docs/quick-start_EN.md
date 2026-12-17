@@ -18,7 +18,7 @@ py -3.12 tools/viewer/EMGIMUViewer.py --lang en --selftest
 py -3.12 tools/viewer/EMGIMUViewer.py
 ```
 
-The first two commands install and test the Viewer. Installation requires internet access. You can skip the SDK. Choose **English** in the top bar on first launch. The Viewer remembers your choice. For later sessions, double-click [EMGIMUViewer.cmd](../tools/viewer/EMGIMUViewer.cmd). Without a band, see the [Viewer screenshots](../tools/viewer/README.md#preview) or [offline examples](../README.md#replay-data-without-a-band). Only use the [firmware guide](sop/firmware_EN.md) if you need an update.
+The first two commands install and test the Viewer. Installation requires internet access. You can skip the SDK. Choose **English** in the top bar on first launch. The Viewer remembers your choice. For later sessions, double-click [EMGIMUViewer.cmd](../tools/viewer/EMGIMUViewer.cmd). Only use the [firmware guide](sop/firmware_EN.md) if you need an update.
 
 > New firmware may breathe in the same mode colors in place of rapid flashes. Confirm the mode by connecting.
 
@@ -34,7 +34,7 @@ The first two commands install and test the Viewer. Installation requires intern
 
 ![Select USB wired, scan, connect, check both counters and record](assets/en/viewer-guide.svg)
 
-The diagram shows both views together. The Viewer has separate [EMG](assets/en/viewer.png) and [IMU](assets/en/viewer-imu.png) tabs.
+The diagram shows both views together. The Viewer has separate EMG and IMU tabs.
 
 Under **Device**, select **USB wired**, click **Scan**, select the band, then click **Connect**. For a receiver, choose the matching [connection](sop/connection_EN.md).
 

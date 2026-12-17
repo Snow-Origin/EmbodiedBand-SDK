@@ -4,13 +4,13 @@
 
 [Home](../README.md) · [Documentation](../docs/README.md) · [Compatibility](../docs/compatibility_EN.md)
 
-Extract the entire ZIP so all examples can read `samples/session-01.hex`. No code required? [Start the Viewer](../docs/quick-start_EN.md).
+Extract the entire ZIP. To view waveforms and record CSV files, [start the Viewer](../docs/quick-start_EN.md).
 
-| Guide | Environment and working directory | First result without hardware |
+| Guide | Environment and working directory | Connect a band |
 | --- | --- | --- |
-| [Python](python/README.md) | Python 3.10+, repository root | Run [example 01](../examples/python/README.md#without-a-band) and look for `EMG 16 / IMU 10 samples OK`. |
-| [C / C++](c/README.md) | CMake and a C99 compiler, `sdk/c/`. C++ can call the C API. | `wrist_replay` prints sample values and counts for both streams. |
-| [ROS 2 Jazzy](../ros2/README.md) | Ubuntu 24.04 with colcon, repository root | Subscribe before replay. The first EMG block has `first_seq=100`. |
+| [Python](python/README.md) | Python 3.10+, repository root | [Single-band capture](../examples/python/README.md#one-band) |
+| [C / C++](c/README.md) | CMake and a C99 compiler, `sdk/c/` | [USB capture](c/README.md#2--verify-the-side-and-capture-over-usb) |
+| [ROS 2 Jazzy](../ros2/README.md) | Ubuntu 24.04 with colcon, repository root | [Direct USB](../ros2/README.md#3--direct-usb) |
 
 ## Choose a connection
 

@@ -4,19 +4,6 @@
 
 Install the SDK and run each command from the repository root. Numbers identify scripts. Start with any task below.
 
-![Offline and USB workflows](../../docs/assets/en/examples.svg)
-
-## Without a band
-
-| Task | Command | What to expect |
-| --- | --- | --- |
-| [Replay](01_replay.py) | `python examples/python/01_replay.py` | Look for `EMG 16 / IMU 10 samples OK`. |
-| [Export](03_record.py) | `python examples/python/03_record.py --replay` | Get `emg.csv`, `imu.csv` and the [quality report](../../docs/data-files_EN.md#inspect-quality) `quality.json`. |
-| [Export pose](03_record.py) | `python examples/python/03_record.py --replay --pose` | Append raw Q15 quaternion values and two auxiliary fields to `imu.csv`. |
-| [Compare movements](07_motion.py) | `python examples/python/07_motion.py --demo --lang en` | View the chart in `motion.svg` and the four phases of metrics in `motion.json`. |
-
-The export and motion examples print the output folder. Replay uses [synthetic USB samples](../../samples/README.md). The motion example generates its own four phases of synthetic signals.
-
 ## One band
 
 Disconnect the Viewer. Run “List ports” once before connecting the band and again after powering it on over a direct USB connection. Replace `COM5` below with the new port. For connections without a direct USB cable, see [wireless examples](#wireless-examples).
@@ -81,25 +68,7 @@ Look for CSV files under `left/` and `right/` in the same session. Check `sessio
 
 ## Motion comparison
 
-**Live USB.** With the Python SDK installed, run `python examples/python/10_live_motion.py --lang en` from the SDK root. On Windows you can also double-click [Live.cmd](../motion/Live.cmd) and switch to English. Use the local browser page opened by the launcher. Connect the powered band in wired mode, close the Viewer, then select **Connect USB**, choose the band port and start. No port is opened until you start.
-
-Follow the four prompts for 2.5 seconds each. Switch between **Motion demo** and **Compare** during capture. Continuous mode replaces the previous round every 10 seconds. Uncheck it for one round. Stop to review the current round in memory. Close the terminal or press Ctrl+C to exit. The launcher binds to loopback only, saves no recordings and leaves device settings unchanged.
-
-The 16 EMG channels use a 2000 Hz reference (200 samples per 100 ms at that rate). The page reports EMG and IMU rates separately from device timestamps and flags EMG deviations above 2%, packet gaps and rejects. Missing samples are not filled. Treat interrupted or incomplete rounds as partial. The animated hand follows prompts, with no automatic recognition. Visual cues can lag acquisition due to buffering.
-
-![Synthetic EMG and angular velocity RMS during rest, grip, relaxation and rotation](../../docs/assets/en/motion.svg)
-
-**Force replay.** Select **Force replay** on the live USB page while capture is stopped. The six panels share frames from 00:24–00:48 of [Snow Origin's public S01 film](https://snoworigin.tech/figs/redesign/media/emgforce-4d.mp4), packaged as WebM. Choose a task, loop it, or step through it with the arrow keys. Labels inside the recording remain in Chinese. The SDK does not compute the forces shown in the film.
-
-**Motion demo.** Select a phase to pause at its midpoint. Before capture starts, the page shows synthetic signals and scripted gestures. Click a trace or a sector of the ring to inspect 100 ms of a single EMG channel. The ring shows centered RMS in consecutive 100 ms windows. The gyroscope shows the magnitude of angular velocity. The command-line example `07_motion.py --demo` saves only JSON and SVG summaries of the synthetic data.
-
-![Wrist signals with 16-channel EMG, channel detail and gyro magnitude](../../docs/assets/en/motion-signals.png)
-
-**Compare.** Hover over the heatmap to align the selected channel across movements. Click the value under the heatmap to replay that window. Toggle movements in the radar chart legend to compare smaller signals. In the overview, EMG and gyro have separate scales shared across all four phases.
-
-![Four movements, channel heatmap, aligned EMG traces and channel profiles](../../docs/assets/en/motion-compare.png)
-
-**With a band.** Run `python examples/python/07_motion.py --port COM5 --lang en` with your port. Rest, grip gently, relax and rotate slowly when prompted. Each live phase lasts three seconds by default. Change this with `--phase-seconds 5`. Open `motion.svg` in the printed folder. `motion.json` stores counts and metrics. Live runs also save two CSV files.
+Run `python examples/python/07_motion.py --port COM5 --lang en` with your port. Rest, grip gently, relax and rotate slowly when prompted. Each live phase lasts three seconds by default. Change this with `--phase-seconds 5`. Open `motion.svg` in the printed folder. `motion.json` stores counts and metrics. Live runs also save two CSV files.
 
 EMG uses per-channel RMS after mean removal, then takes the root mean square across all 16 channels. The gyroscope metric is the RMS magnitude of the angular velocity vector. The plots have separate scales in raw counts. Compare like signals at the same settings. Phase assignment follows host arrival time without compensating for reaction or transfer delays. These are prompted movements, not automatic gesture classification.
 

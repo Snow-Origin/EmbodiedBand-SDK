@@ -4,13 +4,13 @@
 
 [首页](../README_ZH.md) · [全部文档](../docs/README_ZH.md) · [兼容范围](../docs/compatibility.md)
 
-请完整解压 ZIP，各示例共用 `samples/session-01.hex`。只想看波形和保存 CSV，可以直接[使用 Viewer](../docs/quick-start.md)。
+请完整解压 ZIP。要查看波形和保存 CSV，可直接[使用 Viewer](../docs/quick-start.md)。
 
-| 开发入口 | 环境与命令执行目录 | 无设备时如何判断成功 |
+| 开发入口 | 环境与工作目录 | 连接手环 |
 | --- | --- | --- |
-| [Python](python/README_ZH.md) | Python 3.10+，仓库根目录 | [示例 01](../examples/python/README_ZH.md#无设备体验) 输出 `EMG 16 / IMU 10 samples OK` |
-| [C / C++](c/README_ZH.md) | CMake、C99 编译器，在 `sdk/c/` 下构建，C++ 可调用 C 接口 | `wrist_replay` 输出采样值和两路样本数 |
-| [ROS 2 Jazzy](../ros2/README_ZH.md) | Ubuntu 24.04、colcon，仓库根目录 | 先订阅再回放，收到的首个 EMG 块中 `first_seq=100` |
+| [Python](python/README_ZH.md) | Python 3.10+，仓库根目录 | [单手环采集](../examples/python/README_ZH.md#单腕带采集) |
+| [C / C++](c/README_ZH.md) | CMake、C99 编译器，在 `sdk/c/` 下构建 | [USB 采集](c/README_ZH.md#2--确认手别与-usb-采集) |
+| [ROS 2 Jazzy](../ros2/README_ZH.md) | Ubuntu 24.04、colcon，仓库根目录 | [USB 直连](../ros2/README_ZH.md#3--usb-直连) |
 
 ## 选择连接方式
 

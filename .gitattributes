@@ -11,5 +11,4 @@ CMakeLists.txt text eol=lf
 *.hex text eol=lf
 *.csv text eol=lf
 *.png binary
-examples/motion/emgforce-s01.webm binary
 *.svg text eol=lf

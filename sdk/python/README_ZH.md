@@ -10,22 +10,10 @@
 
 ```shell
 python -m pip install ./sdk/python
-python examples/python/01_replay.py
+python -c "import embodiedband"
 ```
 
-看到 `EMG 16 / IMU 10 samples OK` 后即可运行下面的 Python 代码。回放使用合成数据，实时采集默认 USB 直连，也可选用[无线和接收器](#五种实时连接)。
-
-![Band.replay 和 Band.connect 共用 band.stream 迭代接口，可按数据类型将采样块写入两份 CSV](../../docs/assets/sdk.svg)
-
-## 无设备回放
-
-```python
-from embodiedband import Band
-
-with Band.replay("samples/session-01.hex") as band:
-    for block in band.stream():
-        print(block.kind, block.seq, block.device_time_us[0], block.values[0])
-```
+导入成功后即可连接手环。默认使用 USB 直连，也可选用[无线和接收器](#五种实时连接)。
 
 ## USB 直连
 

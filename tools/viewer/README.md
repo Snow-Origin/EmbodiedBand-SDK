@@ -37,20 +37,8 @@ The diagram combines two tabs for reference.
 
 Disconnect the single session and select **Dual**. Connect both bands directly over USB (default) or put both on the same LAN using standard Wi-Fi UDP. Click **Scan**, choose two different bands and click **Connect both**.
 
-![Two Wi-Fi bands with 16 synthetic EMG channels each](../../docs/assets/en/viewer-dual.png)
-
 **EMG view** selects the panels to display. The recording selector next to the timer determines which devices write files. Each panel tracks input rate, received and missing samples, and packet counts when available. Sample loss divides missing samples by the total received plus missing. Late Wi-Fi repairs can fill gaps in the CSV without redrawing earlier points. [Check identities, output files and interruptions](../../docs/sop/dual-recording_EN.md)
 
 ## Update firmware
 
 Stop recording and disconnect both capture modes. Under **Firmware**, select a compatible V1.68 format 2 `.sofw` file. Use **Band OTA update** for direct BLE or Wi-Fi. The USB buttons start flashing the band or dongle immediately. Read the [firmware guide](../../docs/sop/firmware_EN.md) first.
-
-![USB and OTA controls with a simulated target and example version](../../docs/assets/en/viewer-flash.png)
-
-## Preview
-
-Screenshots use synthetic signals. A normal session needs a connected band to display waveforms.
-
-![Sixteen EMG channels](../../docs/assets/en/viewer.png)
-
-![Nine IMU axes](../../docs/assets/en/viewer-imu.png)

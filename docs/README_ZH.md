@@ -2,7 +2,7 @@
 
 [首页](../README_ZH.md) · [English](README.md) · **简体中文**　｜　[SDK 总览](../sdk/README_ZH.md) · [兼容范围](compatibility.md) · [故障排查](sop/troubleshooting.md)
 
-第一次使用？有手环可以[用 Viewer 录制 10 秒](quick-start.md)，没有手环可以[用 Python 回放合成样本](../README_ZH.md#无设备回放)。
+首次使用手环，请先[用 Viewer 录制 10 秒](quick-start.md)。
 
 ## 连接与录制
 
@@ -19,9 +19,9 @@
 
 | 接入方式 | 从哪里开始 | 下一步 |
 | --- | --- | --- |
-| Python | [安装与自检](../sdk/python/README_ZH.md#安装与自检) · [接口速查](../sdk/python/README_ZH.md#接口速查) | [离线体验](../examples/python/README_ZH.md#无设备体验) · [USB](../examples/python/README_ZH.md#单腕带采集) · [无线](../examples/python/README_ZH.md#无线示例) · [双腕带](../examples/python/README_ZH.md#双腕带采集) |
-| C / C++ | [用 CMake 编译和回放](../sdk/c/README_ZH.md) | [C 接口头文件](../sdk/c/include/wrist_sdk.h) · [桌面采集示例](../sdk/c/examples/capture.c) |
-| ROS 2 Jazzy | [构建、回放与录包](../ros2/README_ZH.md) | [无线启动](../ros2/README_ZH.md#无线启动) · [肌电消息定义](../ros2/embodiedband_ros/msg/EmgBlock.msg) |
+| Python | [安装与自检](../sdk/python/README_ZH.md#安装与自检) · [接口速查](../sdk/python/README_ZH.md#接口速查) | [USB](../examples/python/README_ZH.md#单腕带采集) · [无线](../examples/python/README_ZH.md#无线示例) · [双腕带](../examples/python/README_ZH.md#双腕带采集) |
+| C / C++ | [用 CMake 编译](../sdk/c/README_ZH.md) | [C 接口头文件](../sdk/c/include/wrist_sdk.h) · [桌面采集示例](../sdk/c/examples/capture.c) |
+| ROS 2 Jazzy | [构建与录包](../ros2/README_ZH.md) | [无线启动](../ros2/README_ZH.md#无线启动) · [肌电消息定义](../ros2/embodiedband_ros/msg/EmgBlock.msg) |
 
 ## 数据与协议
 

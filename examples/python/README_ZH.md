@@ -4,19 +4,6 @@
 
 先安装 SDK，再从仓库根目录运行所选示例。编号对应脚本文件名，无需按顺序运行。
 
-![无设备时可回放或离线导出，连接腕带后可实时读数、录制或测试重连](../../docs/assets/examples.svg)
-
-## 无设备体验
-
-| 任务 | 命令 | 预期结果 |
-| --- | --- | --- |
-| [回放](01_replay.py) | `python examples/python/01_replay.py` | 显示 `EMG 16 / IMU 10 samples OK` |
-| [导出](03_record.py) | `python examples/python/03_record.py --replay` | 生成 `emg.csv`、`imu.csv` 和 [质量报告](../../docs/data-files.md#如何检查采集质量) `quality.json` |
-| [导出姿态](03_record.py) | `python examples/python/03_record.py --replay --pose` | 在 `imu.csv` 中追加原始 Q15 四元数和两个辅助字段 |
-| [比较动作](07_motion.py) | `python examples/python/07_motion.py --demo` | 查看 `motion.svg` 图表和 `motion.json` 中的四阶段指标 |
-
-导出和动作示例会在终端打印结果目录。回放使用[合成 USB 样本](../../samples/README_ZH.md)，动作示例自行生成四个阶段的合成信号。
-
 ## 单腕带采集
 
 先断开 Viewer。用 USB 数据线直连腕带并开机，在连接前后各运行一次「列出串口」，找出新增的端口。将下面的 `COM5` 换成实际端口。使用蓝牙、Wi-Fi 或接收器时请看[无线示例](#无线示例)。
@@ -81,25 +68,7 @@ python examples/python/02_stream.py --transport esp_now --port COM7 --address 02
 
 ## 动作对照
 
-**USB 实时演示**。安装 Python SDK 后，从仓库根目录运行 `python examples/python/10_live_motion.py`，或在 Windows 双击 [Live.cmd](../motion/Live.cmd)。使用启动器打开的本机网页。接入已开机、处于有线模式的手环，关闭占用串口的 Viewer，点击**连接手环**，选定手环串口后开始采集。启动页面不会自动打开串口。
-
-依提示静止、轻握、放松、缓慢转腕，每个动作 2.5 秒。采集中可切换**动作示例**和**指标对比**。连续演示每 10 秒用新一轮覆盖上一轮，取消勾选则只采一轮。停止后可在内存中回看当前轮次。关闭终端或按 Ctrl+C 退出。本地服务只监听回环地址，不保存录制文件，不修改设备设置。
-
-16 路肌电以每通道 2000 Hz 为基准，正常情况下 100 毫秒有 200 个样本。页面根据设备时间戳分别估算 EMG 与 IMU 采样率，并提示肌电偏差超过 2%、数据缺口或拒收。缺失样本不补零，断流或未完成的轮次仅供排查。手部动画是动作提示，未进行手势识别。画面可能因缓冲落后于实际采样。
-
-**力感知回放**。在 USB 实时演示页面未采集时，点击「力感知回放」。六个视图取自[雪梦未来官网 S01 原片](https://snoworigin.tech/figs/redesign/media/emgforce-4d.mp4)的 00:24–00:48，已转为 WebM。选中任务后可循环播放，用左右方向键逐帧查看。画面中的力感知结果取自原片，SDK 未计算这些力值。
-
-**动作示例**。点击动作可暂停在该阶段中点。开始采集前，页面使用合成信号和预设动作。点击肌电波形或圆环扇区，查看该通道 100 毫秒的原始波形。圆环按连续的 100 毫秒窗口显示各通道去均值后的 RMS，陀螺仪显示三轴角速度模长。命令行示例 `07_motion.py --demo` 只输出合成数据的 JSON 和 SVG。
-
-![腕部信号回放中的 16 路肌电、通道强度、局部波形和角速度](../../docs/assets/motion-signals.png)
-
-**指标对比**。在热力图上移动鼠标，可按动作起点对齐同一通道的肌电曲线。点击热力图下方的数值可回到相应时刻。点击雷达图图例可隐藏强信号，单独比较较弱的动作。顶部四张概览图中，同种信号共用量程，肌电和角速度分别缩放。
-
-![四阶段指标、通道热力图、动作对齐曲线和肌电分布雷达图](../../docs/assets/motion-compare.png)
-
-![合成演示，静止、轻握、放松和转腕四个阶段的 RMS](../../docs/assets/motion.svg)
-
-**实机采集**。将 COM5 换成实际端口，运行 `python examples/python/07_motion.py --port COM5`，依提示静止、轻握、放松、缓慢转腕。默认每阶段 3 秒，可用 `--phase-seconds 5` 调整。输出目录中的 `motion.svg` 用于看图，`motion.json` 保留各阶段样本数和指标。实机另存两份原始 CSV。加 `--lang en` 可切换到英文提示和图表。
+将 COM5 换成实际端口，运行 `python examples/python/07_motion.py --port COM5`，依提示静止、轻握、放松、缓慢转腕。默认每阶段 3 秒，可用 `--phase-seconds 5` 调整。输出目录中的 `motion.svg` 用于看图，`motion.json` 保留各阶段样本数和指标。实机另存两份原始 CSV。加 `--lang en` 可切换到英文提示和图表。
 
 肌电按每通道去均值后计算 RMS，再对 16 路 RMS 求平方平均并开方。角速度取三轴向量模长的 RMS。两图独立缩放，均为设备码值。只在同一设置、同一信号内比较。阶段按主机收到采样块时的提示时间划分，未校正动作反应或传输延迟，不能当作自动手势识别结果。
 
