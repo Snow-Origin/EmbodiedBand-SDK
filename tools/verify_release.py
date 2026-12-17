@@ -99,6 +99,8 @@ def verify(path, tag, commit):
                 if folder in ("", "sdk/", "sdk/c/"):
                     require(version in page, "Wrong guide version: " + folder + name)
                 if not folder:
+                    require(all(f"<!-- {key} -->" not in page for key in EDITIONS),
+                            "Unprocessed edition marker: " + name)
                     require(("](ego/README" in page) == (edition == "ego"), "Wrong edition guide")
                     download = page.find("/EmbodiedBand-SDK/releases")
                     logo = page.find('src="docs/assets/snow-origin-on-black.svg"')

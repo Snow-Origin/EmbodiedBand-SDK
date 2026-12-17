@@ -60,9 +60,9 @@ def build(destination, tag=None):
                         data = source.read(path)
                         if path in ("README.md", "README_ZH.md"):
                             lines = data.decode().splitlines()
-                            data = "".join(line.removeprefix(f"<!-- {edition} -->") + "\n"
+                            data = "".join(line.removesuffix(f" <!-- {edition} -->") + "\n"
                                            for line in lines if not any(
-                                               line.startswith(f"<!-- {other} -->")
+                                               line.endswith(f" <!-- {other} -->")
                                                for other in EDITIONS if other != edition)).encode()
                         bundle.writestr(f"{prefix}/{path}", data)
                     bundle.writestr(f"{prefix}/sdk/python/dist/{wheel.name}", wheel.read_bytes())

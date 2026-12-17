@@ -183,6 +183,14 @@ class PublicFiles(unittest.TestCase):
                 self.assertIs(burn(), package)
                 flash.write_flash.assert_called_once()
 
+    def test_readme_edition_markers(self):
+        # A comment at the start of a line makes the rest of it raw HTML in GFM.
+        for name in ("README.md", "README_ZH.md"):
+            page = (ROOT / name).read_text(encoding="utf-8")
+            for line in page.splitlines():
+                if "<!-- band -->" in line or "<!-- ego -->" in line:
+                    self.assertRegex(line, r"^\*\*.+?\*\* .+ <!-- (band|ego) -->$", name)
+
     def test_links(self):
         for doc in source_guides():
             for link in re.findall(r"\]\(([^)]+)\)", doc.read_text(encoding="utf-8")):
