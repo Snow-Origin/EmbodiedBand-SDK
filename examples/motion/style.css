@@ -343,3 +343,34 @@ aside { display: flex; flex-direction: column; gap: clamp(30px, 7vh, 96px); padd
   .clock { font-size: 12px; gap: 5px }
   select { padding: 6px 3px }
 }
+#usb,#start { min-height: 34px; padding: 0 14px; background: #e6f4fc; color: #07151f; font-size: 14px; border-radius: 6px; font-weight: 600 }
+#usb.recording { background: #ffb295 }
+#offline,#quality { font-size: 13px; color: #a5b9c9 }
+#quality.warn { color: var(--orange) }
+#connect { color: #f6fbff; background: #10151c; border: 1px solid #394451; border-radius: 14px; max-width: min(500px,94vw); padding: 24px }
+#connect::backdrop { background: #04080ecc }
+#connect p { font-size: 15px; margin: 16px 0; color: #bcc9d5 }
+#connect code { display: block; color: var(--mint); overflow-wrap: anywhere }
+.portRow { display: flex; align-items: center; gap: 16px; margin-top: 18px; justify-content: end }
+#port { flex: 1; min-width: 0 }
+#choosePort label { display: block; font-size: 14px; margin-top: 14px }
+button:disabled,select:disabled { opacity: .52; cursor: default }
+#cards button:disabled { opacity: 1 }
+.metrics strong { font-size: clamp(15px,1.77vw,34px); overflow-wrap: anywhere }
+#cards .metrics strong { font-size: clamp(15px,1.68vw,34px) }
+@media(max-width:1100px) {
+  .labHeader { gap: 9px }
+  #quality { font-size: 11px }
+}
+@media(max-width:950px) {
+  .labHeader { flex-wrap: wrap; height: auto; padding: 10px 0; gap: 7px }
+  #quality { order: 5; width: 100% }
+  #usb,#offline { font-size: 12px; min-height: 30px; padding: 0 6px }
+}
+@media(max-width:500px) {
+  .labHeader .source { order: 4 }
+  .labHeader .spacer { display:none }
+  .labHeader h2 { margin-right: auto }
+  .labHeader #quality { width: auto; max-width: 100% }
+  .metrics strong,#cards .metrics strong { font-size: 13px }
+}

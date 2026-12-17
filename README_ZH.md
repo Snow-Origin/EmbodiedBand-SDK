@@ -76,6 +76,8 @@ python examples/python/01_replay.py
 
 https://github.com/user-attachments/assets/68df306d-b472-4968-b8f0-5586251f26e1
 
-**动作示例**和**指标对比**使用独立的合成肌电与角速度数据。运行 `python examples/python/07_motion.py --demo` 可生成包含三页演示的单文件 `motion.html`。[接入手环对比自己的动作](examples/python/README_ZH.md#动作对照)
+**USB 实时演示**。完成 [Python 环境安装](sdk/python/README_ZH.md)后，在 Windows 双击 [Live.cmd](examples/motion/Live.cmd)，或运行 `python examples/python/10_live_motion.py`。点击**连接手环**，选择手环串口。**动作示例**和**指标对比**共用实机数据，肌电基准为每通道 2000 Hz。[查看实机演示说明](examples/python/README_ZH.md#动作对照)
+
+运行 `python examples/python/07_motion.py --demo` 可生成单文件 `motion.html`。该文件可离线演示，动作和对比页面使用合成数据。
 
 [↑ 返回快速导航](#快速导航) · [电极与单位](docs/protocol/electrodes.md#简体中文) · [更新记录](CHANGELOG.md) · [下载与校验](docs/release.md)

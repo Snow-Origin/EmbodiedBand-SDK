@@ -15,7 +15,7 @@ const copy = {
     emg: '肌电 RMS', gyro: '角速度 RMS', units: 'RMS · 原始码值',
     session: '腕部信号回放', raw: '多通道肌电', activity: '通道强度', channel: '选择肌电通道', closeup: '局部波形', toggle: '点击图例切换对比动作',
     rotation: '阶段角速度模长', summary: '动作信号对比', heat: '肌电强度 · 100 ms', profile: '各通道肌电分布', align: '动作起点对齐',
-    method: '每阶段 2.5 秒，含 2,500 个肌电样本和 250 个 IMU 样本。肌电逐通道去均值，角速度取三轴模长。点击动作可回放，悬停热力图可查看窗口值。',
+    method: '每阶段 2.5 秒，含 5,000 个肌电样本和 500 个 IMU 样本。肌电逐通道去均值，角速度取三轴模长。点击动作可回放，悬停热力图可查看窗口值。',
     note: '点击波形或圆环选择通道，拖动时间轴定位', seek: '回放位置', play: '播放', pause: '暂停',
     reset: '从头播放', speed: '播放速度', full: '全屏', exit: '退出全屏', lang: 'Switch to English'
   },
@@ -34,16 +34,18 @@ const copy = {
     emg: 'EMG RMS', gyro: 'Gyro RMS', units: 'RMS · Raw counts',
     session: 'Wrist signals', raw: 'Multichannel EMG', activity: 'Channel activity', channel: 'Select channel', closeup: 'Detail', toggle: 'Toggle this movement',
     rotation: 'Gyro magnitude', summary: 'Movement comparison', heat: 'EMG activity · 100 ms', profile: 'EMG by channel', align: 'Aligned by onset',
-    method: 'Each 2.5 s phase includes 2,500 EMG and 250 IMU samples. EMG is centered by channel. Gyro uses vector magnitude. Select a phase to replay or hover over the heatmap to inspect a window.',
+    method: 'Each 2.5 s phase includes 5,000 EMG and 500 IMU samples. EMG is centered by channel. Gyro uses vector magnitude. Select a phase to replay or hover over the heatmap to inspect a window.',
     note: 'Select a trace or sector to inspect a channel. Drag the timeline to seek.', seek: 'Playback position', play: 'Play', pause: 'Pause',
     reset: 'Restart playback', speed: 'Playback speed', full: 'Full screen', exit: 'Exit full screen', lang: '切换为中文'
   }
 };
 const $ = selector => document.querySelector(selector);
+for(const locale of ['zh','en']) Object.assign(copy[locale], usbCopy[locale]);
 const force = forcePlayer($('#force'));
 const hand = handRenderer($('#hand'));
 const seek = $('#seek');
-const total = demo.gyro.length * 10;
+const samples = motionSamples(demo);
+const total = 10000;
 const phaseMs = total / demo.phases.length;
 const reduced = matchMedia('(prefers-reduced-motion: reduce)').matches;
 let language = document.documentElement.lang === 'en' ? 'en' : 'zh';
@@ -65,22 +67,42 @@ function label(id, text) {
 function timestamp(ms) {
   return (ms/1000).toFixed(2).padStart(5,'0') + ' s';
 }
-const lab = signalLab(demo, i => buttons[i].click(), ms => { playback(false); jump(ms); });
+const lab = signalLab(samples, i => buttons[i].click(), ms => {
+  if (!samples.running) { playback(false); jump(ms); }
+});
+const usb = usbPlayer(samples, ms => {
+  playback(false);
+  active=-1;
+  position=ms;
+  lab.update(ms);
+  render();
+});
+function metric(value) {
+  if(value==null) return '—';
+  return value.toFixed(value>=1000?1:3);
+}
 function render() {
   const i = Math.min(3, Math.floor(position/phaseMs));
   const text = copy[language];
   if (i !== active) {
     active = i;
     $('#pose').textContent = text.poses[i];
-    $('#caption').textContent = text.captions[i];
-    $('#emg').textContent = demo.phases[i].emg_rms.toFixed(3);
-    $('#gyro').textContent = demo.phases[i].gyro_rms.toFixed(3);
+    $('#caption').textContent = (samples.device?text.cues:text.captions)[i];
+    $('#emg').textContent = metric(samples.phases[i].emg_rms);
+    $('#gyro').textContent = metric(samples.phases[i].gyro_rms);
     buttons.forEach((button, j) => button.setAttribute('aria-pressed', j===i));
   }
+  buttons.forEach((button,j)=>{ button.disabled=!!samples.running || !samples.phases[j].samples.emg; });
+  seek.max=samples.duration;
   seek.value = position;
   seek.setAttribute('aria-valuetext', text.poses[i] + ' ' + timestamp(position));
   $('#cursor').style.left = (position/total*100)+'%';
   $('#now').textContent = timestamp(position);
+  $('#duration').textContent = timestamp(samples.running?total:samples.duration);
+  if(samples.running && samples.device && position>0) {
+    $('#pose').textContent = text.poses[i]+' · '+((phaseMs*(i+1)-position)/1000).toFixed(1)+' s';
+    $('.note').textContent = text.info;
+  } else $('.note').textContent = text.note;
   if (!$('#scene').hidden && !$('#motion').hidden) {
     hand.draw(position/phaseMs);
     lab.animate(position);
@@ -88,7 +110,7 @@ function render() {
 }
 function tick(now) {
   if (previous && now-previous >= 1000/36) {
-    position = (position + (now-previous)*Number($('#speed').value)) % total;
+    position = (position + (now-previous)*Number($('#speed').value)) % samples.duration;
     previous = now;
     render();
   } else if (!previous) previous = now;
@@ -104,7 +126,7 @@ function playback(run) {
 }
 function jump(ms) {
   previous = 0;
-  position = Math.min(total, Math.max(ms, 0));
+  position = Math.min(samples.duration-.01, Math.max(ms, 0));
   render();
 }
 function resize() {
@@ -123,7 +145,7 @@ function showReport(report) {
   $('#compare').setAttribute('aria-pressed', report);
   $('#replay').setAttribute('aria-pressed', !report);
   $('.controls').hidden = report;
-  $('#labName').textContent = report ? copy[language].summary : copy[language].session;
+  usb.status();
   if (report) playback(false);
   resize();
 }
@@ -141,7 +163,7 @@ function translate() {
   active = -1;
   fullscreenLabel();
   lab.translate(text);
-  $('#labName').textContent = $('#report').hidden ? text.session : text.summary;
+  usb.translate(text);
   force.translate(text);
   playback(playing);
   resize();
@@ -153,7 +175,7 @@ $('#duration').textContent = timestamp(total);
 $('#play').onclick = () => { showReport(false); playback(!playing); };
 $('#reset').onclick = () => { showReport(false); jump(0); playback(true); };
 $('#compare').onclick = () => showReport(true);
-$('#replay').onclick = () => { showReport(false); playback(!reduced); };
+$('#replay').onclick = () => { showReport(false); playback(!reduced && !samples.running && !samples.device); };
 $('#showcase').onclick = () => {
   if (!$('#force').hidden) return;
   playback(false);
@@ -175,6 +197,7 @@ document.onkeydown = event => {
   if (event.target.matches('button') && event.code === 'Space') return;
   if (event.target.matches('input') && event.code !== 'Space') return;
   if (!$('#force').hidden) return force.keydown(event);
+  if (samples.running || $('#connect').open) return;
   if (!$('#report').hidden) return;
   if (event.code === 'Space') { event.preventDefault(); $('#play').click(); }
   if (event.key === 'ArrowLeft' || event.key === 'ArrowRight') {
@@ -184,6 +207,7 @@ document.onkeydown = event => {
   }
 };
 translate();
-if (!reduced) force.play();
+if (usb.enabled) showReport(false);
+else if (!reduced) force.play();
 const observer = new ResizeObserver(resize);
 for (const canvas of document.querySelectorAll('#motion canvas')) observer.observe(canvas.parentElement);

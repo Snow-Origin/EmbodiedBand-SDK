@@ -67,12 +67,23 @@
 <main id="motion" hidden>
   <div class="labHeader">
     <h2 id="labName"></h2>
-    <span class="source"><i></i><span data-text="synthetic"></span></span>
-    <span class="spec">XJ002 &nbsp; / &nbsp; V1.68</span>
+    <span class="source"><i></i><span id="source"></span></span>
+    <span id="quality" role="status"></span>
     <div class="spacer"></div>
-    <span class="spec" data-text="units"></span>
+    <button id="offline" data-text="synthetic" hidden></button>
+    <button id="usb"></button>
     <select id="channel"></select>
   </div>
+  <dialog id="connect">
+    <h2 data-text="usb"></h2>
+    <p data-text="guide"></p>
+    <div id="launch" hidden><p data-text="launch"></p><code>python examples/python/10_live_motion.py</code></div>
+    <div id="choosePort">
+      <div class="portRow"><select id="port" aria-label="USB"></select><button id="scan" data-text="scan"></button></div>
+      <label><input type="checkbox" id="continuous" checked> <span data-text="continuous"></span></label>
+    </div>
+    <div class="portRow"><button data-text="close" id="close"></button><button id="start" data-text="start"></button></div>
+  </dialog>
   <section id="scene">
     <article class="posePanel">
       <div class="title"><span id="pose"></span><small data-text="illustration"></small></div>
@@ -84,7 +95,7 @@
       </div>
     </article>
     <article class="strip">
-      <div class="title"><span data-text="raw"></span><small>16 CH &nbsp; / &nbsp; 1 kHz</small></div>
+      <div class="title"><span data-text="raw"></span><small id="emgRate"></small></div>
       <div class="chart"><canvas id="raw"></canvas></div>
     </article>
     <article class="wheel">
@@ -92,11 +103,11 @@
       <div class="chart"><canvas id="ring"></canvas></div>
     </article>
     <article class="detail">
-      <div class="title"><span id="traceName"></span><small>100 ms &nbsp; / &nbsp; 1 kHz</small></div>
+      <div class="title"><span id="traceName"></span><small>100 ms</small></div>
       <div class="chart"><canvas id="trace"></canvas></div>
     </article>
     <article class="rotation">
-      <div class="title"><span data-text="rotation"></span><small>GYRO &nbsp; / &nbsp; 100 Hz</small></div>
+      <div class="title"><span data-text="rotation"></span><small id="imuRate"></small></div>
       <div class="chart"><canvas id="rotation"></canvas></div>
     </article>
     <article class="timeline">
@@ -143,7 +154,9 @@
 <script src="synthetic.js"></script>
 <script src="hand.js"></script>
 <script src="force.js"></script>
+<script src="samples.js"></script>
 <script src="signals.js"></script>
+<script src="live.js"></script>
 <script src="player.js"></script>
 </body>
 </html>

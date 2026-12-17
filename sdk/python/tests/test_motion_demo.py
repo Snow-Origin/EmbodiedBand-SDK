@@ -21,13 +21,14 @@ class MotionDemo(unittest.TestCase):
         demo = json.loads(fixture.split("const demo = ")[1].rstrip(";\n"))
         rows = [b64decode(row) for row in demo["emg"]]
         self.assertEqual(len(rows), 16)
-        self.assertEqual({len(row) for row in rows}, {10000})
-        self.assertEqual(len(demo["gyro"]), 1000)
+        self.assertEqual((demo["emgHz"], demo["imuHz"]), (2000, 200))
+        self.assertEqual({len(row) for row in rows}, {20000})
+        self.assertEqual(len(demo["gyro"]), 2000)
         for i, phase in enumerate(demo["phases"]):
-            variances = [pvariance(row[i*2500:(i+1)*2500]) for row in rows]
-            gyro = demo["gyro"][i*250:(i+1)*250]
+            variances = [pvariance(row[i*5000:(i+1)*5000]) for row in rows]
+            gyro = demo["gyro"][i*500:(i+1)*500]
             self.assertEqual(round(sqrt(sum(variances)/16), 3), phase["emg_rms"])
-            self.assertEqual(round(sqrt(sum(v*v for v in gyro)/250), 3), phase["gyro_rms"])
+            self.assertEqual(round(sqrt(sum(v*v for v in gyro)/len(gyro)), 3), phase["gyro_rms"])
         for lang, locale in (("zh", "zh-CN"), ("en", "en")):
             with self.subTest(lang=lang), TemporaryDirectory() as folder:
                 out = Path(folder)

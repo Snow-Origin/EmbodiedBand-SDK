@@ -76,6 +76,8 @@ After extracting the SDK, open [examples/motion/index.html](examples/motion/inde
 
 https://github.com/user-attachments/assets/d288c141-b7b4-4be7-90e6-34096e42c120
 
-**Motion demo** and **Compare** use separate synthetic EMG and gyroscope data. All three views work offline. Run `python examples/python/07_motion.py --demo --lang en` to create a portable `motion.html`. [Compare your own movements with a band](examples/python/README.md#motion-comparison)
+**Live USB.** After [Python setup](sdk/python/README.md), run `python examples/python/10_live_motion.py --lang en` or launch [Live.cmd](examples/motion/Live.cmd) on Windows. Choose **Connect USB** and select the band port. **Motion demo** and **Compare** share the live stream. The EMG reference is 2000 Hz per channel. [Live demo guide](examples/python/README.md#motion-comparison)
+
+For offline presentations, run `python examples/python/07_motion.py --demo --lang en` to create a portable `motion.html`. The offline motion and comparison views use synthetic data.
 
 [↑ Quick navigation](#quick-navigation) · [Electrodes and units](docs/protocol/electrodes.md) · [Changelog](CHANGELOG_EN.md) · [Downloads and verification](docs/release_EN.md)
