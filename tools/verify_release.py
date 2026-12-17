@@ -102,7 +102,7 @@ def verify(path, tag, commit):
                     and "[English](#" in sections[1], "Missing bilingual navigation: " + name)
             for page in sections:
                 if name in ("README.md", "sdk/README.md", "sdk/c/README.md"):
-                    require(version in page, "Wrong guide version: " + folder + name)
+                    require(version in page, "Wrong guide version: " + name)
                 if name == "README.md":
                     require(all(f"<!-- {key} -->" not in page for key in EDITIONS),
                             "Unprocessed edition marker: " + name)
