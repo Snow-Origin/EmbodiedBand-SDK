@@ -1,4 +1,4 @@
-"""Linux PTY emulates a single XJ002. Never opens a physical serial port."""
+"""A POSIX PTY emulates a single XJ002. Never opens a physical serial port."""
 import os
 import pty
 import select
@@ -31,8 +31,11 @@ class UsbTest(unittest.TestCase):
         next_sample = None
         buffer = bytearray()
         deadline = time.monotonic() + seconds + 4
-        while proc.poll() is None and time.monotonic() < deadline:
-            if next_sample and time.monotonic() >= next_sample:
+        while time.monotonic() < deadline:
+            # The child can exit before the master consumes its final release.
+            # Keep the slave open and drain queued bytes before checking the trace.
+            exited = proc.poll() is not None
+            if not exited and next_sample and time.monotonic() >= next_sample:
                 seq += 1
                 emg = emg[:2] + struct.pack("<HI", seq, seq*1000) + emg[8:]
                 imu = bytearray(imu)
@@ -41,6 +44,8 @@ class UsbTest(unittest.TestCase):
                 os.write(master, uplink(1, emg) + (b"" if stall else uplink(2, imu)))
                 next_sample += 1
             if not select.select([master], [], [], .05)[0]:
+                if exited:
+                    break
                 continue
             buffer.extend(os.read(master, 4096))
             while len(buffer) >= 14:
@@ -78,6 +83,7 @@ class UsbTest(unittest.TestCase):
                 else:
                     self.assertEqual((stream, data), (7, b"\1\2"))
         out, err = proc.communicate(timeout=1)
+        self.assertFalse(buffer, "Truncated USB command")
         self.assertNotIn(SN, out + err)
         if stall:
             self.assertNotEqual(proc.returncode, 0)
