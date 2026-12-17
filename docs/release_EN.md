@@ -12,8 +12,8 @@ Choose the instructions that match your ZIP. Extract the whole archive before ru
 
 | Download | How to install the Python SDK |
 | --- | --- |
-| `EmbodiedBand-SDK-0.4.10.zip` | Band edition. Install the wheel below and pySerial. |
-| `EmbodiedBand-Ego-SDK-0.4.10.zip` | Combined edition. Includes the band SDK. See `ego/README.md` inside this edition for camera dependencies. |
+| `EmbodiedBand-SDK-0.4.11.zip` | Band edition. Install the wheel below and pySerial. |
+| `EmbodiedBand-Ego-SDK-0.4.11.zip` | Combined edition. Includes the band SDK. See `ego/README.md` inside this edition for camera dependencies. |
 | [ZK source ZIP](https://github.com/Snow-Origin/EmbodiedBand-SDK/archive/refs/heads/ZK.zip) | Run `python -m pip install ./sdk/python`. Source archives contain no prebuilt wheel. |
 
 The ZK branch can change. Record the commit and firmware for reproducible results. [SDK index](../sdk/README.md) · [Viewer quick start](quick-start_EN.md)
@@ -21,7 +21,7 @@ The ZK branch can change. Record the commit and firmware for reproducible result
 ### Install the wheel from the packaged SDK
 
 ```powershell
-python -m pip install ./sdk/python/dist/embodiedband-0.4.10-py3-none-any.whl
+python -m pip install ./sdk/python/dist/embodiedband-0.4.11-py3-none-any.whl
 python examples/python/01_replay.py
 ```
 
@@ -42,8 +42,8 @@ Use Python 3.12 in a clean checkout with Git. Choose an unused output directory.
 ```powershell
 py -3.12 -m pip install ./sdk/python
 py -3.12 -m unittest discover -s sdk/python/tests
-py -3.12 tools/build_release.py --tag v0.4.10 --out dist/0.4.10
-py -3.12 tools/verify_release.py dist/0.4.10 --tag v0.4.10 --commit (git rev-parse HEAD)
+py -3.12 tools/build_release.py --tag v0.4.11 --out dist/0.4.11
+py -3.12 tools/verify_release.py dist/0.4.11 --tag v0.4.11 --commit (git rev-parse HEAD)
 ```
 
 Before publication, check licensing, test a clean installation and document hardware results. Keep unverified items marked `pending`.
@@ -58,3 +58,20 @@ Before publication, check licensing, test a clean installation and document hard
 | Firmware | Authorized device type, package version and digest, write status, separate band and dongle readbacks |
 
 Remove identifiers, personal recordings and raw session reports before public distribution.
+
+## Wristband hardware acceptance
+
+Keep one record per OS. Identify the band, close other clients and record the factory state before the first boot. Never erase settings for a test. Record actual results, operator, date and a private evidence path.
+
+| Check | Procedure | Result |
+| --- | --- | --- |
+| Environment | Record OS, compiler, Python, SDK, hardware and firmware versions | Pending |
+| Initial state | Cold boot a factory-configured band. Check USB, yellow waiting and green transmission | Pending |
+| USB | Record 30 seconds using example 03 with `--port`. Check both CSVs, quality.json and reconnection | Pending |
+| BLE | Double-click to blue. Record by BLE address for 30 seconds. Check counts and reconnection. Limit macOS checks to supported interfaces | Pending |
+| Wi-Fi | Double-click to white. Check network and lease. Record 30 seconds by STA address, check gaps and reconnect | Pending |
+| Cold start | Cycle back to USB. Switch once more and power-cycle. Check restoration of the saved mode | Pending |
+| Optional 0B | Test pairing, busy rejection, wired and provisioned Wi-Fi switches and rediscovery. Verify no write on older firmware | Pending |
+| Dual Wi-Fi | Run examples 06 and 08. Check four-stream overlap, gaps and coverage. Compare shared events at start and end, recording the duration | Pending |
+
+[Examples](../examples/python/README.md) · [LED and button](sop/buttons-leds_EN.md) · [Chinese PDF](EmbodiedBand-Guide-ZH.pdf)

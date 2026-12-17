@@ -12,8 +12,8 @@
 
 | 下载内容 | Python SDK 安装方式 |
 | --- | --- |
-| `EmbodiedBand-SDK-0.4.10.zip` | 手环版。安装下方 wheel 和 pySerial。 |
-| `EmbodiedBand-Ego-SDK-0.4.10.zip` | 联合版。包含完整手环版，另按包内 `ego/README_ZH.md` 安装相机依赖。 |
+| `EmbodiedBand-SDK-0.4.11.zip` | 手环版。安装下方 wheel 和 pySerial。 |
+| `EmbodiedBand-Ego-SDK-0.4.11.zip` | 联合版。包含完整手环版，另按包内 `ego/README_ZH.md` 安装相机依赖。 |
 | [ZK 分支源码 ZIP](https://github.com/Snow-Origin/EmbodiedBand-SDK/archive/refs/heads/ZK.zip) | 运行 `python -m pip install ./sdk/python`。分支源码不含预构建的 wheel。 |
 
 ZK 分支会随提交变化。需要复现实验时请记录提交号和固件版本。[SDK 总览](../sdk/README_ZH.md) · [Viewer 快速开始](quick-start.md)
@@ -21,7 +21,7 @@ ZK 分支会随提交变化。需要复现实验时请记录提交号和固件�
 ### 从完整包安装 wheel
 
 ```powershell
-python -m pip install ./sdk/python/dist/embodiedband-0.4.10-py3-none-any.whl
+python -m pip install ./sdk/python/dist/embodiedband-0.4.11-py3-none-any.whl
 python examples/python/01_replay.py
 ```
 
@@ -42,8 +42,8 @@ C/C++、Python 和 ROS 2 使用同一个 SDK 版本号。从 0.4.5 开始，每�
 ```powershell
 py -3.12 -m pip install ./sdk/python
 py -3.12 -m unittest discover -s sdk/python/tests
-py -3.12 tools/build_release.py --tag v0.4.10 --out dist/0.4.10
-py -3.12 tools/verify_release.py dist/0.4.10 --tag v0.4.10 --commit (git rev-parse HEAD)
+py -3.12 tools/build_release.py --tag v0.4.11 --out dist/0.4.11
+py -3.12 tools/verify_release.py dist/0.4.11 --tag v0.4.11 --commit (git rev-parse HEAD)
 ```
 
 公开前需核对授权、重新安装验证并记录硬件结果。未验项目保留 `pending`。
@@ -58,3 +58,20 @@ py -3.12 tools/verify_release.py dist/0.4.10 --tag v0.4.10 --commit (git rev-par
 | 固件烧录 | 经授权的设备类型、包版本与摘要、写入结果、重启回读、腕带与接收器分开记录 |
 
 不要把真实设备地址、个人采集数据或原始会话报告直接附到公开发布页。
+
+## 手环版实机验收单
+
+每个系统单独留存一份，使用同一只已核对身份的手环。首次冷启动前记录工厂设置，使用普通用户权限测试，先断开其他采集工具。不要为测试清除设备配置。每项填写实测结果、日期、测试人和本地证据路径，未验证保留「待测」。
+
+| 检查 | 操作与记录 | 结果 |
+| --- | --- | --- |
+| 环境 | 系统与版本、编译器、Python 版本、SDK 版本、腕带硬件和固件版本 | 待测 |
+| 初始模式 | 使用出厂状态手环冷启动，核对 USB、黄色等待、首次连接和传输绿灯 | 待测 |
+| USB | 示例 03 用 `--port` 录制 30 秒，检查两个 CSV、quality.json、断线重连 | 待测 |
+| BLE | 双击到蓝色，按 BLE 地址录制 30 秒，核对计数和断线恢复。macOS 仅验证支持的接口 | 待测 |
+| Wi-Fi | 双击到白色，核对入网和租约，使用 STA 地址录制 30 秒，检查缺口与重连 | 待测 |
+| 冷启动 | 再次双击回有线。切到其他模式后断电重开，确认恢复保存模式 | 待测 |
+| 0B 可选扩展 | 有能力的版本验证配对、忙态拒绝、切换到有线和已配网 Wi-Fi、重启后重新识别。旧版核对无写入退出 | 待测 |
+| 双 Wi-Fi | 示例 06、08 检查四路共同时间区间、缺口和匹配率。用共同事件对照首尾偏差并记录时长 | 待测 |
+
+[示例和命令](../examples/python/README_ZH.md) · [灯效与按键](sop/buttons-leds.md) · [手环使用手册](EmbodiedBand-Guide-ZH.pdf)

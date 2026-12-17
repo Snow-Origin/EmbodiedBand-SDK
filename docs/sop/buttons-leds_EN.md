@@ -1,5 +1,7 @@
 # Button, LEDs and vibration
 
+> Fast flashes describe earlier firmware. The new design uses a two-second breathing cycle while waiting, yellow for USB, blue for BLE and white for Wi-Fi. Streaming stays green. A double-click changes this power session only. Cold starts restore the saved mode. Hardware verification is pending.
+
 **English** · [简体中文](buttons-leds.md)
 
 [Quick start](../quick-start_EN.md) · [Connections](connection_EN.md) · [Charging](charging_EN.md)

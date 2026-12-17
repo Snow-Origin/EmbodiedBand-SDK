@@ -1,5 +1,7 @@
 # 选择连接方式
 
+> 本页快闪描述对应原有固件。配套新版固件设计为等待时约 2 秒呼吸一次，USB 黄、BLE 蓝、Wi-Fi 白，传输时绿灯常亮。双击切换只在本次通电期间有效，冷启动恢复已保存模式。新灯效待实机确认。
+
 [English](connection_EN.md) · **简体中文**
 
 [快速开始](../quick-start.md) · [按键速查](buttons-leds.md) · [可选链路协议](../protocol/README_ZH.md)

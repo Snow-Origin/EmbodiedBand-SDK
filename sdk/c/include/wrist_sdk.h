@@ -10,7 +10,7 @@
 #ifdef __cplusplus
 extern "C" {
 #endif
-#define WRIST_SDK_VERSION "0.4.10"
+#define WRIST_SDK_VERSION "0.4.11"
 #define WRIST_MAX_EMG 64
 #define WRIST_MAX_IMU 24
 /** @brief 函数返回码。数据包有错时不输出样本。 */
@@ -193,6 +193,12 @@ int wrist_receive(wrist_context *ctx, unsigned stream, const uint8_t *payload,
  */
 int wrist_usb_feed(wrist_context *ctx, const uint8_t *bytes, size_t length,
                    int64_t host_us, uint64_t monotonic_us);
+/** @brief Encode the optional authenticated BLE 0B write, without sending it.
+ * @param mode 0 = configured Wi-Fi, 2 = stay in BLE, 3 = USB.
+ * @return Two bytes on success, zero on invalid target or insufficient capacity.
+ */
+size_t wrist_ble_mode_request(uint8_t *out, size_t capacity, unsigned mode);
+
 /** @brief 拼接蓝牙F2/F3分片，通过CRC校验后解码。
  * @param ctx 这只腕带的设备状态；断线或连接编号epoch改变后要重置。
  * @param stream 1=肌电，2=IMU，3=时间同步。

@@ -6,11 +6,11 @@
 
 ![Five transports in Viewer, Python and ROS 2](assets/en/paths.svg)
 
-SDK **0.4.10** follows the communication protocol of XJ002 **V1.68** firmware **0.3.7**. This is the reference firmware. The minimum compatible build has yet to be determined. See the [matrix](compatibility.json) and [release process](release_EN.md).
+SDK **0.4.11** follows the communication protocol of XJ002 **V1.68** firmware **0.3.7**. This is the reference firmware. The minimum compatible build has yet to be determined. See the [matrix](compatibility.json) and [release process](release_EN.md).
 
 | Configuration | Scope | Evidence |
 | --- | --- | --- |
-| [C / C++ SDK](../sdk/c/README.md) · 0.4.10 | C99, C++11 caller, Linux USB and replay | Linux static/shared builds and simulated USB. Cortex-M4 compile only. Live devices pending |
+| [C / C++ SDK](../sdk/c/README.md) · 0.4.11 | C99, C++11 caller, Windows / macOS / Linux USB and replay | Desktop builds, Windows MinGW GCC, macOS and Linux pseudo-terminal tested. Cortex-M4 compile only. Live devices pending |
 | C SDK · radio | Linux UDP example, BLE notification decoder and gateway USB parsing | Manage connections and reordering in the application. Live verification pending |
 | [ROS 2 Jazzy](../ros2/README.md) · Ubuntu 24.04 | Five topics, five transports and replay | Offline CI. Live throughput pending |
 | Windows, Python 3.12, pySerial 3.5 | Installation, replay, CSV, simulated serial | Offline tests |
@@ -27,3 +27,5 @@ SDK **0.4.10** follows the communication protocol of XJ002 **V1.68** firmware **
 Hardware, SDK and each firmware have separate version numbers. Some builds such as 0.3.6 may start in BLE. Saved settings can also change the boot mode. Check the actual LED pattern.
 
 This SDK release makes no hardware claims about sample rate, clock accuracy, battery life or electrode mapping. Record versions, startup mode, capture duration, gaps and reconnect behavior when qualifying a new combination.
+
+BLE mode requests need optional 0B and authenticated pairing. Windows and Linux use BLE addresses. macOS CoreBluetooth identifiers are outside this BLE example. Live tests are pending.

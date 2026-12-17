@@ -2,6 +2,11 @@
 
 [English](CHANGELOG_EN.md) · **简体中文**
 
+## 0.4.11 · 手环开发手册与桌面采集
+
+- 增加中文 PDF、双 Wi-Fi 时间对齐报告和可选 BLE 切换工具。切换需支持 0B 的配套固件。
+- C 有线示例扩展到 Windows、macOS，增加 macOS 与 Windows GCC 持续集成。实机验收待完成。
+
 ## 0.4.10 · 手环版与手环 + Ego 版
 
 - 两套独立 ZIP 共用手环接口和部署 Skill。联合版增加单只 USB 腕带与 UVC 相机的 Python 录制、逐帧索引和合成示例。实机对齐精度待测。

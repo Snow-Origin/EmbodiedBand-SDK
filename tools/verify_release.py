@@ -62,6 +62,9 @@ def verify(path, tag, commit):
         else:
             require(not extra, "Ego components in the band SDK")
         bundle.getinfo(f"{root}/.agents/skills/embodiedband-sdk/SKILL.md")
+        require(read("docs/EmbodiedBand-Guide-ZH.pdf").startswith(b"%PDF-"), "Missing wristband PDF")
+        for script in ("08_wifi_align.py", "09_ble_mode.py"):
+            bundle.getinfo(f"{root}/examples/python/{script}")
         ros = matrix["ros2"]
         require(matrix["transport"] == ros["transport"] == "usb" and
                 matrix["python_transports"] == ros["transports"] ==

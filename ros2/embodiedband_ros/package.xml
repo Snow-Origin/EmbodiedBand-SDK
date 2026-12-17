@@ -1,7 +1,7 @@
 <?xml version="1.0"?>
 <package format="3">
   <name>embodiedband_ros</name>
-  <version>0.4.10</version>
+  <version>0.4.11</version>
   <description>XJ002 V1.68 USB, wireless and replay bridge with timestamped EMG and IMU blocks</description>
   <maintainer email="276459508+zhangkai-ssr@users.noreply.github.com">Snow Origin SDK</maintainer>
   <license>NOASSERTION</license>

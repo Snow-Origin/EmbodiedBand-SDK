@@ -4,11 +4,11 @@
 
 The XJ002 V1.68 wristband records **16 channels of surface EMG and nine axes of motion data**. Use the Viewer to inspect signals and save CSV files, or stream data to an application or robot with Python, C/C++ or ROS 2.
 
-<!-- band -->**Band edition 0.4.10** · Record one or two wristbands without camera dependencies.
+<!-- band -->**Band edition 0.4.11** · Record one or two wristbands without camera dependencies.
 
-<!-- ego -->**Band + Ego edition 0.4.10** · [Record a USB band with a first-person UVC camera](ego/README.md) or try the synthetic demo.
+<!-- ego -->**Band + Ego edition 0.4.11** · [Record a USB band with a first-person UVC camera](ego/README.md) or try the synthetic demo.
 
-[Published ZIPs](https://github.com/Snow-Origin/EmbodiedBand-SDK/releases) · [Compatibility](docs/compatibility_EN.md)
+[Wristband guide · PDF in Chinese](docs/EmbodiedBand-Guide-ZH.pdf) · [Published ZIPs](https://github.com/Snow-Origin/EmbodiedBand-SDK/releases) · [Compatibility](docs/compatibility_EN.md)
 
 <p align="center">
   <img src="docs/assets/snow-origin-on-black.svg" width="100%" alt="雪梦未来 · Snow Origin">
@@ -67,4 +67,4 @@ Run `python examples/python/07_motion.py --demo --lang en` and open `motion.svg`
 
 These synthetic signals use separate scales. With a band, follow four prompts to compare your own movements. [See the motion example](examples/python/README.md#motion-comparison)
 
-[Seven Python examples](examples/python/README.md) · [Electrodes and units](docs/protocol/electrodes_EN.md) · [Protocols](docs/protocol/README.md) · [Changelog](CHANGELOG_EN.md) · [Downloads and verification](docs/release_EN.md)
+[Nine Python examples](examples/python/README.md) · [Electrodes and units](docs/protocol/electrodes_EN.md) · [Protocols](docs/protocol/README.md) · [Changelog](CHANGELOG_EN.md) · [Downloads and verification](docs/release_EN.md)

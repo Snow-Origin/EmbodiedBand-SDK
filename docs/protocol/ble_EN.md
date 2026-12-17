@@ -49,3 +49,11 @@ Flag bits 0/1 mean EMG/IMU subscribed, 2/3 ready, 4 enables 20-sample F3 IMU and
 2. F2 total is 10–904 B. The compact body carries the first sequence at offset 2. CRC32 covers that body, equivalent to [USB R6F2](usb_EN.md) without the four-byte magic or four-byte CRC trailer. Use compact=1 in `wrist_decode_emg`.
 3. A 20-sample IMU group up to 244 B starts directly with `BB`. For 245–761 B use F3 indices 0–3 and CRC32 over the whole IMU packet. Match its sequence at offset 3. INFO 10 supports v10/8/6 and INFO 11 supports v11/9/7. Check inner CRCs too.
 4. Route control replies first. After IMU subscription, write one byte `01`. Reply `01 CB` means RSSI −53 dBm. See shared controls for other replies. Feed data to [wrist_ble_feed](../../sdk/c/src/session.c) using 1/2/3 for EMG/IMU/SYNC. There is no application NACK.
+
+## Optional 0B temporary mode
+
+Check for `6a16000b-47d8-4a10-92e5-b386aa160006` on the XJ002 service. This extension is under firmware integration. Stop streaming and OTA. It requires a provisioned band, authenticated encryption and a 16-byte key. During pairing, count six groups of blue pulses after the red indicator. Ten pulses mean zero. Keep the passkey private.
+
+Write two bytes `01 mode` with response. Use hex `00` for previously configured Wi-Fi, `02` to remain in BLE or `03` for USB. C applications can construct the payload with `wrist_ble_mode_request`. The platform owns pairing and GATT. Unsupported targets and busy requests are rejected. Accepted changes attempt a restart after about 400 ms. Low battery or new subscriptions can cancel the switch. Verify identity on the destination link. The selection lasts for this power session only. Start from BLE. If 0B is absent, use the button or USB. Never send mode bytes to 07.
+
+[Python example](../../examples/python/README.md)

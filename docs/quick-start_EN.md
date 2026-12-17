@@ -20,6 +20,8 @@ py -3.12 tools/viewer/EMGIMUViewer.py --lang en
 
 The first two commands install and test the Viewer. Installation requires internet access. You can skip the SDK. For later sessions, double-click [the English launcher](../tools/viewer/EMGIMUViewer_EN.cmd). Without a band, see the [Viewer screenshots](../tools/viewer/README.md#preview) or [offline examples](../README.md#replay-data-without-a-band). Only use the [firmware guide](sop/firmware_EN.md) if you need an update.
 
+> New firmware may breathe in the same mode colors in place of rapid flashes. Confirm the mode by connecting.
+
 ## 2. Connect and power on
 
 ![Connect the band directly to the computer and hold the button for about one second](assets/en/usb-start.svg)

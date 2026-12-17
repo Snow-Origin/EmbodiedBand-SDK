@@ -88,3 +88,25 @@ python examples/python/02_stream.py --transport esp_now --port COM7 --address 02
 示例 07 依次提示静止、轻握、放松、缓慢转腕。实机默认每阶段 3 秒，可用 `--phase-seconds 5` 调整。打开终端输出目录中的 `motion.svg` 看图，`motion.json` 保留各阶段样本数和指标。实机还保存两份原始 CSV。
 
 肌电按每通道去均值后计算 RMS，再对 16 路 RMS 求平方平均并开方。角速度取三轴向量模长的 RMS。两图独立缩放，均为设备码值。只在同一设置、同一信号内比较。阶段按主机收到采样块时的提示时间划分，未校正动作反应或传输延迟，不能当作自动手势识别结果。
+
+## 08 · 双 Wi-Fi 时间对齐
+
+第一行可单独离线运行。实录时让左右两只腕带和电脑加入同一局域网，退出 Viewer，再运行后两行。所有输出均使用新目录。
+
+```shell
+python examples/python/08_wifi_align.py --demo --out recordings/demo-align
+python examples/python/06_dual.py --transport wifi --seconds 30 --out recordings/pair01
+python examples/python/08_wifi_align.py --session recordings/pair01 --out recordings/align01
+```
+
+打开 `timeline.svg` 看四路对时覆盖，灰色表示没有映射，窄缺口请查看 CSV。`aligned.csv` 以有效左 EMG 采样时间为基准，关联另三路最近样本，行号从 0 开始且不计表头。差值为目标时间减基准时间，单位 µs。越界、跨无效段、跨标记缺口或超出 `--tolerance-us`（默认 5000）时留空。多个 EMG 点可关联同一个 IMU 点。`summary.json` 的覆盖率为四路匹配数除以全部左 EMG 点数，gaps 是缺口事件次数。匹配差值受采样间隔影响，物理同步精度和长期漂移需另用共同事件测量。
+
+## 09 · BLE 临时切换
+
+```shell
+python -m pip install "./sdk/python[ble]"
+python examples/python/05_devices.py --transport ble --full-id
+python examples/python/09_ble_mode.py --address 020000000002 --mode usb
+```
+
+示例地址为合成值。最后一行仅预览，不访问设备。先看[配对和能力要求](../../docs/protocol/ble.md)，确认选中正确的 BLE 地址、已停录且设备支持 0B，替换地址后加 `--apply` 才会写入。首次配对可另加 `--pair`。切换会重启并断开。旧固件请使用双击或 USB。

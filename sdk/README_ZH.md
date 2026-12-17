@@ -1,4 +1,4 @@
-# EmbodiedBand SDK · 0.4.10
+# EmbodiedBand SDK · 0.4.11
 
 [English](README.md) · **简体中文**
 
@@ -15,6 +15,6 @@
 ## 选择连接方式
 
 - [Python](python/README_ZH.md#五种实时连接) 和 [ROS 2](../ros2/README_ZH.md) 共用五种连接参数，默认 USB 直连。两只手环请选择[双 USB 或双普通 Wi-Fi UDP](../docs/sop/dual-recording.md)。
-- [C SDK](c/README_ZH.md) 提供 Linux USB 和 UDP 示例。使用 BLE 或接收器时，需要应用端管理连接。[查看各协议的实现范围](../docs/protocol/README_ZH.md)
+- [C SDK](c/README_ZH.md) 提供 Windows、macOS、Linux 的 USB 示例，以及 macOS 和 Linux 的 UDP 示例。使用 BLE 或接收器时，需要应用端管理连接。[查看各协议的实现范围](../docs/protocol/README_ZH.md)
 
 ![连接方式与 transport 参数](../docs/assets/paths.svg)

@@ -4,6 +4,11 @@
 
 ![Viewer live and firmware controls](docs/assets/en/viewer-guide.svg)
 
+## 0.4.11 · Wristband developer guide and desktop capture
+
+- Added the Chinese PDF, an offline dual Wi-Fi alignment report and an optional BLE mode request. Mode switching needs compatible firmware.
+- Added Windows and macOS C USB examples and macOS and MinGW CI. Physical validation remains pending.
+
 ## 0.4.10 · Band and Band + Ego editions
 
 - Two standalone archives share the wristband APIs and setup skill. The combined edition adds Python recording for one USB band and a UVC camera, frame indexing and a synthetic demo. Live timing accuracy is pending validation.

@@ -60,7 +60,7 @@ with Band.connect(transport="usb", port="COM5") as band:
 
 ![连接路径和 transport 参数](../../docs/assets/paths.svg)
 
-默认 USB 无需传 transport。只有电脑直连 BLE 需要额外安装 `python -m pip install "./sdk/python[ble]"`。使用发行包也可执行 `python -m pip install "./sdk/python/dist/embodiedband-0.4.10-py3-none-any.whl[ble]"`。
+默认 USB 无需传 transport。只有电脑直连 BLE 需要额外安装 `python -m pip install "./sdk/python[ble]"`。使用发行包也可执行 `python -m pip install "./sdk/python/dist/embodiedband-0.4.11-py3-none-any.whl[ble]"`。
 
 | transport | port | address |
 | --- | --- | --- |
@@ -133,3 +133,7 @@ print(report["complete"], report["synchronized"], report["overlap_us"])
 实时采集持续消费迭代器才能定时续租。把耗时计算移出读循环。连接建立后约 3 秒收不到所选流的有效数据会抛出 `TimeoutError`。串口失败捕获 `OSError`。重新接入时创建新会话。`band.rejected` 统计被拒绝的候选帧，`rec.gaps` 统计序号不连续事件，均非精确丢包数。
 
 从根目录运行 `python -m unittest discover -s sdk/python/tests -v`。测试使用合成数据和模拟串口，不向真实设备发送命令。
+
+## BLE 临时切换
+
+`await embodiedband.request_ble_mode(address, mode, pair=False)` 只适用于支持 0B 的 BLE 空闲设备。模式为 `usb`、`ble`、`wifi`。默认不主动发起配对。正常返回只表示收到写响应，实际模式须另行复查。[条件与回退](../../docs/protocol/ble.md) · [示例 09](../../examples/python/09_ble_mode.py)

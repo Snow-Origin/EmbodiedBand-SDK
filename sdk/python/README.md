@@ -60,7 +60,7 @@ with Band.connect(transport="usb", port="COM5") as band:
 
 ![Connection paths and transport values](../../docs/assets/en/paths.svg)
 
-Omit transport for USB. Only direct BLE needs `python -m pip install "./sdk/python[ble]"` or `python -m pip install "./sdk/python/dist/embodiedband-0.4.10-py3-none-any.whl[ble]"` from the release.
+Omit transport for USB. Only direct BLE needs `python -m pip install "./sdk/python[ble]"` or `python -m pip install "./sdk/python/dist/embodiedband-0.4.11-py3-none-any.whl[ble]"` from the release.
 
 | transport | port | address |
 | --- | --- | --- |
@@ -133,3 +133,7 @@ Import `open_pair` from `embodiedband` and use `with open_pair(*bands) as device
 Consume the iterator continuously to renew the session. Move expensive work off the read loop. Expect `TimeoutError` after about three seconds without valid selected data during capture. Handle serial failures with `OSError`. Start fresh after reconnecting. Rejected candidates and sequence gaps are event counts, not exact packet losses.
 
 Run `python -m unittest discover -s sdk/python/tests -v` from the repository root. These tests use simulated ports and synthetic samples.
+
+## Temporary BLE session mode
+
+`await embodiedband.request_ble_mode(address, mode, pair=False)` targets an idle BLE device with optional 0B. Select `usb`, `ble` or `wifi`. Explicit pairing is opt-in. A successful write requires separate verification on the target link. [Requirements](../../docs/protocol/ble_EN.md) · [Example 09](../../examples/python/09_ble_mode.py)

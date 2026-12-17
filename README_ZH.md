@@ -4,11 +4,11 @@
 
 雪梦未来 XJ002 V1.68 手环可采集 **16 通道表面肌电（EMG）和九轴运动数据（IMU）**。通过 Viewer 查看波形、录制 CSV，或用 Python、C/C++ 和 ROS 2 将数据接入应用或机器人。
 
-<!-- band -->**手环版 0.4.10** · 单手或双手采集，无需相机组件。
+<!-- band -->**手环版 0.4.11** · 单手或双手采集，无需相机组件。
 
-<!-- ego -->**手环 + Ego 版 0.4.10** · [USB 腕带和 UVC 第一视角相机联合录制](ego/README_ZH.md) · 可先运行合成示例。
+<!-- ego -->**手环 + Ego 版 0.4.11** · [USB 腕带和 UVC 第一视角相机联合录制](ego/README_ZH.md) · 可先运行合成示例。
 
-[查看已发布的 ZIP](https://github.com/Snow-Origin/EmbodiedBand-SDK/releases) · [兼容范围](docs/compatibility.md)
+[手环使用手册 · PDF](docs/EmbodiedBand-Guide-ZH.pdf) · [查看已发布的 ZIP](https://github.com/Snow-Origin/EmbodiedBand-SDK/releases) · [兼容范围](docs/compatibility.md)
 
 <p align="center">
   <img src="docs/assets/snow-origin-on-black.svg" width="100%" alt="雪梦未来 · Snow Origin">
@@ -67,4 +67,4 @@ python examples/python/01_replay.py
 
 图中为合成数据，两张图各自缩放。接入手环后，可以按提示完成四个动作，查看自己的结果。[查看动作示例](examples/python/README_ZH.md#动作对照)
 
-[七个 Python 示例](examples/python/README_ZH.md) · [电极与单位](docs/protocol/electrodes.md) · [通信协议](docs/protocol/README_ZH.md) · [更新记录](CHANGELOG.md) · [下载与校验](docs/release.md)
+[九个 Python 示例](examples/python/README_ZH.md) · [电极与单位](docs/protocol/electrodes.md) · [通信协议](docs/protocol/README_ZH.md) · [更新记录](CHANGELOG.md) · [下载与校验](docs/release.md)

@@ -242,6 +242,12 @@ static int hostile_tests(void) {
 }
 
 int main(void) {
+  uint8_t mode[2];
+  CHECK(wrist_ble_mode_request(mode, 2, 3) == 2 && mode[0] == 1 && mode[1] == 3);
+  CHECK(wrist_ble_mode_request(mode, 2, 0) == 2 && mode[1] == 0);
+  CHECK(wrist_ble_mode_request(mode, 2, 2) == 2 && mode[1] == 2);
+  CHECK(!wrist_ble_mode_request(mode, 1, 0) && !wrist_ble_mode_request(mode, 2, 1));
+  CHECK(!wrist_ble_mode_request(NULL, 2, 3) && !wrist_ble_mode_request(mode, 2, 256));
   CHECK(codec_tests() == 0);
   CHECK(framing_tests() == 0);
   CHECK(hostile_tests() == 0);

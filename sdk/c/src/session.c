@@ -334,3 +334,11 @@ int wrist_ble_info(const uint8_t *p, size_t len, int subscribed,
   *epoch = rd(p + 20, 4);
   return WRIST_OK;
 }
+
+size_t wrist_ble_mode_request(uint8_t *out, size_t capacity, unsigned mode) {
+  if (!out || capacity < 2 || (mode != 0 && mode != 2 && mode != 3))
+    return 0;
+  out[0] = 1;
+  out[1] = (uint8_t)mode;
+  return 2;
+}

@@ -29,6 +29,30 @@ def scan(timeout):
             for device in asyncio.run(_devices(timeout))]
 
 
+async def request_ble_mode(address, mode, *, pair=False):
+    """Request a temporary mode from an idle BLE band. Completion means ATT acceptance only."""
+    target = address_bytes(address)
+    modes = {"wifi": 0, "ble": 2, "usb": 3}
+    if mode not in modes:
+        raise ValueError("Select usb, ble or wifi")
+    devices = await _devices(5)
+    matches = [d for d in devices if address_bytes(d.address) == target]
+    if len(matches) != 1:
+        raise ConnectionError("Expected one advertising band at the specified BLE address")
+    async with _backend().BleakClient(matches[0], timeout=10) as client:
+        if client.services.get_characteristic(uuid(11)) is None:
+            raise NotImplementedError("Firmware has no temporary mode characteristic 0B")
+        ble_info(bytes(await asyncio.wait_for(client.read_gatt_char(uuid(4)), 4)))
+        if pair:
+            if await asyncio.wait_for(client.pair(), 60) is False:
+                raise ConnectionError("BLE pairing failed")
+        try:
+            await asyncio.wait_for(client.write_gatt_char(uuid(11), bytes([1, modes[mode]]),
+                                                          response=True), 10)
+        except Exception as exc:
+            raise ConnectionError("No confirmed reply. Check pairing and the device mode before retrying.") from exc
+
+
 class Ble(Radio):
     def open(self):
         self.ready = threading.Event()

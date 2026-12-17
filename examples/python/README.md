@@ -86,3 +86,25 @@ Look for CSV files under `left/` and `right/` in the same session. Check `sessio
 Example 07 prompts you to rest, grip gently, relax and rotate slowly. Each live phase lasts three seconds by default. Change this with `--phase-seconds 5`. Open `motion.svg` in the printed folder. `motion.json` stores counts and metrics. Live runs also save the two CSV files.
 
 EMG uses per-channel RMS after mean removal, then takes the root mean square across all 16 channels. The gyroscope metric is the RMS magnitude of the angular velocity vector. The plots have separate scales in raw counts. Compare like signals at the same settings. Phase assignment follows host arrival time without compensating for reaction or transfer delays. These are prompted movements, not automatic gesture classification.
+
+## 08 · Dual Wi-Fi alignment
+
+Run the first line alone for a synthetic session. For live data, close the Viewer, put both bands and the host on one LAN, then run the last two lines. Use fresh directories.
+
+```shell
+python examples/python/08_wifi_align.py --demo --out recordings/demo-align
+python examples/python/06_dual.py --transport wifi --seconds 30 --out recordings/pair01
+python examples/python/08_wifi_align.py --session recordings/pair01 --out recordings/align01
+```
+
+Inspect `timeline.svg` for mapped spans and `aligned.csv` for fine gaps. Each mapped left EMG timestamp selects the nearest sample in the other three streams. Row numbers start at zero without the header. Delta is target minus reference time in µs. Unmapped spans, marked gaps, extrapolation and differences beyond `--tolerance-us` (default 5000) produce blank matches. IMU samples may repeat. `summary.json` divides full matches by all left EMG rows and counts gap events. Measure physical timing and drift with shared events separately.
+
+## 09 · Temporary BLE mode
+
+```shell
+python -m pip install "./sdk/python[ble]"
+python examples/python/05_devices.py --transport ble --full-id
+python examples/python/09_ble_mode.py --address 020000000002 --mode usb
+```
+
+The last command previews a synthetic address without device access. Read [pairing requirements](../../docs/protocol/ble_EN.md), stop streaming, verify 0B, substitute the BLE address and add `--apply` to send. Use `--pair` for initial pairing if required. A change restarts the band. Use USB or the button on older firmware.

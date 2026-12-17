@@ -6,11 +6,11 @@
 
 ![Viewer、Python、ROS 2 均提供五种连接，默认有线](assets/paths.svg)
 
-SDK **0.4.10** 对照 XJ002 **V1.68** 腕带固件 **0.3.7** 的通信协议开发。0.3.7 是参考版本，尚未确定最低兼容固件。查看[机器可读矩阵](compatibility.json)和[版本发布说明](release.md)。
+SDK **0.4.11** 对照 XJ002 **V1.68** 腕带固件 **0.3.7** 的通信协议开发。0.3.7 是参考版本，尚未确定最低兼容固件。查看[机器可读矩阵](compatibility.json)和[版本发布说明](release.md)。
 
 | 组合 | 当前范围 | 验证状态 |
 | --- | --- | --- |
-| [C / C++ SDK](../sdk/c/README_ZH.md) · 0.4.10 | C99，C++11 调用，Linux USB，离线回放 | Linux 静态与动态库、虚拟串口已测。Cortex-M4 仅交叉编译，实机待验 |
+| [C / C++ SDK](../sdk/c/README_ZH.md) · 0.4.11 | C99，C++11 调用，Windows / macOS / Linux USB，离线回放 | 三平台编译和回放、Windows MinGW GCC、macOS 与 Linux 虚拟串口已测，USB 实机待验。Cortex-M4 仅交叉编译，实机待验 |
 | C SDK · 无线 | Linux UDP 示例、BLE 通知解码、网关 USB 帧解析 | 需自行管理连接与重排，实机待验 |
 | [ROS 2 Jazzy](../ros2/README_ZH.md) · Ubuntu 24.04 | 五个话题、五种连接、回放 | 离线 CI，实机吞吐待验 |
 | Windows · Python 3.12 · pySerial 3.5 | 安装、回放、CSV、模拟串口 | 已离线测试 |
@@ -27,3 +27,5 @@ SDK **0.4.10** 对照 XJ002 **V1.68** 腕带固件 **0.3.7** 的通信协议开�
 V1.68 是产品硬件版本。SDK、腕带固件、接收器固件各自编号。使用指南以有线为默认入口。部分测试固件（例如 0.3.6）可能默认 BLE，重新开机还可能恢复设备保存的设置。请按实际灯色选模式。
 
 本版未声明实测采样率、同步精度、续航、电极丝印映射或具体固件的兼容保证。验证新组合时应记录两端版本、默认模式、连续采集时长、双流缺口和断线重连结果。
+
+BLE 模式请求依赖可选特征 0B 和认证配对。示例针对使用 BLE 地址的 Windows 和 Linux，不支持 macOS 的 CoreBluetooth 标识符。BLE 切换、呼吸灯和双 Wi-Fi 精度均待实机验证。
