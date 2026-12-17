@@ -6,11 +6,11 @@
 
 ![Viewer、Python、ROS 2 均提供五种连接，默认有线](assets/paths.svg)
 
-SDK **0.4.11** 对照 XJ002 **V1.68** 腕带固件 **0.3.7** 的通信协议开发。0.3.7 是参考版本，尚未确定最低兼容固件。查看[机器可读矩阵](compatibility.json)和[版本发布说明](release.md)。
+SDK **0.4.12** 对照 XJ002 **V1.68** 腕带固件 **0.3.7** 的通信协议开发。0.3.7 是参考版本，尚未确定最低兼容固件。查看[机器可读矩阵](compatibility.json)和[版本发布说明](release.md)。
 
 | 组合 | 当前范围 | 验证状态 |
 | --- | --- | --- |
-| [C / C++ SDK](../sdk/c/README_ZH.md) · 0.4.11 | C99，C++11 调用，Windows / macOS / Linux USB，离线回放 | 三平台编译和回放、Windows MinGW GCC、macOS 与 Linux 虚拟串口已测，USB 实机待验。Cortex-M4 仅交叉编译，实机待验 |
+| [C / C++ SDK](../sdk/c/README_ZH.md) · 0.4.12 | C99，C++11 调用，Windows / macOS / Linux USB，离线回放 | 三平台编译和回放、Windows MinGW GCC、macOS 与 Linux 虚拟串口已测，USB 实机待验。Cortex-M4 仅交叉编译，实机待验 |
 | C SDK · 无线 | Linux UDP 示例、BLE 通知解码、网关 USB 帧解析 | 需自行管理连接与重排，实机待验 |
 | [ROS 2 Jazzy](../ros2/README_ZH.md) · Ubuntu 24.04 | 五个话题、五种连接、回放 | 离线 CI，实机吞吐待验 |
 | Windows · Python 3.12 · pySerial 3.5 | 安装、回放、CSV、模拟串口 | 已离线测试 |

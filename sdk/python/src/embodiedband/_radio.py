@@ -139,10 +139,13 @@ class Receiver:
             expected = self.next[1]
             seq = min(self.waiting, key=lambda n: (n-expected) & 65535)
             delta = (seq-expected) & 65535
-            if (self.nack and 0 < delta <= 200 and len(self.waiting) < 200
+            if (self.nack and delta and len(self.waiting) < 200
                     and now-min(t for t, _ in self.waiting.values()) < .08):
                 if self.requested != expected:
-                    self.nack(struct.pack("<BBBHHB", 238, 1, 1, expected, (seq-1) & 65535, 85))
+                    # The limit applies to the request, not the gap. Keep the
+                    # delivery cursor unchanged so a lost prefix stays visible.
+                    first = (seq - min(delta, 200)) & 65535
+                    self.nack(struct.pack("<BBBHHB", 238, 1, 1, first, (seq-1) & 65535, 85))
                     self.requested = expected
                 break
             _, block = self.waiting.pop(seq)

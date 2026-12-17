@@ -52,6 +52,39 @@ class CodecTests(unittest.TestCase):
         self.assertEqual(rx.feed(1, raw(3), .04), [])
         self.assertTrue(rx.flush(.3)[0].gap_before)
 
+    def test_large_emg_gap_requests_only_recent_tail(self):
+        for previous, missing in ((10, 286), (65400, 308), (1, 201)):
+            with self.subTest(previous=previous, missing=missing):
+                sent = []
+                rx = Receiver(sent.append)
+                rx.feed(1, raw(previous), 0)
+                current = (previous + missing + 1) & 65535
+                first = (current - 200) & 65535
+                self.assertEqual(rx.feed(1, raw(current), .01), [])
+                self.assertEqual(sent, [struct.pack("<BBBHHB", 238, 1, 1, first,
+                                                    (current - 1) & 65535, 85)])
+                # A delayed reply can span wrap. Never fill the unrecovered prefix.
+                for i in range(0, 200, 20):
+                    data = b"".join(raw((first+j) & 65535) for j in range(i, i+20))
+                    self.assertEqual(rx.feed(1, data, .04), [])
+                blocks = rx.flush(.1)
+                self.assertEqual(len(sent), 1)
+                self.assertEqual([b.seq for b in blocks if b.gap_before], [first])
+                self.assertEqual(sum(len(b.values) for b in blocks), 201)
+                self.assertEqual(blocks[-1].seq, current)
+                self.assertEqual(rx.feed(1, raw(first), .2), [])
+
+    def test_large_emg_gap_without_retransmission(self):
+        rx = Receiver(lambda request: None)
+        rx.feed(1, raw(0), 0)
+        self.assertEqual(rx.feed(1, raw(309), .01), [])
+        self.assertEqual(rx.flush(.08), [])
+        self.assertTrue(rx.flush(.1)[0].gap_before)
+        # BLE has no NACK and never waits for one.
+        rx = Receiver()
+        rx.feed(1, raw(0), 0)
+        self.assertTrue(rx.feed(1, raw(309), .01)[0].gap_before)
+
     def test_imu_duplicate_and_bad_crc(self):
         rx = Receiver()
         self.assertEqual(len(rx.feed(2, IMU, 1)), 1)

@@ -15,6 +15,15 @@ import unittest
 ROOT = Path(__file__).resolve().parents[3]
 
 
+def source_guides():
+    """Check source guides only, excluding local artifacts and capture reports."""
+    for doc in ROOT.rglob("*.md"):
+        parts = doc.relative_to(ROOT).parts
+        if parts[0] in ("dist", "recordings") or any(p.startswith(".") for p in parts[:-1]):
+            continue
+        yield doc
+
+
 def viewer_bundle():
     launcher = ROOT / "tools/viewer/EMGIMUViewer.py"
     tree = ast.parse(launcher.read_text(encoding="utf-8"))
@@ -123,9 +132,7 @@ class PublicFiles(unittest.TestCase):
                 flash.write_flash.assert_called_once()
 
     def test_links(self):
-        for doc in ROOT.rglob("*.md"):
-            if any(p.startswith(".") for p in doc.relative_to(ROOT).parts[:-1]):
-                continue
+        for doc in source_guides():
             for link in re.findall(r"\]\(([^)]+)\)", doc.read_text(encoding="utf-8")):
                 if "://" not in link:
                     target = (doc.parent / link.split("#")[0]).resolve()
@@ -141,9 +148,7 @@ class PublicFiles(unittest.TestCase):
         def is_english(path):
             return path.name == "README.md" or path.stem.endswith("_EN")
 
-        for doc in ROOT.rglob("*.md"):
-            if any(p.startswith(".") for p in doc.relative_to(ROOT).parts[:-1]):
-                continue
+        for doc in source_guides():
             # Agent entry points link to the skill rather than a translated user guide.
             if doc in (ROOT / "AGENTS.md", ROOT / "CLAUDE.md"):
                 continue

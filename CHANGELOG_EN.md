@@ -4,6 +4,11 @@
 
 ![Viewer live and firmware controls](docs/assets/en/viewer-guide.svg)
 
+## 0.4.12 · Retransmission across large EMG gaps
+
+- The Python SDK now requests the most recent 200 missing EMG samples over Wi-Fi or ESP-NOW when a gap exceeds 200 samples. Previous versions skipped the entire gap.
+- Unrecovered data still triggers `gap_before` and appears in the quality report. IMU and BLE do not support this retransmission. Recovery rates on hardware remain unverified.
+
 ## 0.4.11 · Wristband developer guide and desktop capture
 
 - Added the Chinese PDF, an offline dual Wi-Fi alignment report and an optional BLE mode request. Mode switching needs compatible firmware.

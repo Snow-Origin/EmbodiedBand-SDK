@@ -12,8 +12,8 @@
 
 | 下载内容 | Python SDK 安装方式 |
 | --- | --- |
-| `EmbodiedBand-SDK-0.4.11.zip` | 手环版。安装下方 wheel 和 pySerial。 |
-| `EmbodiedBand-Ego-SDK-0.4.11.zip` | 联合版。包含完整手环版，另按包内 `ego/README_ZH.md` 安装相机依赖。 |
+| `EmbodiedBand-SDK-0.4.12.zip` | 手环版。安装下方 wheel 和 pySerial。 |
+| `EmbodiedBand-Ego-SDK-0.4.12.zip` | 联合版。包含完整手环版，另按包内 `ego/README_ZH.md` 安装相机依赖。 |
 | [ZK 分支源码 ZIP](https://github.com/Snow-Origin/EmbodiedBand-SDK/archive/refs/heads/ZK.zip) | 运行 `python -m pip install ./sdk/python`。分支源码不含预构建的 wheel。 |
 
 ZK 分支会随提交变化。需要复现实验时请记录提交号和固件版本。[SDK 总览](../sdk/README_ZH.md) · [Viewer 快速开始](quick-start.md)
@@ -21,7 +21,7 @@ ZK 分支会随提交变化。需要复现实验时请记录提交号和固件�
 ### 从完整包安装 wheel
 
 ```powershell
-python -m pip install ./sdk/python/dist/embodiedband-0.4.11-py3-none-any.whl
+python -m pip install ./sdk/python/dist/embodiedband-0.4.12-py3-none-any.whl
 python examples/python/01_replay.py
 ```
 
@@ -42,8 +42,8 @@ C/C++、Python 和 ROS 2 使用同一个 SDK 版本号。从 0.4.5 开始，每�
 ```powershell
 py -3.12 -m pip install ./sdk/python
 py -3.12 -m unittest discover -s sdk/python/tests
-py -3.12 tools/build_release.py --tag v0.4.11 --out dist/0.4.11
-py -3.12 tools/verify_release.py dist/0.4.11 --tag v0.4.11 --commit (git rev-parse HEAD)
+py -3.12 tools/build_release.py --tag v0.4.12 --out dist/0.4.12
+py -3.12 tools/verify_release.py dist/0.4.12 --tag v0.4.12 --commit (git rev-parse HEAD)
 ```
 
 公开前需核对授权、重新安装验证并记录硬件结果。未验项目保留 `pending`。

@@ -1,4 +1,4 @@
-# EmbodiedBand SDK · 0.4.11
+# EmbodiedBand SDK · 0.4.12
 
 **English** · [简体中文](README_ZH.md)
 
