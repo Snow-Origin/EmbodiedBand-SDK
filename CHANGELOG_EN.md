@@ -4,6 +4,11 @@
 
 ![Viewer live and firmware controls](docs/assets/en/viewer-guide.svg)
 
+## 0.4.10 · Band and Band + Ego editions
+
+- Two standalone archives share the wristband APIs and setup skill. The combined edition adds Python recording for one USB band and a UVC camera, frame indexing and a synthetic demo. Live timing accuracy is pending validation.
+- Band clock exchange and camera reads use a shared high-resolution timer to reduce duplicate timestamps on Windows.
+
 ## 0.4.9 · Bilingual guides and SDK download
 
 - The [home page](README.md) links directly to the complete SDK ZIP, including the Python wheel, C/C++ SDK, ROS 2 package and Viewer.

@@ -22,3 +22,8 @@ recordings/
 .idea/
 Thumbs.db
 .DS_Store
+
+# Private camera recordings
+*.mp4
+*.avi
+*.mcap

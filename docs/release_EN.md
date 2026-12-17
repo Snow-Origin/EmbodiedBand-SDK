@@ -12,7 +12,8 @@ Choose the instructions that match your ZIP. Extract the whole archive before ru
 
 | Download | How to install the Python SDK |
 | --- | --- |
-| [EmbodiedBand-SDK-0.4.9.zip](https://github.com/Snow-Origin/EmbodiedBand-SDK/releases/download/v0.4.9/EmbodiedBand-SDK-0.4.9.zip) | Install the included wheel using the commands below. The installation also needs pySerial. |
+| `EmbodiedBand-SDK-0.4.10.zip` | Band edition. Install the wheel below and pySerial. |
+| `EmbodiedBand-Ego-SDK-0.4.10.zip` | Combined edition. Includes the band SDK. See `ego/README.md` inside this edition for camera dependencies. |
 | [ZK source ZIP](https://github.com/Snow-Origin/EmbodiedBand-SDK/archive/refs/heads/ZK.zip) | Run `python -m pip install ./sdk/python`. Source archives contain no prebuilt wheel. |
 
 The ZK branch can change. Record the commit and firmware for reproducible results. [SDK index](../sdk/README.md) · [Viewer quick start](quick-start_EN.md)
@@ -20,7 +21,7 @@ The ZK branch can change. Record the commit and firmware for reproducible result
 ### Install the wheel from the packaged SDK
 
 ```powershell
-python -m pip install ./sdk/python/dist/embodiedband-0.4.9-py3-none-any.whl
+python -m pip install ./sdk/python/dist/embodiedband-0.4.10-py3-none-any.whl
 python examples/python/01_replay.py
 ```
 
@@ -36,13 +37,13 @@ This SDK has no project-wide license declaration. Confirm usage and redistributi
 
 C/C++, Python and ROS 2 share one SDK version. Increment the patch number for each subsequent delivery, starting with 0.4.5. Keep hardware and firmware versions separate. Update the [matrix](compatibility.json), CMake, C header, Python metadata, ROS package, guides and change history together.
 
-Use Python 3.12 in a clean checkout with Git. Choose an unused output directory. The build creates a single ZIP without tagging or uploading it.
+Use Python 3.12 in a clean checkout with Git. Choose an unused output directory. The build creates two ZIPs without tagging or uploading them. Verify the directory to check both editions or supply a single ZIP path.
 
 ```powershell
 py -3.12 -m pip install ./sdk/python
 py -3.12 -m unittest discover -s sdk/python/tests
-py -3.12 tools/build_release.py --tag v0.4.9 --out dist/0.4.9
-py -3.12 tools/verify_release.py dist/0.4.9 --tag v0.4.9 --commit (git rev-parse HEAD)
+py -3.12 tools/build_release.py --tag v0.4.10 --out dist/0.4.10
+py -3.12 tools/verify_release.py dist/0.4.10 --tag v0.4.10 --commit (git rev-parse HEAD)
 ```
 
 Before publication, check licensing, test a clean installation and document hardware results. Keep unverified items marked `pending`.

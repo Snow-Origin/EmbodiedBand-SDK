@@ -1,4 +1,4 @@
-"""Build one versioned SDK ZIP with the wheel, manifest and SHA-256 list inside."""
+"""Build the band and band + Ego SDK ZIPs with the wheel, manifest and SHA-256 list inside."""
 import argparse
 from hashlib import sha256
 import json
@@ -10,7 +10,7 @@ from tempfile import TemporaryDirectory
 import tomllib
 from zipfile import ZIP_DEFLATED, ZipFile
 
-from verify_release import verify
+from verify_release import EDITIONS, manifest_for, verify
 
 ROOT = Path(__file__).resolve().parents[1]
 
@@ -26,17 +26,16 @@ def build(destination, tag=None):
     version = json.loads(git("show", f"{commit}:docs/compatibility.json"))["sdk"]
     if tag and tag != "v" + version:
         raise SystemExit("Tag does not match SDK version")
-    prefix = f"EmbodiedBand-SDK-{version}"
     with TemporaryDirectory() as folder:
         work = Path(folder)
-        archive = work / f"{prefix}.zip"
-        git("archive", "--format=zip", f"--prefix={prefix}/", "-o", str(archive), commit)
+        archive = work / "source.zip"
+        git("archive", "--format=zip", "-o", str(archive), commit)
+        base = work / "source"
         with ZipFile(archive) as bundle:
-            if any(f.lower().endswith((".sofw", ".bin", ".pem", ".device.json"))
+            if any(f.lower().endswith((".sofw", ".bin", ".pem", ".device.json", ".avi", ".mp4", ".mkv", ".mov", ".sqlite3"))
                    for f in bundle.namelist()):
                 raise SystemExit("Unexpected device data or firmware in source archive")
-            bundle.extractall(work)
-        base = work / prefix
+            bundle.extractall(base)
         matrix = json.loads((base/"docs/compatibility.json").read_text(encoding="utf-8"))
         project = tomllib.loads((base/"sdk/python/pyproject.toml").read_text(encoding="utf-8"))["project"]
         if version != project["version"] or project["requires-python"] != matrix["python"]:
@@ -48,18 +47,38 @@ def build(destination, tag=None):
         wheel, = work.glob("*.whl")
         if not wheel.name.startswith(f"embodiedband-{version}-"):
             raise SystemExit("Unexpected wheel name")
-        with ZipFile(archive, "a", compression=ZIP_DEFLATED) as bundle:
-            bundle.writestr(f"{prefix}/sdk/python/dist/{wheel.name}", wheel.read_bytes())
-            bundle.writestr(f"{prefix}/manifest.json", json.dumps(dict(matrix, commit=commit), indent=2))
-            hashes = [f"{sha256(bundle.read(name)).hexdigest()}  {name[len(prefix)+1:]}\n"
-                      for name in sorted(bundle.namelist()) if not name.endswith("/")]
-            bundle.writestr(f"{prefix}/SHA256SUMS.txt", "".join(hashes))
-        verify(archive, "v" + version, commit)
+        outputs = []
+        with ZipFile(archive) as source:
+            for edition, name in EDITIONS.items():
+                prefix = f"{name}-{version}"
+                output = work / (prefix + ".zip")
+                with ZipFile(output, "w", compression=ZIP_DEFLATED) as bundle:
+                    bundle.comment = commit.encode()
+                    for path in source.namelist():
+                        if path.endswith("/") or (edition == "band" and path.startswith("ego/")):
+                            continue
+                        data = source.read(path)
+                        if path in ("README.md", "README_ZH.md"):
+                            lines = data.decode().splitlines()
+                            data = "".join(line.removeprefix(f"<!-- {edition} -->") + "\n"
+                                           for line in lines if not any(
+                                               line.startswith(f"<!-- {other} -->")
+                                               for other in EDITIONS if other != edition)).encode()
+                        bundle.writestr(f"{prefix}/{path}", data)
+                    bundle.writestr(f"{prefix}/sdk/python/dist/{wheel.name}", wheel.read_bytes())
+                    manifest = manifest_for(matrix, commit, edition)
+                    bundle.writestr(f"{prefix}/manifest.json", json.dumps(manifest, indent=2))
+                    hashes = [f"{sha256(bundle.read(n)).hexdigest()}  {n[len(prefix)+1:]}\n"
+                              for n in sorted(bundle.namelist())]
+                    bundle.writestr(f"{prefix}/SHA256SUMS.txt", "".join(hashes))
+                verify(output, "v" + version, commit)
+                outputs.append(output)
         destination.mkdir(parents=True, exist_ok=False)
-        output = destination / archive.name
-        shutil.copyfile(archive, output)
+        for output in outputs:
+            target = destination / output.name
+            shutil.copyfile(output, target)
+            print(f"{target.resolve()}  SHA256 {sha256(target.read_bytes()).hexdigest()}")
     verify(destination, "v" + version, commit)
-    print(f"{output.resolve()}  SHA256 {sha256(output.read_bytes()).hexdigest()}")
 
 
 if __name__ == "__main__":

@@ -2,6 +2,11 @@
 
 [English](CHANGELOG_EN.md) · **简体中文**
 
+## 0.4.10 · 手环版与手环 + Ego 版
+
+- 两套独立 ZIP 共用手环接口和部署 Skill。联合版增加单只 USB 腕带与 UVC 相机的 Python 录制、逐帧索引和合成示例。实机对齐精度待测。
+- 手环对时和相机接收使用同一高分辨率计时器，减少 Windows 上连续帧时间戳重复的问题。
+
 ## 0.4.9 · 双语指南与 SDK 下载
 
 - [首页](README_ZH.md)可直接下载完整 SDK，内含 Python 安装包、C/C++ SDK、ROS 2 包和 Viewer。

@@ -74,11 +74,19 @@ jobs:
           else
             python tools/build_release.py
           fi
-          unzip -q dist/release/*.zip -d "$RUNNER_TEMP/verified"
-          cd "$RUNNER_TEMP"/verified/EmbodiedBand-SDK-*
-          sha256sum -c SHA256SUMS.txt --quiet
-          python -m pip install sdk/python/dist/*.whl
-          python examples/python/01_replay.py
+          for zip in dist/release/*.zip; do
+            unzip -q "$zip" -d "$RUNNER_TEMP/verified"
+            (
+              cd "$RUNNER_TEMP/verified/$(basename "$zip" .zip)"
+              sha256sum -c SHA256SUMS.txt --quiet
+              python -m pip install sdk/python/dist/*.whl
+              python examples/python/01_replay.py
+              if [[ -d ego ]]; then
+                python -m pip install -r ego/requirements.txt
+                python -m unittest ego.test_record
+              fi
+            )
+          done
       - uses: actions/upload-artifact@v4
         with:
           name: EmbodiedBand-SDK-${{ github.sha }}

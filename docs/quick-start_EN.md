@@ -10,7 +10,7 @@ For two bands, see [Dual recording](sop/dual-recording_EN.md). This walkthrough 
 
 ## 1. Install and launch
 
-Extract the [SDK ZIP](https://github.com/Snow-Origin/EmbodiedBand-SDK/releases/download/v0.4.9/EmbodiedBand-SDK-0.4.9.zip). Open PowerShell in the directory containing `sdk`, `tools` and `examples`.
+Extract the [SDK ZIP](https://github.com/Snow-Origin/EmbodiedBand-SDK/releases). Open PowerShell in the directory containing `sdk`, `tools` and `examples`.
 
 ```powershell
 py -3.12 tools/viewer/EMGIMUViewer.py --install-deps

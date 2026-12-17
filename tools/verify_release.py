@@ -1,4 +1,4 @@
-"""Check a single SDK ZIP, version consistency and every bundled file."""
+"""Check an SDK ZIP or both editions, version consistency and every bundled file."""
 import argparse
 from email.parser import BytesParser
 from hashlib import sha256
@@ -16,15 +16,31 @@ def require(condition, message):
         raise ValueError(message)
 
 
+EDITIONS = {"band": "EmbodiedBand-SDK", "ego": "EmbodiedBand-Ego-SDK"}
+
+
+def manifest_for(matrix, commit, edition):
+    manifest = dict(matrix, commit=commit, edition=edition)
+    if edition == "ego":
+        manifest["ego"] = {"camera": "UVC", "wrist": "usb", "entry": "python -m ego",
+                           "live_validation": "pending", "physical_sync_accuracy_verified": False}
+    return manifest
+
+
 def verify(path, tag, commit):
     require(re.fullmatch(r"v\d+\.\d+\.\d+", tag), "Expected vMAJOR.MINOR.PATCH")
     require(re.fullmatch(r"[0-9a-f]{40}", commit), "Expected full commit SHA")
     version = tag[1:]
-    root = f"EmbodiedBand-SDK-{version}"
+    roots = {f"{prefix}-{version}": edition for edition, prefix in EDITIONS.items()}
     if path.is_dir():
-        require(set(path.iterdir()) == {path / (root + ".zip")}, "Expected a single SDK ZIP")
-        path = path / (root + ".zip")
-    require(path.name == root + ".zip", "Wrong bundle filename")
+        expected = {path / (root + ".zip") for root in roots}
+        require(set(path.iterdir()) == expected, "Expected both SDK ZIPs")
+        band, ego = (verify(path / (root + ".zip"), tag, commit) for root in roots)
+        require(band == ego, "Common payloads differ between editions")
+        return
+    root = path.stem
+    require(root in roots and path.suffix == ".zip", "Wrong bundle filename")
+    edition = roots[root]
     with ZipFile(path) as bundle:
         require(bundle.comment == commit.encode(), "Wrong source revision")
         names = bundle.namelist()
@@ -38,7 +54,14 @@ def verify(path, tag, commit):
         expected = [f"{sha256(read(n)).hexdigest()}  {n}" for n in sorted(paths) if n != "SHA256SUMS.txt"]
         require(read("SHA256SUMS.txt").decode().splitlines() == expected, "Checksum mismatch")
         matrix = json.loads(read("docs/compatibility.json"))
-        require(json.loads(read("manifest.json")) == dict(matrix, commit=commit), "Manifest mismatch")
+        require(json.loads(read("manifest.json")) == manifest_for(matrix, commit, edition), "Manifest mismatch")
+        extra = {n for n in paths if n.startswith("ego/")}
+        if edition == "ego":
+            require({"ego/__init__.py", "ego/__main__.py", "ego/README.md", "ego/README_ZH.md",
+                     "ego/requirements.txt", "ego/replay.py", "ego/test_record.py"} <= extra, "Incomplete Ego extension")
+        else:
+            require(not extra, "Ego components in the band SDK")
+        bundle.getinfo(f"{root}/.agents/skills/embodiedband-sdk/SKILL.md")
         ros = matrix["ros2"]
         require(matrix["transport"] == ros["transport"] == "usb" and
                 matrix["python_transports"] == ros["transports"] ==
@@ -69,7 +92,8 @@ def verify(path, tag, commit):
                 if folder in ("", "sdk/", "sdk/c/"):
                     require(version in page, "Wrong guide version: " + folder + name)
                 if not folder:
-                    download = page.find(f"/releases/download/{tag}/{root}.zip")
+                    require(("](ego/README" in page) == (edition == "ego"), "Wrong edition guide")
+                    download = page.find("/EmbodiedBand-SDK/releases")
                     logo = page.find('src="docs/assets/snow-origin-on-black.svg"')
                     photo = page.find("](docs/assets/wearing.png)")
                     require(0 <= download < logo < photo, "Expected SDK download, logo and product image: " + name)
@@ -88,6 +112,9 @@ def verify(path, tag, commit):
                 package.getinfo(f"embodiedband/{module}.py")
             require("ble" in meta.get_all("Provides-Extra", []), "Missing BLE extra")
             require(package.testzip() is None, "Corrupt wheel")
+            require("opencv" not in str(meta).lower(), "Camera dependency in shared wheel")
+        return [h for h in expected if h.split("  ", 1)[1] not in
+                {"manifest.json", "README.md", "README_ZH.md"} | extra]
 
 
 if __name__ == "__main__":

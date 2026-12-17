@@ -1,4 +1,4 @@
-# XJ002 V1.68 · C SDK 0.4.9
+# XJ002 V1.68 · C SDK 0.4.10
 
 **English** · [简体中文](README_ZH.md)
 

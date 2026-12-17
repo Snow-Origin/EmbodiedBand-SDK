@@ -97,7 +97,7 @@ class Capture(unittest.TestCase):
         self.assertFalse(c.map_times((2,)))
         c.handle(result(8))
         self.assertEqual(c.map_times((2**32-1, 2)), (t1+79, t1+82))
-        with patch("embodiedband.clock.monotonic_ns", return_value=10**20):
+        with patch("embodiedband.clock.perf_counter_ns", return_value=10**20):
             self.assertFalse(c.map_times((3,)))
 
     def test_quality(self):
@@ -128,7 +128,7 @@ class Capture(unittest.TestCase):
     def test_stale_clock_cannot_align_future_data(self):
         from embodiedband.clock import Clock
         c = Clock()
-        with patch("embodiedband.clock.monotonic_ns", return_value=50000):
+        with patch("embodiedband.clock.perf_counter_ns", return_value=50000):
             c.mapping = (42, 123456789, 50)
             self.assertFalse(c.map_times((10_000_000,)))
             self.assertFalse(c.map_times((45, 44)))

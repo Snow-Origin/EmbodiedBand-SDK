@@ -4,7 +4,11 @@
 
 The XJ002 V1.68 wristband records **16 channels of surface EMG and nine axes of motion data**. Use the Viewer to inspect signals and save CSV files, or stream data to an application or robot with Python, C/C++ or ROS 2.
 
-**[Download SDK v0.4.9 (ZIP)](https://github.com/Snow-Origin/EmbodiedBand-SDK/releases/download/v0.4.9/EmbodiedBand-SDK-0.4.9.zip)** · [Release notes](https://github.com/Snow-Origin/EmbodiedBand-SDK/releases/tag/v0.4.9) · [Compatibility](docs/compatibility_EN.md)
+<!-- band -->**Band edition 0.4.10** · Record one or two wristbands without camera dependencies.
+
+<!-- ego -->**Band + Ego edition 0.4.10** · [Record a USB band with a first-person UVC camera](ego/README.md) or try the synthetic demo.
+
+[Published ZIPs](https://github.com/Snow-Origin/EmbodiedBand-SDK/releases) · [Compatibility](docs/compatibility_EN.md)
 
 <p align="center">
   <img src="docs/assets/snow-origin-on-black.svg" width="100%" alt="雪梦未来 · Snow Origin">

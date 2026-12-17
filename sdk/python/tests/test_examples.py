@@ -131,12 +131,21 @@ class PublicFiles(unittest.TestCase):
                     target = (doc.parent / link.split("#")[0]).resolve()
                     self.assertTrue(target.is_relative_to(ROOT) and target.exists(), (doc, link))
 
+    def test_agent_entry_points(self):
+        self.assertIn("@AGENTS.md", (ROOT / "CLAUDE.md").read_text(encoding="utf8"))
+        skill = ".agents/skills/embodiedband-sdk/SKILL.md"
+        self.assertIn(skill, (ROOT / "AGENTS.md").read_text(encoding="utf8"))
+        self.assertTrue((ROOT / skill).is_file())
+
     def test_english_guides(self):
         def is_english(path):
             return path.name == "README.md" or path.stem.endswith("_EN")
 
         for doc in ROOT.rglob("*.md"):
             if any(p.startswith(".") for p in doc.relative_to(ROOT).parts[:-1]):
+                continue
+            # Agent entry points link to the skill rather than a translated user guide.
+            if doc in (ROOT / "AGENTS.md", ROOT / "CLAUDE.md"):
                 continue
             if doc.name in ("README.md", "README_ZH.md"):
                 english, chinese = "README.md", "README_ZH.md"
@@ -148,6 +157,8 @@ class PublicFiles(unittest.TestCase):
                       else f"[English]({english}) · **简体中文**")
             self.assertIn(switch, body, doc)
             for target in re.findall(r"\]\(([^):#]+\.md)(?:#[^)]*)?\)", body.replace(switch, "", 1)):
+                if target in {"AGENTS.md", ".agents/skills/embodiedband-sdk/SKILL.md"}:
+                    continue  # Both languages use the same agent files.
                 self.assertEqual(is_english(Path(target)), is_english(doc), (doc, target))
             if not is_english(doc):
                 continue
