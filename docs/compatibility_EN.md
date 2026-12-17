@@ -2,7 +2,7 @@
 
 **English** · [简体中文](compatibility.md)
 
-[Home](../README.md) · [USB protocol](protocol/usb_EN.md) · [Five protocol paths](protocol/README.md)
+[Home](../README.md) · [USB protocol](protocol/usb.md) · [Five protocol paths](protocol/README.md)
 
 ![Five transports in Viewer, Python and ROS 2](assets/en/paths.svg)
 

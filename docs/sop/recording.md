@@ -2,7 +2,7 @@
 
 [English](recording_EN.md) · **简体中文**
 
-[文件字段](../data-files.md) · [Viewer 使用说明](../../tools/viewer/README_ZH.md)
+[文件字段](../data-files.md) · [Viewer 使用说明](../../tools/viewer/README.md#简体中文)
 
 ![Viewer 试录流程，开始录制约 10 秒后停止，再从设置打开录制目录](../assets/recording.svg)
 
@@ -15,4 +15,4 @@
 
 同名 `.device.json` 包含设备标识和手别信息，公开反馈时请先脱敏。掉线、写入失败或只有一路数据时，保留已写文件并标记为不完整。重连后另起一段。
 
-Python SDK 使用另一套文件名和数据单位，参见 [SDK 录制示例](../../examples/python/README_ZH.md)。
+Python SDK 使用另一套文件名和数据单位，参见 [SDK 录制示例](../../examples/python/README.md#简体中文)。

@@ -2,7 +2,7 @@
 
 [English](data-files_EN.md) · **简体中文**
 
-[查看 EMG 样例](../samples/emg.csv) · [查看 IMU 样例](../samples/imu.csv) · [时间标志和单位](protocol/data-model.md) · [电极对照与单位换算](protocol/electrodes.md)
+[查看 EMG 样例](../samples/emg.csv) · [查看 IMU 样例](../samples/imu.csv) · [时间标志和单位](protocol/data-model.md#简体中文) · [电极对照与单位换算](protocol/electrodes.md#简体中文)
 
 ![Viewer 用相同前缀保存肌电、九轴和设备信息，SDK 在同一目录下生成 emg.csv 和 imu.csv](assets/data-files.svg)
 

@@ -2,7 +2,7 @@
 
 **English** · [简体中文](wearing.md)
 
-[Quick start](../quick-start_EN.md) · [Connections](connection_EN.md) · [Electrode map and units](../protocol/electrodes_EN.md)
+[Quick start](../quick-start_EN.md) · [Connections](connection_EN.md) · [Electrode map and units](../protocol/electrodes.md)
 
 ## Check the marker
 

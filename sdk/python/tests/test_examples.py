@@ -185,11 +185,10 @@ class PublicFiles(unittest.TestCase):
 
     def test_readme_edition_markers(self):
         # A comment at the start of a line makes the rest of it raw HTML in GFM.
-        for name in ("README.md", "README_ZH.md"):
-            page = (ROOT / name).read_text(encoding="utf-8")
-            for line in page.splitlines():
-                if "<!-- band -->" in line or "<!-- ego -->" in line:
-                    self.assertRegex(line, r"^\*\*.+?\*\* .+ <!-- (band|ego) -->$", name)
+        page = (ROOT / "README.md").read_text(encoding="utf-8")
+        for line in page.splitlines():
+            if "<!-- band -->" in line or "<!-- ego -->" in line:
+                self.assertRegex(line, r"^\*\*.+?\*\* .+ <!-- (band|ego) -->$")
 
     def test_links(self):
         for doc in source_guides():
@@ -204,32 +203,37 @@ class PublicFiles(unittest.TestCase):
         self.assertIn(skill, (ROOT / "AGENTS.md").read_text(encoding="utf8"))
         self.assertTrue((ROOT / skill).is_file())
 
-    def test_english_guides(self):
-        def is_english(path):
-            return path.name == "README.md" or path.stem.endswith("_EN")
-
+    def test_guide_languages(self):
         for doc in source_guides():
             # Agent entry points link to the skill rather than a translated user guide.
             if doc in (ROOT / "AGENTS.md", ROOT / "CLAUDE.md"):
                 continue
-            if doc.name in ("README.md", "README_ZH.md"):
-                english, chinese = "README.md", "README_ZH.md"
-            else:
-                chinese = doc.stem.removesuffix("_EN") + ".md"
-                english = doc.stem.removesuffix("_EN") + "_EN.md"
             body = doc.read_text(encoding="utf-8")
-            switch = (f"**English** · [简体中文]({chinese})" if is_english(doc)
-                      else f"[English]({english}) · **简体中文**")
-            self.assertIn(switch, body, doc)
-            for target in re.findall(r"\]\(([^):#]+\.md)(?:#[^)]*)?\)", body.replace(switch, "", 1)):
-                if target in {"AGENTS.md", ".agents/skills/embodiedband-sdk/SKILL.md"}:
-                    continue  # Both languages use the same agent files.
-                self.assertEqual(is_english(Path(target)), is_english(doc), (doc, target))
-            if not is_english(doc):
-                continue
-            for image in re.findall(r"!\[.*?\]\(([^)]+)\)", body):
-                if not image.endswith("wearing.png"):
-                    self.assertIn("assets/en/", image)
+            self.assertNotRegex(doc.name, r"(?i)^README[-_]ZH\.md$")
+            if doc.name == "README.md" or doc.parent == ROOT / "docs/protocol":
+                self.assertFalse(doc.stem.endswith("_EN"), doc)
+                self.assertEqual(body.count("\n## 简体中文\n"), 1, doc)
+                english, chinese = body.split("\n## 简体中文\n")
+                self.assertIn("[简体中文](#简体中文)", english, doc)
+                self.assertIn("[English](#", chinese, doc)
+                sections = [(english, True), (chinese, False)]
+            else:
+                stem = doc.stem.removesuffix("_EN")
+                is_english = doc.stem.endswith("_EN")
+                switch = (f"**English** · [简体中文]({stem}.md)" if is_english
+                          else f"[English]({stem}_EN.md) · **简体中文**")
+                self.assertIn(switch, body, doc)
+                sections = [(body.replace(switch, "", 1), is_english)]
+            for text, is_english in sections:
+                for target in re.findall(r"\]\(([^):#]+\.md)(?:#[^)]*)?\)", text):
+                    if Path(target).name in {"README.md", "AGENTS.md", "SKILL.md"}:
+                        continue  # Shared by both languages.
+                    if (doc.parent / target).resolve().parent != ROOT / "docs/protocol":
+                        self.assertEqual(Path(target).stem.endswith("_EN"), is_english, (doc, target))
+                if is_english:
+                    for image in re.findall(r"!\[.*?\]\(([^)]+)\)", text):
+                        if not image.endswith("wearing.png"):
+                            self.assertIn("assets/en/", image)
 
     def test_english_controls(self):
         self.assertIn(b"--lang", self.run_script("tools/viewer/EMGIMUViewer.py", "--help"))

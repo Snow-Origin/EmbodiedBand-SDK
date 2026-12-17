@@ -2,7 +2,7 @@
 
 [English](wearing_EN.md) · **简体中文**
 
-[快速开始](../quick-start.md) · [连接](connection.md) · [电极对照与单位换算](../protocol/electrodes.md)
+[快速开始](../quick-start.md) · [连接](connection.md) · [电极对照与单位换算](../protocol/electrodes.md#简体中文)
 
 ## 核对腕带标记
 

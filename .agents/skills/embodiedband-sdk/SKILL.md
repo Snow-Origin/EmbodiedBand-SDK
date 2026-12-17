@@ -25,7 +25,7 @@ Set up only the component the user needs. Default to Python if no component is s
 
 ## Use the source when you need more detail
 
-Paths below are relative to the SDK root. Open only the docs needed for the task; the `README_ZH.md` and Chinese SOPs are available via the repo's language switches.
+Paths below are relative to the SDK root. Open only the docs needed for the task; each README links to its Simplified Chinese section. The SOPs have separate language links.
 
 | Question | Source |
 | --- | --- |

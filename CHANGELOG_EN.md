@@ -62,7 +62,7 @@
 ## 0.2.0a2 · ROS 2 preview
 
 - Added the [Jazzy bridge](ros2/README.md), raw blocks, SI topics, status and a dual launch file.
-- Added a [candidate electrode map](docs/protocol/electrodes_EN.md) and Python conversions. Existing CSV order is unchanged.
+- Added a [candidate electrode map](docs/protocol/electrodes.md) and Python conversions. Existing CSV order is unchanged.
 - Added package checks and [firmware request instructions](docs/release_EN.md). Hardware checks remain pending.
 
 ## 0.2.0a1 · Wired capture preview

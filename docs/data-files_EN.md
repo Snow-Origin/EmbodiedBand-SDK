@@ -2,7 +2,7 @@
 
 **English** · [简体中文](data-files.md)
 
-[EMG sample](../samples/emg.csv) · [IMU sample](../samples/imu.csv) · [Time and units](protocol/data-model_EN.md) · [Electrode map and units](protocol/electrodes_EN.md)
+[EMG sample](../samples/emg.csv) · [IMU sample](../samples/imu.csv) · [Time and units](protocol/data-model.md) · [Electrode map and units](protocol/electrodes.md)
 
 ![Viewer files use a shared prefix. SDK files use a shared directory.](assets/en/data-files.svg)
 

@@ -60,7 +60,7 @@ def verify(path, tag, commit):
         require(json.loads(read("manifest.json")) == manifest_for(matrix, commit, edition), "Manifest mismatch")
         extra = {n for n in paths if n.startswith("ego/")}
         if edition == "ego":
-            require({"ego/__init__.py", "ego/__main__.py", "ego/README.md", "ego/README_ZH.md",
+            require({"ego/__init__.py", "ego/__main__.py", "ego/README.md",
                      "ego/orbbec.py", "ego/requirements-orbbec.txt", "ego/test_orbbec.py",
                      "ego/requirements.txt", "ego/replay.py", "ego/test_record.py"} <= extra, "Incomplete Ego extension")
         else:
@@ -87,18 +87,23 @@ def verify(path, tag, commit):
                     "Wrong latest changelog version")
             for guide in ("docs/compatibility", "docs/release"):
                 require(version in read(guide + lang + ".md").decode(), "Wrong guide version: " + guide)
-            for guide in ("docs/protocol/usb", "docs/protocol/wifi", "docs/protocol/ble",
-                          "docs/protocol/gateway", "docs/protocol/electrodes", "docs/protocol/controls"):
-                bundle.getinfo(f"{root}/{guide}{lang}.md")
-        for folder in ("", "docs/", "docs/protocol/", "examples/python/", "ros2/", "samples/",
-                       "sdk/", "sdk/c/", "sdk/python/", "tools/viewer/"):
-            for name, switch in (("README.md", "**English** · [简体中文](README_ZH.md)"),
-                                 ("README_ZH.md", "[English](README.md) · **简体中文**")):
-                page = read(folder + name).decode()
-                require(switch in page, "Wrong language switch: " + folder + name)
-                if folder in ("", "sdk/", "sdk/c/"):
+        bilingual = [folder + "README.md" for folder in (
+            "", "docs/", "docs/protocol/", "examples/python/", "ros2/", "samples/",
+            "sdk/", "sdk/c/", "sdk/python/", "tools/viewer/")]
+        bilingual.extend(f"docs/protocol/{name}.md" for name in (
+            "usb", "wifi", "ble", "gateway", "electrodes", "controls", "data-model"))
+        if edition == "ego":
+            bilingual.append("ego/README.md")
+        require(not any(re.search(r"(^|/)README[-_]ZH\.md$|^docs/protocol/.*_EN\.md$", path, re.I)
+                        for path in paths), "Unexpected separate language file")
+        for name in bilingual:
+            sections = read(name).decode().split("\n## 简体中文\n")
+            require(len(sections) == 2 and "[简体中文](#简体中文)" in sections[0]
+                    and "[English](#" in sections[1], "Missing bilingual navigation: " + name)
+            for page in sections:
+                if name in ("README.md", "sdk/README.md", "sdk/c/README.md"):
                     require(version in page, "Wrong guide version: " + folder + name)
-                if not folder:
+                if name == "README.md":
                     require(all(f"<!-- {key} -->" not in page for key in EDITIONS),
                             "Unprocessed edition marker: " + name)
                     require(("](ego/README" in page) == (edition == "ego"), "Wrong edition guide")
@@ -123,7 +128,7 @@ def verify(path, tag, commit):
             require(package.testzip() is None, "Corrupt wheel")
             require("opencv" not in str(meta).lower(), "Camera dependency in shared wheel")
         return [h for h in expected if h.split("  ", 1)[1] not in
-                {"manifest.json", "README.md", "README_ZH.md"} | extra]
+                {"manifest.json", "README.md"} | extra]
 
 
 if __name__ == "__main__":
