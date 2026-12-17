@@ -1,5 +1,5 @@
 cmake_minimum_required(VERSION 3.16)
-project(wrist_sdk VERSION 0.4.15 LANGUAGES C)
+project(wrist_sdk VERSION 0.4.16 LANGUAGES C)
 option(WRIST_BUILD_EXAMPLES "Build offline replay and desktop USB and POSIX UDP reference client" ON)
 option(WRIST_SANITIZERS "Enable address and undefined behavior sanitizers" OFF)
 add_library(wrist_sdk src/codec.c src/imu_decode.c src/session.c src/hand_identity.c src/v168.c)

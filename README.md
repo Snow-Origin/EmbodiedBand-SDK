@@ -15,9 +15,9 @@ The XJ002 V1.68 wristband records **16 channels of surface EMG and nine axes of 
 | **[05 · Connections](docs/sop/connection_EN.md)** | [USB (default)](docs/sop/connection_EN.md#direct-usb-by-default) · [Direct BLE](examples/python/README.md#direct-ble) · [Wi-Fi UDP](examples/python/README.md#wi-fi-udp) · [Minute uploads (optional firmware)](docs/protocol/wifi.md#4--psram-minute-upload-extension) |
 | **[06 · Device status](docs/sop/buttons-leds_EN.md)** | [LED colors and patterns](docs/sop/buttons-leds_EN.md#led-status) · [Double-click to switch modes](docs/sop/buttons-leds_EN.md#buttons-and-mode-switching) · [Charging](docs/sop/charging_EN.md) |
 
-**Band edition 0.4.15** · [Record one band](examples/python/README.md#one-band) · [Record two bands](examples/python/README.md#two-bands) <!-- band -->
+**Band edition 0.4.16** · [Record one band](examples/python/README.md#one-band) · [Record two bands](examples/python/README.md#two-bands) <!-- band -->
 
-**Band + Ego edition 0.4.15** · [Joint recording](ego/README.md) · [UVC (default)](ego/README.md#option-1--record-with-uvc-default) · [Native Orbbec SDK](ego/README.md#option-2--record-with-the-native-orbbec-ego-sdk) · [Synthetic demo](ego/README.md#try-a-two-second-synthetic-session) <!-- ego -->
+**Band + Ego edition 0.4.16** · [Joint recording](ego/README.md) · [UVC (default)](ego/README.md#option-1--record-with-uvc-default) · [Native Orbbec SDK](ego/README.md#option-2--record-with-the-native-orbbec-ego-sdk) · [Synthetic demo](ego/README.md#try-a-two-second-synthetic-session) <!-- ego -->
 
 [Wristband guide · PDF in Chinese](docs/EmbodiedBand-Guide-ZH.pdf) · [Published ZIPs](https://github.com/Snow-Origin/EmbodiedBand-SDK/releases) · [Compatibility](docs/compatibility_EN.md)
 
@@ -99,9 +99,9 @@ These synthetic signals use separate scales. With a band, follow four prompts to
 | **[05 · 连接与上传](docs/sop/connection.md)** | [USB 有线（默认）](docs/sop/connection.md#默认-usb-有线直连) · [BLE 直连](examples/python/README.md#ble-直连) · [Wi-Fi UDP](examples/python/README.md#普通-wi-fi-udp) · [每分钟上传（需固件支持）](docs/protocol/wifi.md#4--psram-分钟上传扩展) |
 | **[06 · 设备状态](docs/sop/buttons-leds.md)** | [LED 颜色与灯效](docs/sop/buttons-leds.md#led-状态指示) · [双击切换模式](docs/sop/buttons-leds.md#按键与模式切换) · [充电说明](docs/sop/charging.md) |
 
-**手环版 0.4.15** · [单手环采集](examples/python/README.md#单腕带采集) · [双手环采集](examples/python/README.md#双腕带采集) <!-- band -->
+**手环版 0.4.16** · [单手环采集](examples/python/README.md#单腕带采集) · [双手环采集](examples/python/README.md#双腕带采集) <!-- band -->
 
-**手环 + Ego 版 0.4.15** · [联合录制](ego/README.md#简体中文) · [UVC（默认）](ego/README.md#方式一--uvc-实机录制默认) · [Orbbec 原生 SDK](ego/README.md#方式二--orbbec-ego-原生录制) · [合成示例](ego/README.md#先运行两秒合成示例) <!-- ego -->
+**手环 + Ego 版 0.4.16** · [联合录制](ego/README.md#简体中文) · [UVC（默认）](ego/README.md#方式一--uvc-实机录制默认) · [Orbbec 原生 SDK](ego/README.md#方式二--orbbec-ego-原生录制) · [合成示例](ego/README.md#先运行两秒合成示例) <!-- ego -->
 
 [手环使用手册 · PDF](docs/EmbodiedBand-Guide-ZH.pdf) · [查看已发布的 ZIP](https://github.com/Snow-Origin/EmbodiedBand-SDK/releases) · [兼容范围](docs/compatibility.md)
 

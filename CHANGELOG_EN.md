@@ -4,6 +4,11 @@
 
 ![Viewer live and firmware controls](docs/assets/en/viewer-guide.svg)
 
+## 0.4.16 · Viewer language switch
+
+- Open `EMGIMUViewer.cmd` on Windows. Select **中文** or **English** in the top bar to change the interface immediately. The Viewer starts in Chinese on first use and remembers your choice.
+- Switching languages keeps the selected connection and recording scope. The `--lang zh` and `--lang en` overrides apply to one launch.
+
 ## 0.4.15 · Joint capture reliability
 
 - Check frame counts, stalls, joint matches and both sensor clock mappings during the band recording interval. Avoid matching across marked gaps.

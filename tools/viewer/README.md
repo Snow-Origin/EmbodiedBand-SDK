@@ -13,12 +13,13 @@ Use Windows and Python 3.12. From the repository root, run the following command
 ```powershell
 py -3.12 tools/viewer/EMGIMUViewer.py --install-deps
 py -3.12 tools/viewer/EMGIMUViewer.py --lang en --selftest
-py -3.12 tools/viewer/EMGIMUViewer.py --lang en
+py -3.12 tools/viewer/EMGIMUViewer.py
 ```
 
 - The first command needs internet access and creates `.emgimuviewer-venv` next to the launcher. It installs PySide6, NumPy, Bleak, pySerial and esptool 4.13.0. Rerun it when upgrading from a capture-only version.
 - Self-test loads the interface, connection modes, network setup, USB settings and firmware page without accessing hardware.
-- Later, double-click [EMGIMUViewer_EN.cmd](EMGIMUViewer_EN.cmd). [EMGIMUViewer.cmd](EMGIMUViewer.cmd) defaults to Chinese. The [standalone script](EMGIMUViewer.py) works without the SDK. Reinstall dependencies if you move it to a new folder.
+- Double-click [EMGIMUViewer.cmd](EMGIMUViewer.cmd). The first launch uses Chinese. Choose **English** or **中文** next to Settings in the top bar. The interface updates immediately and remembers your choice for your Windows account. Use `--lang en` or `--lang zh` to override the saved language for one launch.
+- The [standalone script](EMGIMUViewer.py) works without the SDK. Reinstall dependencies if you move it to a new folder.
 - Logs, device-provided strings, some diagnostics and native dialogs may retain the original or system language.
 
 ## Capture and inspect
@@ -66,7 +67,7 @@ XJ002 V1.68 的 Qt Quick 上位机提供「单手模式」「双手模式」和�
 
 ### 运行
 
-默认显示中文。安装后可用 [英文启动器](EMGIMUViewer_EN.cmd) 或 `py -3.12 tools/viewer/EMGIMUViewer.py --lang en` 打开英文界面。原始日志、设备回报、部分诊断和系统对话框可能保留原文或使用系统语言。
+首次启动显示中文。在顶栏「设置」旁选择 **中文** 或 **English**，界面立即切换，下次启动会沿用当前 Windows 用户的选择。命令行参数 `--lang en` 或 `--lang zh` 仅覆盖本次启动的语言。原始日志、设备回报、部分诊断和系统对话框可能保留原文或使用系统语言。
 
 在装有 Python 3.12 的 Windows 电脑上打开仓库根目录，执行以下命令。
 

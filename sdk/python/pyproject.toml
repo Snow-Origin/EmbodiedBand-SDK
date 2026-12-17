@@ -4,7 +4,7 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "embodiedband"
-version = "0.4.15"
+version = "0.4.16"
 description = "XJ002 USB and wireless discovery, synchronized recording, signal checks and replay"
 requires-python = ">=3.10"
 dependencies = ["pyserial>=3.5,<4"]

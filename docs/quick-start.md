@@ -18,7 +18,7 @@ py -3.12 tools/viewer/EMGIMUViewer.py --selftest
 py -3.12 tools/viewer/EMGIMUViewer.py
 ```
 
-前两条用于首次安装和界面自检。安装依赖需要联网，无需提前安装 SDK。以后可直接双击 [EMGIMUViewer.cmd](../tools/viewer/EMGIMUViewer.cmd)。没有手环时，查看[界面预览](../tools/viewer/README.md#采集界面预览)或运行 [SDK 离线样例](../README.md#无设备回放)。
+前两条用于首次安装和界面自检。安装依赖需要联网，无需提前安装 SDK。以后可直接双击 [EMGIMUViewer.cmd](../tools/viewer/EMGIMUViewer.cmd)。在顶栏选择 **中文** 或 **English** 即时切换，下次启动会记住选择。没有手环时，查看[界面预览](../tools/viewer/README.md#采集界面预览)或运行 [SDK 离线样例](../README.md#无设备回放)。
 
 如需更新腕带或 Dongle，请先阅读[USB 固件烧录指南](sop/firmware.md)。日常采集无需烧录。
 

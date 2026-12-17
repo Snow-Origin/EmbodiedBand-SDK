@@ -87,6 +87,47 @@ class PublicFiles(unittest.TestCase):
             for name in ("main.py", "job.py", "flash.py"):
                 self.assertIn(flash + name, bundle.namelist())
 
+    def test_viewer_language_and_recording_preferences(self):
+        import json
+        viewer = ROOT / "tools/viewer"
+        self.assertEqual([p.name for p in viewer.glob("EMGIMUViewer*.cmd")], ["EMGIMUViewer.cmd"])
+        self.assertNotIn("--lang", (viewer / "EMGIMUViewer.cmd").read_text())
+        prefix = "tools/host/qml_viewer/"
+        storage = ModuleType("viewer_storage")
+        with viewer_bundle() as bundle:
+            exec(compile(bundle.read(prefix + "storage.py"), "storage.py", "exec"), storage.__dict__)
+            qml = bundle.read(prefix + "Main.qml").decode()
+            for code in ("zh", "en"):
+                self.assertIn(f'LanguageButton {{ code: "{code}" }}', qml)
+        with TemporaryDirectory() as tmp:
+            root = Path(tmp).resolve()
+            path = root / "settings.json"
+            path.write_text('{"other": 42}')
+            settings = storage.StorageSettings(path, root)
+            self.assertEqual(settings.language, "zh")
+            locked = PermissionError("file busy")
+            locked.winerror = 32
+            replace = storage.os.replace
+            def retry_once(src, dst):
+                if swap.call_count == 1:
+                    raise locked
+                return replace(src, dst)
+            with patch.object(storage.os, "replace", side_effect=retry_once) as swap:
+                settings.set_language("en")
+                self.assertGreaterEqual(swap.call_count, 2)
+            settings.set_recording_directory(root)
+            restored = storage.StorageSettings(path, root / "default")
+            self.assertEqual(restored.language, "en")
+            restored.set_language("zh")
+            self.assertEqual(json.loads(path.read_text(encoding="utf-8")), {
+                "language": "zh", "recording_directory": str(root), "other": 42})
+            path.write_text('{"language":"unsupported"}')
+            self.assertEqual(storage.StorageSettings(path, root).language, "zh")
+            path.write_text("damaged")
+            with self.assertRaises(OSError):
+                storage.StorageSettings(path, root).set_language("en")
+            self.assertEqual(path.read_text(), "damaged")
+
     def test_viewer_ota_verification(self):
         """Check the embedded modules with an in-memory band, without Qt, radios or firmware."""
         package = ModuleType("viewer_test")

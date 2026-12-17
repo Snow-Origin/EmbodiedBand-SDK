@@ -15,10 +15,10 @@ Extract the [SDK ZIP](https://github.com/Snow-Origin/EmbodiedBand-SDK/releases).
 ```powershell
 py -3.12 tools/viewer/EMGIMUViewer.py --install-deps
 py -3.12 tools/viewer/EMGIMUViewer.py --lang en --selftest
-py -3.12 tools/viewer/EMGIMUViewer.py --lang en
+py -3.12 tools/viewer/EMGIMUViewer.py
 ```
 
-The first two commands install and test the Viewer. Installation requires internet access. You can skip the SDK. For later sessions, double-click [the English launcher](../tools/viewer/EMGIMUViewer_EN.cmd). Without a band, see the [Viewer screenshots](../tools/viewer/README.md#preview) or [offline examples](../README.md#replay-data-without-a-band). Only use the [firmware guide](sop/firmware_EN.md) if you need an update.
+The first two commands install and test the Viewer. Installation requires internet access. You can skip the SDK. Choose **English** in the top bar on first launch. The Viewer remembers your choice. For later sessions, double-click [EMGIMUViewer.cmd](../tools/viewer/EMGIMUViewer.cmd). Without a band, see the [Viewer screenshots](../tools/viewer/README.md#preview) or [offline examples](../README.md#replay-data-without-a-band). Only use the [firmware guide](sop/firmware_EN.md) if you need an update.
 
 > New firmware may breathe in the same mode colors in place of rapid flashes. Confirm the mode by connecting.
 

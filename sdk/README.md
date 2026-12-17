@@ -1,6 +1,6 @@
 # EmbodiedBand SDK
 
-**English** · [简体中文](#简体中文)　｜　Version 0.4.15
+**English** · [简体中文](#简体中文)　｜　Version 0.4.16
 
 [Home](../README.md) · [Documentation](../docs/README.md) · [Compatibility](../docs/compatibility_EN.md)
 
@@ -23,7 +23,7 @@ Extract the entire ZIP so all examples can read `samples/session-01.hex`. No cod
 
 ## 简体中文
 
-[English](#embodiedband-sdk) · **EmbodiedBand SDK · 0.4.15**
+[English](#embodiedband-sdk) · **EmbodiedBand SDK · 0.4.16**
 
 [首页](../README.md#简体中文) · [全部文档](../docs/README.md#简体中文) · [兼容范围](../docs/compatibility.md)
 

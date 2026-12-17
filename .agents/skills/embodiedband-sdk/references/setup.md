@@ -36,7 +36,7 @@ py -3.12 tools/viewer/EMGIMUViewer.py --install-deps
 py -3.12 tools/viewer/EMGIMUViewer.py --lang en --selftest
 ```
 
-The self-test must exit successfully without accessing a band. Then launch with `py -3.12 tools/viewer/EMGIMUViewer.py --lang en` or use `--lang zh` for Chinese. On a headless host distinguish a missing GUI runtime from an SDK failure; use Python replay if no GUI is needed. See the [Viewer guide](../../../../tools/viewer/README.md) ([中文](../../../../tools/viewer/README.md#简体中文)).
+The self-test must exit successfully without accessing a band. Then open `tools/viewer/EMGIMUViewer.cmd` and select **English** or **中文** in the top bar. The Viewer remembers this choice. Use `--lang en` or `--lang zh` for a one-time override. On a headless host distinguish a missing GUI runtime from an SDK failure. Use Python replay if no GUI is needed. See the [Viewer guide](../../../../tools/viewer/README.md) ([中文](../../../../tools/viewer/README.md#简体中文)).
 
 ## C/C++ SDK
 

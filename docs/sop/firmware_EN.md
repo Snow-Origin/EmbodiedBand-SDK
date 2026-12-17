@@ -20,7 +20,7 @@ Use Windows and Python 3.12 and follow the [Viewer setup](../../tools/viewer/REA
 
 ![Disconnect the session, load the package and choose the correct target](../assets/en/flash-target.svg)
 
-1. Install or update dependencies with `py -3.12 tools/viewer/EMGIMUViewer.py --install-deps`. Start `tools/viewer/EMGIMUViewer_EN.cmd`.
+1. Install or update dependencies with `py -3.12 tools/viewer/EMGIMUViewer.py --install-deps`. Open `tools/viewer/EMGIMUViewer.cmd` and select **English** in the top bar.
 2. Stop recording and click **Disconnect** in **Single** or **Disconnect both** in **Dual**. Close other serial applications. Keep the device connected directly over USB. Prefer one target at a time.
 3. Click **Firmware**. Use **Select package** or drop the `.sofw` file onto the page. Check the target versions for the band and dongle.
 
