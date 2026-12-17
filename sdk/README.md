@@ -1,4 +1,4 @@
-# EmbodiedBand SDK · 0.4.14
+# EmbodiedBand SDK · 0.4.15
 
 **English** · [简体中文](#简体中文)
 
@@ -23,7 +23,7 @@ Extract the entire ZIP so all examples can read `samples/session-01.hex`. No cod
 
 ## 简体中文
 
-[English](#embodiedband-sdk--0414) · **EmbodiedBand SDK · 0.4.14**
+[English](#embodiedband-sdk--0414) · **EmbodiedBand SDK · 0.4.15**
 
 [首页](../README.md#简体中文) · [全部文档](../docs/README.md#简体中文) · [兼容范围](../docs/compatibility.md)
 

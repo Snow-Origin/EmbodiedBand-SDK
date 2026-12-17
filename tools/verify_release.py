@@ -62,7 +62,8 @@ def verify(path, tag, commit):
         if edition == "ego":
             require({"ego/__init__.py", "ego/__main__.py", "ego/README.md",
                      "ego/orbbec.py", "ego/requirements-orbbec.txt", "ego/test_orbbec.py",
-                     "ego/requirements.txt", "ego/replay.py", "ego/test_record.py"} <= extra, "Incomplete Ego extension")
+                     "ego/requirements.txt", "ego/replay.py", "ego/recover.py",
+                     "ego/test_record.py"} <= extra, "Incomplete Ego extension")
         else:
             require(not extra, "Ego components in the band SDK")
         bundle.getinfo(f"{root}/.agents/skills/embodiedband-sdk/SKILL.md")

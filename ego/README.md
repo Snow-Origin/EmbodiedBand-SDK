@@ -51,7 +51,21 @@ python -m ego record recordings/native01 --port COM5 --side right --backend orbb
 | `part0001/*_camera_up_part0001.mp4` and sibling `_pts.csv` | Video and per-frame `timestamp_us`. Use the CSV for alignment. The nominal frame rate only controls playback. |
 | `part0001/*_wristband_right_emg_part0001.csv` and `*_imu_part0001.csv` | Standard raw band columns with `host_time_us` and `sync_rtt_us`. Unavailable time mappings are blank. |
 | `alignment.csv` | Frame to `emg_row` and `imu_row`, zero-based excluding headers. Delta is sample time minus frame time in µs. |
-| `quality.json` | `complete` requires a passing band report, consistent frame count and at least one frame matched to both streams. Inspect `coverage` and band gaps separately. |
+| `quality.json` | Check `complete`, `stage` and `issues`. `coverage` includes camera warm-up and shutdown. `window_coverage` counts only the band recording interval. |
+
+### Acceptance and offline recovery
+
+The native backend checks the first H.264 keyframe before connecting the band. It records the library SHA-256 and known build ID. A different build emits a warning. Keep the exact reference build for reproducible tests.
+
+Live acceptance requires a passing band report, matching decoded and indexed frame counts, continuous native frame counters and at least 99% of the requested duration. During recording, at least 90% of frames must match both sensors and at least 90% of each sensor's samples must have valid mapped times. Matches never cross a marked `gap_before`. With known FPS, require at least 90% of the nominal whole frames. For unknown UVC FPS the playback estimate is excluded from the frame count test. The longest pause including both edges must stay within the larger of 250 ms and three frame periods. See `actual_fps`, `max_gap_us` and `tail_gap_us`. These defaults measure data availability. They do not measure exposure timing.
+
+After an interruption, stop the recorder and keep the entire session. Use a fresh output directory, allowing space for raw video and MP4.
+
+```shell
+python -m ego recover recordings/native01 --out recordings/recovered01
+```
+
+Recovery reads `quality.json` and `part0001`. It remuxes the intact H.264 prefix covered by complete PTS rows, or copies an existing decodable MP4. Supply `--fps 30` only for an old raw session with that known rate and no stored FPS. Check `unused_raw_bytes`. Both sensor CSVs are needed for alignment, otherwise the result is video only. Recovery never modifies the source, fills gaps or marks a session complete. Missing keyframes, damaged packets and unfinalized UVC MP4 files may prevent recovery.
 
 The camera is timestamped when the host read returns. Band sample times are estimated on that same clock by time exchange. Exposure, buffering and transport delay affect timing. The nearest valid sample must be within 5,000 µs by default. Set `--tolerance-us` to change this matching threshold. Physical sync accuracy remains unmeasured. Out-of-range matches, invalid spans and excessive deltas are blank.
 
@@ -129,7 +143,21 @@ python -m ego record recordings/native01 --port COM5 --side right --backend orbb
 | `part0001/*_camera_up_part0001.mp4` 和同名 `_pts.csv` | 视频及逐帧时间戳 `timestamp_us`。帧率仅用于播放，对齐以 CSV 为准。 |
 | `part0001/*_wristband_right_emg_part0001.csv` 和 `*_imu_part0001.csv` | 手环 SDK 的原始列、`host_time_us` 和 `sync_rtt_us`。无有效对时则留空。 |
 | `alignment.csv` | 每帧对应的 `emg_row` 和 `imu_row` 为从 0 开始的数据行号，不计表头。差值为样本时间减去帧时间，单位 µs。 |
-| `quality.json` | `complete` 要求手环质量通过、视频帧数一致且至少一帧同时匹配两路数据。查看 `coverage` 判断匹配比例，另查信号缺口。 |
+| `quality.json` | 查看 `complete`、`stage` 和 `issues`。`coverage` 包含相机预热和停机阶段，`window_coverage` 仅统计手环采集期间的联合匹配率。 |
+
+#### 验收与离线恢复
+
+原生模式在连接手环前检查 H.264 首帧能否独立解码，记录运行库 SHA-256 和已识别的构建号。其他构建会提示警告，复现实验建议使用上述参考构建。
+
+实录要求手环质量通过、解码帧数与索引一致、原生帧号连续、实际时长达到请求时长的 99%。手环采集期间，至少 90% 的帧须同时匹配两路信号，每路信号有效对时样本也须达到 90%。匹配时跳过标有 `gap_before` 的缺口。已知帧率时要求收到至少 90% 的预期整帧数。UVC 未报告帧率时，播放估值不参与帧数验收。含首尾的最长停帧不得超过 250 毫秒与三个帧周期中的较大值。实测帧率、最大间隔、尾部间隔分别见 `actual_fps`、`max_gap_us`、`tail_gap_us`。这些阈值用于判断数据是否可用，物理同步精度仍需实测。
+
+中断后请先停止采集，保留整个录制目录。指定新目录并预留原始码流和 MP4 所需的空间。
+
+```shell
+python -m ego recover recordings/native01 --out recordings/recovered01
+```
+
+恢复工具读取 `quality.json` 和 `part0001`，根据完整的 PTS 行封装 H.264 从开头到最后一个完整帧的数据，或复制已有的可解码 MP4。旧版原始码流若缺少帧率记录且已确认是 30 FPS，可加 `--fps 30`。未使用的尾部字节见 `unused_raw_bytes`。手环两路 CSV 齐全时重建对齐索引，缺失时仅恢复视频。原目录保持不变，缺失数据不会自动填补，恢复结果始终为 `complete=false`。缺失关键帧、码流损坏或 UVC 视频未正常结束时可能无法恢复。
 
 实机使用同一主机时基。相机在读帧返回时打点，手环使用时钟交换估算采样时间。USB 缓冲、曝光和驱动延迟会影响结果。默认选取有效范围内最近的样本，最大差值为 5,000 µs，可用 `--tolerance-us` 调整。这个阈值不能用作硬件同步精度。范围外、跨无效行或超差时留空。
 

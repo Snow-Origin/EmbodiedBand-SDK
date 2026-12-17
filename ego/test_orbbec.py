@@ -7,7 +7,7 @@ from fractions import Fraction
 import json
 from pathlib import Path
 from tempfile import TemporaryDirectory
-from threading import Event
+from threading import Event, current_thread, main_thread
 from time import sleep
 import unittest
 from unittest.mock import MagicMock, patch
@@ -17,6 +17,7 @@ import numpy as np
 
 from embodiedband import Band
 from ego import orbbec, record
+from ego.recover import recover
 
 
 def pictures():
@@ -36,6 +37,8 @@ def pictures():
 
 class FakeCamera:
     version = orbbec.VERSION
+    build = orbbec.REFERENCE
+    sha256 = "mock"
 
     def __init__(self):
         self.packets = list(pictures())
@@ -137,14 +140,24 @@ class NativeTest(unittest.TestCase):
                     return result
 
                 call.version = camera.version
+                call.build, call.sha256 = camera.build, camera.sha256
                 out = self.out / str(gap)
+                window = iter([2000, 2000, 68000])
+                def timestamp():
+                    if current_thread() is main_thread():
+                        return next(window)
+                    return 1000 + camera.index * 33000
                 with patch("ego.orbbec._runtime", return_value=nullcontext(call)), \
-                        patch("ego.Band.connect") as connect:
+                        patch("ego.Clock") as clock, patch("ego.Band.connect") as connect:
+                    clock.return_value.host_now_us.side_effect = timestamp
                     band = connect.return_value.__enter__.return_value
                     band.stream.side_effect = stream
-                    band.health.return_value = dict(complete=True, emg=dict(samples=16), imu=dict(samples=10))
-                    report = record(out, **self.options)
+                    band.health.return_value = dict(complete=True, emg=dict(samples=16, aligned_samples=16),
+                                                    imu=dict(samples=10, aligned_samples=10))
+                    report = record(out, seconds=.066, **self.options)
                 self.assertEqual(report["source"], "usb+orbbec")
+                self.assertEqual(report["orbbec_build"], camera.build)
+                self.assertEqual(report["orbbec_sha256"], camera.sha256)
                 self.assertEqual(report["view"], "left")
                 self.assertGreater(report["matched_frames"], 0)
                 self.assertEqual(report["complete"], not gap)
@@ -158,7 +171,7 @@ class NativeTest(unittest.TestCase):
                 with next(out.rglob("*_pts.csv")).open() as f:
                     rows = list(csv.DictReader(f))
                 self.assertEqual(len(rows), report["frames"])
-                self.assertFalse(list(out.rglob("*.h264")))
+                self.assertEqual(bool(list(out.rglob("*.h264"))), gap)
                 self.assertEqual(rows[0]["device_us"], "10000")
                 self.assertEqual(rows[0]["sdk_system_us"], "50000")
                 self.assertEqual(rows[0]["sensor_frame_number"], "20")
@@ -166,6 +179,64 @@ class NativeTest(unittest.TestCase):
                     self.assertEqual(video.streams.video[0].name, "h264")
                     self.assertEqual([frame.time for frame in video.decode(video=0)],
                                      [i / 30 for i in range(len(rows))])
+
+    def test_corrupt_start_never_opens_band(self):
+        camera = FakeCamera()
+        camera.packets[0] = b"bad frame"
+        with patch("ego.orbbec._runtime", return_value=nullcontext(camera)), \
+                patch("ego.Band.connect") as connect, self.assertRaisesRegex(ValueError, "keyframe"):
+            record(self.out, **self.options)
+        connect.assert_not_called()
+        report = json.loads((self.out / "quality.json").read_text())
+        self.assertEqual(report["stage"], "camera_start")
+        self.assertFalse(report["complete"])
+
+    def test_recover_torn_tail_without_touching_original(self):
+        part = self.out / "part0001"
+        part.mkdir(parents=True)
+        (self.out / "quality.json").write_text(json.dumps(
+            dict(side="left", view="up", source="usb+orbbec", complete=False)))
+        packets = list(pictures())
+        stem = part / "session_camera_up_part0001"
+        stem.with_suffix(".h264").write_bytes(b"".join(packets[:-1]) + b"xx")
+        stem.with_name(stem.name + "_pts.csv").write_text("timestamp_us,payload_bytes,fps\n" +
+            "".join(f"{i*33333},{len(packet)},30\n" for i, packet in enumerate(packets)))
+        for name in ("emg", "imu"):
+            (part / (name + ".csv")).write_text(
+                "host_time_us,gap_before\n" + "".join(f"{i*33333},0\n" for i in range(12)) + "444")
+        original = {path: path.read_bytes() for path in self.out.rglob("*") if path.is_file()}
+        dest = self.out.parent / "recovered"
+        with patch("ego.Band.connect") as band, patch("ego.orbbec._runtime") as runtime:
+            report = recover(self.out, dest)
+            band.assert_not_called()
+            runtime.assert_not_called()
+        self.assertFalse(report["complete"])
+        self.assertEqual(report["stage"], "recovered")
+        self.assertEqual(report["frames"], 11)
+        self.assertEqual(report["matched_frames"], 11)
+        self.assertEqual(report["unused_raw_bytes"], 2)
+        self.assertEqual(original, {path: path.read_bytes() for path in self.out.rglob("*") if path.is_file()})
+        with self.assertRaises(FileExistsError):
+            recover(self.out, dest)
+        with self.assertRaises(FileExistsError):
+            recover(self.out, self.out)
+
+    def test_mux_failure_keeps_health_and_input(self):
+        camera = FakeCamera()
+        with patch("ego.orbbec._runtime", return_value=nullcontext(camera)), \
+                patch("ego.Band.connect") as connect, patch("ego.orbbec.mux", side_effect=OSError):
+            band = connect.return_value.__enter__.return_value
+            with Band.replay(Path(__file__).resolve().parents[1] / "samples/session-01.hex") as src:
+                band.stream.return_value = list(src.stream())
+            band.health.return_value = dict(complete=False)
+            with self.assertRaises(OSError):
+                record(self.out, **self.options)
+        report = json.loads((self.out / "quality.json").read_text())
+        self.assertEqual(report["stage"], "mux")
+        self.assertEqual(report["band"], {"complete": False})
+        self.assertFalse(report["complete"])
+        self.assertTrue(list(self.out.rglob("*.h264")))
+        self.assertEqual(len(list(self.out.rglob("session_wristband*.csv"))), 2)
 
     def test_bad_packet_boundary(self):
         stem = self.out
@@ -175,3 +246,4 @@ class NativeTest(unittest.TestCase):
         with self.assertRaises(ValueError):
             orbbec.mux(stem, 30)
         self.assertTrue(raw.exists())
+        self.assertFalse(stem.with_suffix(".mp4").exists())

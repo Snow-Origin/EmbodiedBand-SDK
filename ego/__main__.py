@@ -5,12 +5,17 @@ import json
 from pathlib import Path
 
 from . import align, orbbec, record
+from .recover import recover
 from .replay import SIDES, VIEWS
 
 parser = argparse.ArgumentParser(description=__doc__)
 commands = parser.add_subparsers(dest="command", required=True)
 demo = commands.add_parser("demo", help="Synthetic example without hardware")
 demo.add_argument("--out", type=Path)
+repair = commands.add_parser("recover", help="Rebuild an interrupted session offline in a fresh directory")
+repair.add_argument("session", type=Path)
+repair.add_argument("--out", required=True, type=Path)
+repair.add_argument("--fps", type=int, help="Native FPS for old sessions without a saved rate")
 live = commands.add_parser("record", help="Write a new session")
 live.add_argument("out", type=Path)
 live.add_argument("--port", required=True, help="USB band port, e.g. COM5 or /dev/ttyACM0")
@@ -32,7 +37,9 @@ for command in (live, offline):
     command.add_argument("--tolerance-us", type=int, default=5000)
 
 args = parser.parse_args()
-if args.command == "devices":
+if args.command == "recover":
+    print(json.dumps(recover(args.session, args.out, fps=args.fps)))
+elif args.command == "devices":
     found = orbbec.list_devices(args.orbbec_sdk)
     print(f"Orbbec devices: {len(found)}")
     for device in found:
@@ -54,4 +61,4 @@ else:
                         orbbec_sdk=args.orbbec_sdk, uid=args.uid, stream=args.stream)
     print(report["source"], "frames", report["frames"], "matched", report["matched_frames"])
     if not report["complete"]:
-        raise SystemExit("Incomplete session. Check quality.json and the retained files.")
+        raise SystemExit("Incomplete session: " + ", ".join(report["issues"]) + ". Check quality.json.")

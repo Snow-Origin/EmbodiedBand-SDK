@@ -20,6 +20,10 @@ jobs:
       - if: runner.os == 'macOS'
         run: sudo ifconfig lo0 alias 127.0.0.2 up
       - run: python -m unittest discover -s sdk/python/tests -v
+      - name: Check UVC and simulated Orbbec capture and recovery
+        run: |
+          python -m pip install -r ego/requirements-orbbec.txt
+          python -m unittest ego.test_record ego.test_orbbec -v
   c-sdk:
     runs-on: ${{ matrix.os }}
     strategy:

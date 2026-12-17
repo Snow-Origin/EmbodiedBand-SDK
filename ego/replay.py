@@ -1,5 +1,6 @@
 """Stream a part's PTS and sample tables without modifying the source."""
 import csv
+from contextlib import contextmanager
 from itertools import tee
 from pathlib import Path
 
@@ -22,7 +23,7 @@ def _nearest(rows, frames, tolerance):
                 continue
             stamp = row.get("host_time_us", row.get("host_us"))
             if stamp:
-                yield int(stamp), index
+                yield int(stamp), index, row.get("gap_before", "0") != "0"
 
     points = valid()
     before = None
@@ -34,7 +35,7 @@ def _nearest(rows, frames, tolerance):
                 raise ValueError("Non-increasing sample time")
         if after and after[0] == t:
             yield after[1], 0
-        elif (before and after and after[1] == before[1] + 1
+        elif (before and after and not after[2] and after[1] == before[1] + 1
               and min(t - before[0], after[0] - t) <= tolerance):
             sample = min((before, after), key=lambda item: abs(item[0] - t))
             yield sample[1], sample[0] - t
@@ -74,27 +75,63 @@ def replay(part, *, side, view="up", tolerance_us=5000):
             yield dict(zip(FIELDS, (i, t, *x, *y)))
 
 
-def align(part, output, *, side, view="up", tolerance_us=5000, check_video=False):
+@contextmanager
+def new_output(path, mode="x", **options):
+    """Never clobber an existing file or leave a failed derived file behind."""
+    path = Path(path)
+    handle = path.open(mode, **options)
+    try:
+        with handle:
+            yield handle
+    except BaseException:
+        path.unlink(missing_ok=True)
+        raise
+
+
+def check_count(path, count):
+    video = cv2.VideoCapture(str(path))
+    try:
+        decoded = 0
+        while video.read()[0]:
+            decoded += 1
+    finally:
+        video.release()
+    if count != decoded:
+        raise OSError("Decoded frame count differs from PTS")
+
+
+def align(part, output, *, side, view="up", tolerance_us=5000, check_video=False, window=None):
     """Save the replay index, optionally checking decoded MP4 count against PTS."""
     pts, _, _ = _paths(part, side, view)
     count = matched = 0
-    with Path(output).open("x", newline="", encoding="utf-8") as dest:
+    inside = joint = longest = 0
+    if window is not None:
+        start, end = window
+        if end <= start:
+            raise ValueError("Invalid recording window")
+        last = start
+    with new_output(output, newline="", encoding="utf-8") as dest:
         writer = csv.DictWriter(dest, fieldnames=FIELDS)
         writer.writeheader()
         for row in replay(part, side=side, view=view, tolerance_us=tolerance_us):
             count += 1
-            matched += int(row["emg_row"] is not None and row["imu_row"] is not None)
+            valid = row["emg_row"] is not None and row["imu_row"] is not None
+            matched += valid
+            stamp = row["timestamp_us"]
+            if window is not None and start <= stamp < end:
+                inside += 1
+                joint += valid
+                longest = max(longest, stamp - last)
+                last = stamp
             writer.writerow(row)
-    if not count:
-        raise ValueError("Empty timestamp table")
-    if check_video:
-        video = cv2.VideoCapture(str(pts.with_name(pts.name.removesuffix("_pts.csv") + ".mp4")))
-        try:
-            decoded = 0
-            while video.read()[0]:
-                decoded += 1
-        finally:
-            video.release()
-        if count != decoded:
-            raise OSError("Decoded frame count differs from PTS")
-    return dict(frames=count, matched_frames=matched, coverage=matched / count)
+        if not count:
+            raise ValueError("Empty timestamp table")
+        if check_video:
+            check_count(pts.with_name(pts.name.removesuffix("_pts.csv") + ".mp4"), count)
+    stats = dict(frames=count, matched_frames=matched, coverage=matched / count)
+    if window is not None:
+        stats.update(window_frames=inside, window_matched=joint,
+                     window_coverage=joint / inside if inside else 0,
+                     duration_us=end - start, actual_fps=inside * 1_000_000 / (end - start),
+                     max_gap_us=max(longest, end - last), tail_gap_us=end - last)
+    return stats

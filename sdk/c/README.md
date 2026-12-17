@@ -1,4 +1,4 @@
-# XJ002 V1.68 · C SDK 0.4.14
+# XJ002 V1.68 · C SDK 0.4.15
 
 **English** · [简体中文](#简体中文)
 
@@ -84,7 +84,7 @@ Validation covers offline decoding, simulated serial sessions and builds. Physic
 
 ## 简体中文
 
-[English](#xj002-v168--c-sdk-0414) · **XJ002 V1.68 · C SDK 0.4.14**
+[English](#xj002-v168--c-sdk-0414) · **XJ002 V1.68 · C SDK 0.4.15**
 
 [SDK 总览](../README.md#简体中文) · [全部文档](../../docs/README.md#简体中文) · [C 接口头文件](include/wrist_sdk.h) · [测试样本](../../samples/README.md#简体中文)
 

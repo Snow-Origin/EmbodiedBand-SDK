@@ -4,6 +4,12 @@
 
 ![Viewer live and firmware controls](docs/assets/en/viewer-guide.svg)
 
+## 0.4.15 · Joint capture reliability
+
+- Check frame counts, stalls, joint matches and both sensor clock mappings during the band recording interval. Avoid matching across marked gaps.
+- Check the first native H.264 frame before connecting the band and record the Orbbec library fingerprint. Preserve failed recordings and support offline recovery.
+- Run UVC and simulated Orbbec capture and recovery tests on Windows, Linux and macOS. Physical synchronization remains unverified.
+
 ## 0.4.14 · Optional native Orbbec capture in the combined edition
 
 - UVC remains the default. Select one Orbbec Ego device by UID to record one H.264 stream into MP4. Install the vendor SDK 2.10.6 separately.

@@ -18,7 +18,7 @@ from .replay import SIDES, VIEWS, align, replay
 from . import orbbec
 
 
-def _video(stem, frames, fps):
+def _video(stem, frames, fps, ready=None):
     """Write frames and their host timestamps in acquisition order."""
     first = next(frames)
     h, w = first[1].shape[:2]
@@ -38,6 +38,8 @@ def _video(stem, frames, fps):
                     raise ValueError(f"Unexpected camera shape {frame.shape} or non-increasing time {previous} -> {t}")
                 writer.write(frame)
                 index.writerow([t])
+                if i == 0 and ready is not None:
+                    ready.set()
                 previous = t
     finally:
         writer.release()
@@ -53,7 +55,13 @@ def _camera_frames(cam, clock, stop):
         yield t, image
 
 
-def _live(out, stem, port, camera, seconds, backend, orbbec_sdk, uid, stream):
+def _save(out, report):
+    temp = out / "quality.tmp"
+    temp.write_text(json.dumps(report, indent=2), encoding="utf-8")
+    temp.replace(out / "quality.json")
+
+
+def _live(out, stem, port, camera, seconds, backend, orbbec_sdk, uid, stream, report):
     stop = Event()
     ready = Event()
     result = {}
@@ -62,17 +70,16 @@ def _live(out, stem, port, camera, seconds, backend, orbbec_sdk, uid, stream):
         cam = None
         try:
             if backend == "orbbec":
-                result.update(orbbec.capture(stem, clock, stop, ready, orbbec_sdk, uid, stream))
+                orbbec.capture(stem, clock, stop, ready, orbbec_sdk, uid, stream, result)
                 return
             cam = cv2.VideoCapture(camera)
             if not cam.isOpened():
                 raise OSError("Cannot open UVC camera")
             fps = cam.get(cv2.CAP_PROP_FPS)
             result["playback_fps"] = fps if 0 < fps <= 240 else 30
+            result["fps_estimated"] = not 0 < fps <= 240
             frames = _camera_frames(cam, clock, stop)
-            first = next(frames)
-            ready.set()
-            result["frames"] = _video(stem, chain([first], frames), result["playback_fps"])
+            result["frames"] = _video(stem, frames, result["playback_fps"], ready)
         except Exception as exc:
             result["error"] = exc
             stop.set()
@@ -89,21 +96,56 @@ def _live(out, stem, port, camera, seconds, backend, orbbec_sdk, uid, stream):
             raise TimeoutError("Camera startup timed out")
         if "error" in result:
             raise result["error"]
+        report["stage"] = "band_connect"
         with Band.connect(port=port) as band, Recorder(out, sync=True) as recorder:
             band.clock = clock
+            report["stage"] = "recording"
+            report.update({key: value for key, value in result.items() if key != "error"})
+            _save(out.parent, report)
+            report["start_us"] = clock.host_now_us()
             for block in band.stream(sync=True, seconds=seconds, stop=stop):
                 recorder.write(block)
-            health = band.health()
+            report["end_us"] = clock.host_now_us()
+            report["band"] = band.health()
     finally:
         stop.set()
         worker.join(timeout=5)
-    if worker.is_alive():
-        raise TimeoutError("Camera shutdown timed out")
+        if worker.is_alive():
+            raise TimeoutError("Camera shutdown timed out")
+        report.update({key: value for key, value in result.items() if key != "error"})
     if "error" in result:
         raise result["error"]
-    if backend == "orbbec":
-        orbbec.mux(stem, result["playback_fps"])
-    return health, result
+
+
+def assess(report):
+    """Evaluate only the wrist recording window, excluding camera warm-up and shutdown."""
+    issues = []
+    health = report["band"]
+    if not health["complete"]:
+        issues.append("band_incomplete")
+    if report.get("frame_discontinuities"):
+        issues.append("frame_discontinuity")
+    for sensor in ("emg", "imu"):
+        data = health[sensor]
+        ratio = data["aligned_samples"] / data["samples"] if data["samples"] else 0
+        report[sensor + "_sync_coverage"] = ratio
+        if ratio < .90:
+            issues.append(f"low_{sensor}_sync")
+    if report.get("window_coverage", 0) < .90:
+        issues.append("low_joint_coverage")
+    if "duration_us" in report:
+        fps = report["playback_fps"]
+        duration = report["duration_us"] / 1_000_000
+        if duration < report["requested_seconds"] * .99:
+            issues.append("short_recording")
+        if not report.get("fps_estimated"):
+            expected = math.floor(fps * duration)
+            report["expected_frames"] = expected
+            if report["window_frames"] < max(1, .90 * expected):
+                issues.append("low_frame_count")
+        if report["max_gap_us"] > max(250000, 3_000_000 / fps):
+            issues.append("camera_stall")
+    report.update(issues=issues, complete=not issues)
 
 
 def _demo(out, stem):
@@ -167,28 +209,41 @@ def record(directory, *, port=None, camera=None, side=None, view=None, seconds=1
     part.mkdir()
     stem = part / f"session_camera_{view}_{part.name}"
     report = dict(source="synthetic" if demo else "usb+" + backend, side=side, view=view, complete=False,
+                  stage="camera_start", requested_seconds=2 if demo else seconds,
                   tolerance_us=tolerance_us, matched_frames=0, physical_sync_accuracy_verified=False)
+    _save(out, report)
     try:
-        health, video = _demo(part, stem) if demo else _live(
-            part, stem, port, camera, seconds, backend, orbbec_sdk, uid, stream)
-        report.update(video, band=health)
-        for sensor in ("emg", "imu"):
-            raw = part / f"{sensor}.csv"
-            if raw.exists():
-                raw.rename(part / f"session_wristband_{side}_{sensor}_{part.name}.csv")
-        if all(health[s]["samples"] for s in ("emg", "imu")):
+        try:
+            if demo:
+                health, video = _demo(part, stem)
+                report.update(video, band=health, start_us=100000, end_us=2100000)
+            else:
+                _live(part, stem, port, camera, seconds, backend, orbbec_sdk, uid, stream, report)
+        finally:
+            for sensor in ("emg", "imu"):
+                raw = part / f"{sensor}.csv"
+                if raw.exists():
+                    raw.rename(part / f"session_wristband_{side}_{sensor}_{part.name}.csv")
+        if backend == "orbbec":
+            report["stage"] = "mux"
+            _save(out, report)
+            orbbec.mux(stem, report["playback_fps"])
+        report["stage"] = "alignment"
+        if all(report["band"][s]["samples"] for s in ("emg", "imu")):
             stats = align(part, out / "alignment.csv", side=side, view=view,
-                          tolerance_us=tolerance_us, check_video=True)
-            if stats["frames"] != video["frames"]:
+                          tolerance_us=tolerance_us, check_video=True,
+                          window=(report["start_us"], report["end_us"]))
+            if stats["frames"] != report["frames"]:
                 raise OSError("Frame count differs from capture")
             report.update(stats)
-            if backend == "orbbec":
-                stem.with_suffix(".h264").unlink()
-        report["complete"] = (health["complete"] and report["matched_frames"] > 0
-                              and not video.get("frame_discontinuities"))
+        assess(report)
+        if report["complete"] and backend == "orbbec":
+            stem.with_suffix(".h264").unlink()
+        report["stage"] = "finished"
         return report
     except BaseException as exc:
+        report["complete"] = False
         report["error"] = type(exc).__name__
         raise
     finally:
-        (out / "quality.json").write_text(json.dumps(report, indent=2), encoding="utf-8")
+        _save(out, report)

@@ -3,15 +3,24 @@ from contextlib import ExitStack, contextmanager
 import csv
 import ctypes as ct
 from fractions import Fraction
+import hashlib
 import os
 from pathlib import Path
 from time import monotonic
+import warnings
+
+from .replay import new_output
 
 # ob_stream_type and ob_frame_type are different enums in ObTypes.h.
 STREAMS = {"color": (2, 2), "left": (11, 13), "right": (12, 14), "top": (16, 18)}
 H264 = 6
 FRAME_NUMBER = 2
 VERSION = "2.10.6"
+REFERENCE = "202611211506_2cabec04"
+BUILDS = {
+    "fb8f9e05dd81353870595151a52bd700ba8c555f2158c5899a7c2c12c6eb2cc1": REFERENCE,
+    "eb78cc485c85a5a2d8c330745fb5aea4487157f84ffe5d47c61aeb5dac23e6ba": "202611162234_42c35cfb",
+}
 P, U, I, S = ct.c_void_p, ct.c_uint32, ct.c_int, ct.c_char_p
 # Return type followed by arguments, excluding the trailing ob_error **.
 _SIGNATURES = {
@@ -87,7 +96,14 @@ def _runtime(root):
     with ExitStack() as stack:
         if os.name == "nt":
             stack.enter_context(os.add_dll_directory(str(path.parent)))
-        yield _Api(ct.CDLL(str(path)))
+        digest = hashlib.sha256(path.read_bytes()).hexdigest()
+        api = _Api(ct.CDLL(str(path)))
+        api.sha256 = digest
+        api.build = BUILDS.get(digest, "unknown")
+        if api.build != REFERENCE:
+            warnings.warn(f"Orbbec build {api.build} differs from Windows x64 reference {REFERENCE} "
+                          f"(SHA-256 {digest})", RuntimeWarning)
+        yield api
 
 
 def _own(stack, api, kind, handle):
@@ -112,7 +128,20 @@ def list_devices(root=None):
                 for i in range(api("device_list_get_count", devices))]
 
 
-def capture(stem, clock, stop, ready, root, uid, stream):
+def _check_start(av, payload):
+    """Require a self-contained, immediately decodable H.264 keyframe."""
+    decoder = av.CodecContext.create("h264", "r")
+    decoder.thread_count = 1
+    decoder.options = {"err_detect": "explode"}
+    try:
+        frames = decoder.decode(av.Packet(payload))
+    except av.error.FFmpegError as exc:
+        raise ValueError("Invalid H.264 keyframe at startup") from exc
+    if len(frames) != 1 or not frames[0].key_frame or frames[0].is_corrupt or decoder.has_b_frames:
+        raise ValueError("Expected one H.264 keyframe without reordering")
+
+
+def capture(stem, clock, stop, ready, root, uid, stream, info):
     """Copy one H.264 access unit per SDK frame and retain original clock domains."""
     try:
         import av  # Check before opening devices.
@@ -121,6 +150,8 @@ def capture(stem, clock, stop, ready, root, uid, stream):
 
     stream_type, frame_type = STREAMS[stream]
     with _devices(root) as (api, devices), ExitStack() as stack:
+        info.update(orbbec_version=api.version, orbbec_build=api.build,
+                    orbbec_sha256=api.sha256, stream=stream)
         device = _own(stack, api, "device", api("device_list_get_device_by_uid", devices, uid.encode()))
         pipe = _own(stack, api, "pipeline", api("create_pipeline_with_device", device))
         config = _own(stack, api, "config", api("create_config"))
@@ -131,7 +162,7 @@ def capture(stem, clock, stop, ready, root, uid, stream):
         table = stack.enter_context(stem.with_name(stem.name + "_pts.csv").open("x", newline=""))
         pts = csv.writer(table)
         pts.writerow(("timestamp_us", "device_us", "sdk_system_us", "frame_index",
-                      "sensor_frame_number", "payload_bytes"))
+                      "sensor_frame_number", "payload_bytes", "fps"))
         frames = gaps = 0
         last = previous_sensor = None
         deadline = monotonic() + 5
@@ -163,16 +194,23 @@ def capture(stem, clock, stop, ready, root, uid, stream):
                 size = api("frame_get_data_size", frame)
                 if not size:
                     raise ValueError("Empty H.264 payload")
-                raw.write(ct.string_at(api("frame_get_data", frame), size))
+                payload = ct.string_at(api("frame_get_data", frame), size)
+                if not frames:
+                    info["playback_fps"] = fps
+                    _check_start(av, payload)
+                raw.write(payload)
                 pts.writerow((received, api("frame_get_timestamp_us", frame),
-                              api("frame_get_system_timestamp_us", frame), index, sensor, size))
+                              api("frame_get_system_timestamp_us", frame), index, sensor, size, fps))
                 last, previous_sensor = index, sensor
                 frames += 1
-                ready.set()
+                if frames == 1 or frames % fps == 0:
+                    raw.flush()
+                    table.flush()
+                info.update(frames=frames, frame_discontinuities=gaps)
+                if frames == 1:
+                    ready.set()
         if not frames:
             raise OSError("No Orbbec frames received")
-        return dict(frames=frames, playback_fps=fps, orbbec_version=api.version,
-                    stream=stream, frame_discontinuities=gaps)
 
 
 def mux(stem, fps):
@@ -181,7 +219,8 @@ def mux(stem, fps):
 
     raw = stem.with_suffix(".h264")
     with av.open(str(raw), format="h264") as source, \
-            av.open(str(stem.with_suffix(".mp4")), "w") as dest, \
+            new_output(stem.with_suffix(".mp4"), "xb") as output, \
+            av.open(output, "w", format="mp4") as dest, \
             stem.with_name(stem.name + "_pts.csv").open() as table:
         video = source.streams.video[0]
         if video.codec_context.has_b_frames:
