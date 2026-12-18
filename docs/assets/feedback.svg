@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 175" width="900" height="175" role="img" aria-labelledby="title desc" font-family="Segoe UI, Microsoft YaHei, PingFang SC, Noto Sans CJK SC, sans-serif">
+  <title id="title">公开反馈前的检查</title>
+  <desc id="desc">记录环境与复现步骤，去除序列号、设备地址、用户名、配网信息和个人记录，再公开反馈。</desc>
+  <rect x="1" y="1" width="898" height="173" rx="15" fill="#f5f8fc" stroke="#cbd9e7"/>
+  <rect x="22" y="31" width="192" height="104" rx="9" fill="#e5efff" stroke="none"/>
+  <text x="118" y="73" text-anchor="middle" font-size="19" font-weight="700" fill="#1e57c6">版本与环境</text>
+  <text x="118" y="109" text-anchor="middle" font-size="16" font-weight="500" fill="#415874">型号、系统、连接方式</text>
+  <path d="M221 83L238 83" stroke="#415874" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+  <path d="M231 78L238 83L231 88" stroke="#415874" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+  <rect x="245" y="31" width="194" height="104" rx="9" fill="#e5efff" stroke="none"/>
+  <text x="342" y="73" text-anchor="middle" font-size="19" font-weight="700" fill="#1e57c6">复现现象</text>
+  <text x="342" y="109" text-anchor="middle" font-size="16" font-weight="500" fill="#415874">操作、灯显、离线结果</text>
+  <path d="M446 83L463 83" stroke="#415874" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+  <path d="M456 78L463 83L456 88" stroke="#415874" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+  <rect x="470" y="31" width="226" height="104" rx="9" fill="#fff0d6" stroke="none"/>
+  <text x="583" y="73" text-anchor="middle" font-size="19" font-weight="700" fill="#995000">隐去敏感信息</text>
+  <text x="583" y="109" text-anchor="middle" font-size="16" font-weight="500" fill="#415874">设备标识、路径、配网信息</text>
+  <path d="M703 83L720 83" stroke="#415874" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+  <path d="M713 78L720 83L713 88" stroke="#415874" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+  <rect x="727" y="31" width="151" height="104" rx="9" fill="#e5efff" stroke="none"/>
+  <text x="802.5" y="73" text-anchor="middle" font-size="19" font-weight="700" fill="#1e57c6">提交问题</text>
+  <text x="802.5" y="109" text-anchor="middle" font-size="16" font-weight="500" fill="#415874">仅附脱敏材料</text>
+</svg>

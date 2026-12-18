@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 175" width="900" height="175" role="img" aria-labelledby="title desc" font-family="Segoe UI, Microsoft YaHei, PingFang SC, Noto Sans CJK SC, sans-serif">
+  <title id="title">试录与保存</title>
+  <desc id="desc">检查两路数据后点击开始录制，试录约 10 秒后停止，等待写入完成，从设置打开录制目录。</desc>
+  <rect x="1" y="1" width="898" height="173" rx="15" fill="#f5f8fc" stroke="#cbd9e7"/>
+  <rect x="24" y="28" width="180" height="52" rx="9" fill="#6741bd" stroke="none"/>
+  <circle cx="57" cy="54" r="7" fill="#ffffff" stroke="none" stroke-width="1"/>
+  <text x="125" y="61" text-anchor="middle" font-size="19" font-weight="700" fill="#ffffff">开始录制</text>
+  <path d="M218 54L400 54" stroke="#415874" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+  <path d="M393 49L400 54L393 59" stroke="#415874" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+  <text x="309" y="41" text-anchor="middle" font-size="19" font-weight="600" fill="#6844bc" font-family="Consolas, Menlo, monospace">00:00:10</text>
+  <rect x="416" y="28" width="180" height="52" rx="9" fill="#9f3445" stroke="none"/>
+  <rect x="443" y="47" width="14" height="14" rx="2" fill="#ffffff" stroke="none"/>
+  <text x="517" y="61" text-anchor="middle" font-size="19" font-weight="700" fill="#ffffff">停止录制</text>
+  <path d="M609 54L679 54" stroke="#415874" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+  <path d="M672 49L679 54L672 59" stroke="#415874" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+  <rect x="695" y="28" width="179" height="52" rx="9" fill="#162940" stroke="none"/>
+  <text x="785" y="61" text-anchor="middle" font-size="19" font-weight="700" fill="#ffffff">设置</text>
+  <text x="114" y="126" text-anchor="middle" font-size="18" font-weight="500" fill="#415874">确认两路都在更新</text>
+  <text x="309" y="126" text-anchor="middle" font-size="18" font-weight="500" fill="#415874">试录约 10 秒</text>
+  <text x="506" y="126" text-anchor="middle" font-size="18" font-weight="500" fill="#415874">等待文件写入完成</text>
+  <text x="785" y="126" text-anchor="middle" font-size="18" font-weight="500" fill="#415874">打开录制目录</text>
+</svg>

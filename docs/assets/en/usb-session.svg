@@ -1,0 +1,35 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 344" width="900" height="344" role="img" aria-labelledby="title desc" font-family="Segoe UI, Microsoft YaHei, PingFang SC, Noto Sans CJK SC, sans-serif">
+  <title id="title">USB session</title>
+  <desc id="desc">PC · Band · 4 · Probe with zero address · 4 · Read the source address from the 64 B diagnostic reply · 7 · CLAIM   01 01 · 1 / 2 · EMG and IMU samples · 4 · Addressed query every 4 s · 7 · RELEASE   01 02</desc>
+  <rect x="1" y="1" width="898" height="342" rx="15" fill="#f5f8fc" stroke="#cbd9e7"/>
+  <rect x="23" y="18" width="134" height="36" rx="7" fill="#e5efff" stroke="none"/>
+  <text x="90" y="43" text-anchor="middle" font-size="18" font-weight="700" fill="#1e57c6">PC</text>
+  <rect x="742" y="18" width="134" height="36" rx="7" fill="#dcf5ef" stroke="none"/>
+  <text x="809" y="43" text-anchor="middle" font-size="18" font-weight="700" fill="#00796b">Band</text>
+  <path d="M90 55L90 320" stroke="#cbd9e7" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" fill="none" stroke-dasharray="4 5"/>
+  <path d="M809 55L809 320" stroke="#cbd9e7" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" fill="none" stroke-dasharray="4 5"/>
+  <path d="M90 89L809 89" stroke="#1e57c6" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+  <path d="M802 84L809 89L802 94" stroke="#1e57c6" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+  <circle cx="90" cy="89" r="4" fill="#1e57c6" stroke="none" stroke-width="1"/>
+  <text x="450" y="80" text-anchor="middle" font-size="18" font-weight="600" fill="#1e57c6">4 · Probe with zero address</text>
+  <path d="M809 135L90 135" stroke="#00796b" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+  <path d="M97 130L90 135L97 140" stroke="#00796b" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+  <circle cx="809" cy="135" r="4" fill="#00796b" stroke="none" stroke-width="1"/>
+  <text x="450" y="126" text-anchor="middle" font-size="18" font-weight="600" fill="#00796b">4 · Read the source address from the 64 B diagnostic reply</text>
+  <path d="M90 181L809 181" stroke="#1e57c6" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+  <path d="M802 176L809 181L802 186" stroke="#1e57c6" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+  <circle cx="90" cy="181" r="4" fill="#1e57c6" stroke="none" stroke-width="1"/>
+  <text x="450" y="172" text-anchor="middle" font-size="18" font-weight="600" fill="#1e57c6">7 · CLAIM   01 01</text>
+  <path d="M809 227L90 227" stroke="#00796b" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+  <path d="M97 222L90 227L97 232" stroke="#00796b" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+  <circle cx="809" cy="227" r="4" fill="#00796b" stroke="none" stroke-width="1"/>
+  <text x="450" y="218" text-anchor="middle" font-size="18" font-weight="600" fill="#00796b">1 / 2 · EMG and IMU samples</text>
+  <path d="M90 273L809 273" stroke="#1e57c6" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+  <path d="M802 268L809 273L802 278" stroke="#1e57c6" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+  <circle cx="90" cy="273" r="4" fill="#1e57c6" stroke="none" stroke-width="1"/>
+  <text x="450" y="264" text-anchor="middle" font-size="18" font-weight="600" fill="#1e57c6">4 · Addressed query every 4 s</text>
+  <path d="M90 319L809 319" stroke="#1e57c6" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+  <path d="M802 314L809 319L802 324" stroke="#1e57c6" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+  <circle cx="90" cy="319" r="4" fill="#1e57c6" stroke="none" stroke-width="1"/>
+  <text x="450" y="310" text-anchor="middle" font-size="18" font-weight="600" fill="#1e57c6">7 · RELEASE   01 02</text>
+</svg>

@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1120 331" font-family="Arial, Microsoft YaHei, sans-serif" role="img">
+<title>ROS 2  /  每条腕带独立发布</title>
+<rect x="0" y="0" width="1120" height="331" rx="20" fill="#f3f7fa"/>
+<text x="32" y="48" text-anchor="start" font-size="28" fill="#102f49" font-weight="600">ROS 2  /  每条腕带独立发布</text>
+<rect x="32" y="99" width="216" height="113" rx="12" fill="#d6efea"/>
+<text x="140" y="143" text-anchor="middle" font-size="24" fill="#102f49" font-weight="600">USB  /  .hex</text>
+<text x="140" y="181" text-anchor="middle" font-size="20" fill="#102f49" font-weight="600">腕带或回放</text>
+<rect x="331" y="99" width="270" height="113" rx="12" fill="#153950"/>
+<text x="466" y="142" text-anchor="middle" font-size="23" fill="white" font-weight="600">embodiedband_ros</text>
+<text x="466" y="181" text-anchor="middle" font-size="20" fill="#c5e7ef" font-weight="600">single  ·  left  ·  right</text>
+<path d="M248 155H331 M601 155H650 M650 93V269 M650 93H707 M650 181H707 M650 269H707" fill="none" stroke="#617e95" stroke-width="3"/>
+<rect x="707" y="56" width="383" height="74" rx="12" fill="#e1eaf6"/>
+<text x="898" y="86" text-anchor="middle" font-size="22" fill="#102f49" font-weight="600">emg  ·  imu_raw</text>
+<text x="898" y="113" text-anchor="middle" font-size="19" fill="#375669" font-weight="400">原始码值 + 采样时间</text>
+<rect x="707" y="144" width="383" height="74" rx="12" fill="#d6efea"/>
+<text x="898" y="174" text-anchor="middle" font-size="22" fill="#102f49" font-weight="600">imu  ·  magnetic_field</text>
+<text x="898" y="201" text-anchor="middle" font-size="19" fill="#375669" font-weight="400">标准单位  m/s²  ·  rad/s  ·  T</text>
+<rect x="707" y="232" width="383" height="74" rx="12" fill="#e1eaf6"/>
+<text x="898" y="262" text-anchor="middle" font-size="22" fill="#102f49" font-weight="600">status</text>
+<text x="898" y="289" text-anchor="middle" font-size="19" fill="#375669" font-weight="400">手别、电池、计数、缺口</text>
+</svg>

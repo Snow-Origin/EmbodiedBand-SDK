@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 228" width="900" height="228" role="img" aria-labelledby="title desc" font-family="Segoe UI, Microsoft YaHei, PingFang SC, Noto Sans CJK SC, sans-serif">
+  <title id="title">BLE notifications</title>
+  <desc id="desc">Find service · Select address · Read INFO · Check features · F2 fragments · Verify block CRC32 · F3 fragments · Separate buffer</desc>
+  <rect x="1" y="1" width="898" height="226" rx="15" fill="#f5f8fc" stroke="#cbd9e7"/>
+  <rect x="22" y="74" width="167" height="79" rx="9" fill="#e5efff" stroke="none"/>
+  <text x="105.5" y="105" text-anchor="middle" font-size="18" font-weight="700" fill="#1e57c6">Find service</text>
+  <text x="105.5" y="133" text-anchor="middle" font-size="15" font-weight="500" fill="#415874">Select address</text>
+  <path d="M198 114L229 114" stroke="#415874" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+  <path d="M222 109L229 114L222 119" stroke="#415874" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+  <rect x="239" y="74" width="147" height="79" rx="9" fill="#e5efff" stroke="none"/>
+  <text x="312.5" y="105" text-anchor="middle" font-size="18" font-weight="700" fill="#1e57c6">Read INFO</text>
+  <text x="312.5" y="133" text-anchor="middle" font-size="15" font-weight="500" fill="#415874">Check features</text>
+  <path d="M396 114H417V63H442M417 114V165H442" stroke="#415874" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+  <path d="M431 63L451 63" stroke="#415874" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+  <path d="M444 58L451 63L444 68" stroke="#415874" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+  <rect x="460" y="24" width="166" height="79" rx="9" fill="#dcf5ef" stroke="none"/>
+  <text x="543" y="55" text-anchor="middle" font-size="20" font-weight="700" fill="#00796b">EMG · Notify</text>
+  <text x="543" y="83" text-anchor="middle" font-size="15" font-weight="500" fill="#415874">F2 fragments</text>
+  <path d="M638 63L678 63" stroke="#00796b" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+  <path d="M671 58L678 63L671 68" stroke="#00796b" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+  <rect x="688" y="24" width="190" height="79" rx="9" fill="#ffffff" stroke="#cbd9e7"/>
+  <text x="783" y="70" text-anchor="middle" font-size="15" font-weight="700" fill="#00796b">Verify block CRC32</text>
+  <path d="M431 165L451 165" stroke="#415874" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+  <path d="M444 160L451 165L444 170" stroke="#415874" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+  <rect x="460" y="126" width="166" height="79" rx="9" fill="#efeafe" stroke="none"/>
+  <text x="543" y="157" text-anchor="middle" font-size="20" font-weight="700" fill="#6844bc">IMU · Notify</text>
+  <text x="543" y="185" text-anchor="middle" font-size="15" font-weight="500" fill="#415874">F3 fragments</text>
+  <path d="M638 165L678 165" stroke="#6844bc" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+  <path d="M671 160L678 165L671 170" stroke="#6844bc" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+  <rect x="688" y="126" width="190" height="79" rx="9" fill="#ffffff" stroke="#cbd9e7"/>
+  <text x="783" y="172" text-anchor="middle" font-size="15" font-weight="700" fill="#6844bc">Separate buffer</text>
+</svg>
