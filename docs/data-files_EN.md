@@ -34,7 +34,7 @@ In [Dual mode](sop/dual-recording_EN.md), each session gets a `hands_<timestamp>
 | imu.csv | `qw qx qy qz heading_unc_deg mag_gain8` | Only with `pose=True`. Four raw Q15 components followed by two device auxiliary bytes |
 | imu.csv | `ax ay az gx gy gz mx my mz` | XYZ acceleration, angular velocity and magnetic codes |
 
-Import `status_hex` as text to keep leading zeros. A single stream produces only one file. For [synchronized recording](sop/dual-recording_EN.md), two columns are appended, `host_time_us` and `sync_rtt_us`. Use synthetic data for public issue reports.
+Import `status_hex` as text to keep leading zeros. A single stream produces only one file. For [synchronized recording](sop/dual-recording_EN.md), the appended columns are `host_time_us`, `sync_rtt_us` and `sync_source`. Sources are `legacy` (host), `ptp` (UTC), `ptp_holdover` (prediction) and `invalid`. Mapping requires a valid whole block. When a block spans mappings it reports the largest RTT and its source. Use synthetic data for public issue reports.
 
 ## Inspect quality
 

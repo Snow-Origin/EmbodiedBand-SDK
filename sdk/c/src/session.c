@@ -60,14 +60,42 @@ size_t wrist_usb_command(uint8_t *out, size_t cap, unsigned stream,
     memcpy(out + 14, p, len);
   return 14 + len;
 }
+size_t wrist_wifi_nack(uint8_t *out, size_t cap, unsigned stream,
+                       uint16_t first, uint16_t last) {
+  unsigned span = (uint16_t)(last - first);
+  if (!out || cap < 8 || (stream != 1 && stream != 2) ||
+      span >= (stream == 1 ? 200U : 4U))
+    return 0;
+  out[0] = 0xee;
+  out[1] = 1;
+  out[2] = stream == 1 ? 1 : (span ? 4 : 2);
+  wr(out + 3, first, 2);
+  wr(out + 5, last, 2);
+  out[7] = 0x55;
+  return 8;
+}
+size_t wrist_wifi_imu_group(uint8_t *out, size_t cap, const uint8_t mac[6],
+                            unsigned points) {
+  if (!out || cap < 12 || !mac_ok(mac) || (points != 5 && points != 20))
+    return 0;
+  memcpy(out, "IMUB\1", 5);
+  out[5] = (uint8_t)points;
+  memcpy(out + 6, mac, 6);
+  return 12;
+}
 static void clear_history(wrist_context *c) {
   memset(c->have_seq, 0, sizeof(c->have_seq));
   memset(c->recent_used, 0, sizeof(c->recent_used));
   memset(c->recent_next, 0, sizeof(c->recent_next));
   memset(&c->emg_fragment, 0, sizeof(c->emg_fragment));
   memset(&c->imu_fragment, 0, sizeof(c->imu_fragment));
-  c->sync_valid = 0;
+  c->sync_valid = c->sync_source = c->have_quality = 0;
   c->pending = 0;
+}
+static int64_t ptp_offset(const wrist_context *c, int64_t device) {
+  int64_t limit = (device - c->effective_us) / 2000;
+  int64_t change = c->offset_us - c->initial_offset;
+  return c->initial_offset + (change > limit ? limit : change < -limit ? -limit : change);
 }
 static int synced(wrist_context *c, uint32_t low, uint64_t now, int64_t *host) {
   if (!c->sync_valid || now < c->sync_at || now - c->sync_at > 3000000)
@@ -75,6 +103,18 @@ static int synced(wrist_context *c, uint32_t low, uint64_t now, int64_t *host) {
   uint32_t u = low - (uint32_t)c->anchor_us;
   int64_t delta = u < 0x80000000U ? (int64_t)u : (int64_t)u - 4294967296LL,
           full;
+  if (c->sync_source >= 0x43) {
+    uint64_t age = now - c->sync_at;
+    if (age >= 3000000 || delta < 0 || delta >= 3000000 ||
+        delta > (int64_t)age + 500000)
+      return 0;
+    full = c->anchor_us + delta;
+    if (full < c->effective_us)
+      return 0;
+    if (full > c->high_us)
+      c->high_us = full;
+    return add64(full, ptp_offset(c, full), host);
+  }
   return delta >= -4000000 && delta <= 4000000 &&
          add64(c->anchor_us, delta, &full) && add64(full, c->offset_us, host);
 }
@@ -125,9 +165,57 @@ static int emit_emg(wrist_context *c, const uint8_t *p, size_t len, int compact,
     }
   return WRIST_OK;
 }
+static int ptp_receive(wrist_context *c, const uint8_t *p, uint64_t now) {
+  uint16_t seq = (uint16_t)rd(p + 3, 2);
+  int64_t ref = i64(p + 5), offset = i64(p + 13), rtt = i64(p + 21), utc;
+  int predicted = p[2] == 0x44;
+  if (ref < 0 || ref > 1000000000000000LL || !add64(ref, offset, &utc) ||
+      utc != i64(p + 29) || utc < 946684800000000LL || utc >= 7258118400000000LL ||
+      rtt < 0 || rtt > 120000 || predicted != (rtt > 40000))
+    return WRIST_INVALID;
+  int continuous = 0;
+  if (c->sync_source >= 0x43) {
+    unsigned step = (uint16_t)(seq - c->ptp_seq);
+    if (!step || step >= 32768 || ref <= c->anchor_us || now < c->sync_at)
+      return WRIST_INVALID;
+    continuous = ref - c->anchor_us < 3000000 && now - c->sync_at < 3000000;
+  }
+  if (predicted) {
+    if (!continuous || !c->have_quality || ref - c->quality_ref > 5000000 ||
+        now - c->quality_at > 5000000)
+      return WRIST_INVALID;
+    int64_t limit = (ref - c->anchor_us) / 10000 + 1;
+    if (offset < c->offset_us - limit || offset > c->offset_us + limit)
+      return WRIST_INVALID;
+  }
+  if (!continuous) {
+    c->have_quality = 0;
+    c->high_us = -1;
+  }
+  if (rtt <= 12000) {
+    c->have_quality = 1;
+    c->quality_at = now;
+    c->quality_ref = ref;
+  }
+  int64_t start = ref > c->high_us ? ref : c->high_us + 1;
+  c->initial_offset = continuous ? ptp_offset(c, start) : offset;
+  c->effective_us = start;
+  c->anchor_us = ref;
+  c->offset_us = offset;
+  c->ptp_seq = seq;
+  c->sync_source = p[2];
+  c->sync_at = now;
+  c->sync_valid = 1;
+  c->pending = 0;
+  return WRIST_OK;
+}
 static int sync_receive(wrist_context *c, const uint8_t *p, size_t len,
                         int64_t host, uint64_t now, int usb) {
   if (len < 3 || p[0] != 0xdd || p[1] != 1)
+    return WRIST_INVALID;
+  if (!usb && len == 37 && (p[2] == 0x43 || p[2] == 0x44))
+    return ptp_receive(c, p, now);
+  if (c->sync_source >= 0x43)
     return WRIST_INVALID;
   if (len == 13 && p[2] == 0x40) {
     int64_t t0 = i64(p + 5);
@@ -174,10 +262,37 @@ static int sync_receive(wrist_context *c, const uint8_t *p, size_t len,
   if (t3 < c->pending_t0 || rtt < 0 || rtt > 500000 ||
       !add64(t3, offset, &sum) || sum != i64(p + 29))
     return WRIST_INVALID;
+  c->sync_source = 0x42;
   c->anchor_us = t3;
   c->offset_us = offset;
   c->sync_at = now;
   c->sync_valid = 1;
+  return WRIST_OK;
+}
+/* Check every inner packet before emitting any callbacks. */
+static int imu_replay(wrist_context *c, const uint8_t *p, size_t len,
+                      int64_t host, uint64_t now) {
+  size_t pos = 3, count = 0, sizes[4];
+  uint16_t next = 0;
+  while (pos + 2 <= len && count < 4) {
+    wrist_imu rows[WRIST_MAX_IMU];
+    size_t n, size = rd(p + pos, 2);
+    pos += 2;
+    if (size > len - pos ||
+        wrist_decode_imu(p + pos, size, rows, WRIST_MAX_IMU, &n) != WRIST_OK ||
+        (count && rows[0].packet_seq != next))
+      return WRIST_INVALID;
+    next = (uint16_t)(rows[0].packet_seq + 1);
+    sizes[count++] = size;
+    pos += size;
+  }
+  if (!count || pos != len)
+    return WRIST_INVALID;
+  pos = 3;
+  for (size_t i = 0; i < count; ++i) {
+    wrist_receive(c, 2, p + pos + 2, sizes[i], host, now, 0);
+    pos += 2 + sizes[i];
+  }
   return WRIST_OK;
 }
 int wrist_receive(wrist_context *c, unsigned stream, const uint8_t *p,
@@ -187,6 +302,8 @@ int wrist_receive(wrist_context *c, unsigned stream, const uint8_t *p,
   int rc = WRIST_OK;
   if (stream == 1)
     rc = emit_emg(c, p, len, 0, now);
+  else if (stream == 2 && !usb && len >= 3 && !memcmp(p, "IR\1", 3))
+    rc = imu_replay(c, p, len, host, now);
   else if (stream == 2) {
     wrist_imu rows[24];
     size_t n;
@@ -249,8 +366,11 @@ int wrist_ble_feed(wrist_context *c, unsigned stream, const uint8_t *p,
                    size_t len, int64_t host, uint64_t now) {
   if (!c || !p || !len || len > 244)
     return WRIST_INVALID;
-  if (stream == 3)
+  if (stream == 3) {
+    if (len >= 3 && (p[2] == 0x43 || p[2] == 0x44))
+      return WRIST_INVALID;
     return wrist_receive(c, 3, p, len, host, now, 0);
+  }
   if (stream != 1 && stream != 2)
     return WRIST_INVALID;
   wrist_fragment *f = stream == 1 ? &c->emg_fragment : &c->imu_fragment;

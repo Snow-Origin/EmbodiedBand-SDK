@@ -241,7 +241,70 @@ static int hostile_tests(void) {
   return 0;
 }
 
+static int wifi_tests(void) {
+  wrist_context ctx;
+  wrist_callbacks cb = {0};
+  cb.emg = emg;
+  uint8_t mac[] = {2, 0, 0, 0, 0, 1}, cmd[12];
+  CHECK(!wrist_init(&ctx, mac, WRIST_SIDE_LEFT, &cb));
+  CHECK(wrist_wifi_imu_group(cmd, 12, mac, 5) == 12 &&
+        !memcmp(cmd, "IMUB\1\5", 6) && !memcmp(cmd + 6, mac, 6));
+  CHECK(!wrist_wifi_imu_group(cmd, 12, mac, 10));
+  CHECK(wrist_wifi_nack(cmd, 8, 2, 65535, 1) == 8 &&
+        !memcmp(cmd, "\xee\1\4\xff\xff\1\0\x55", 8));
+  CHECK(wrist_wifi_nack(cmd, 8, 2, 7, 7) == 8 && cmd[2] == 2);
+  CHECK(!wrist_wifi_nack(cmd, 8, 2, 7, 11));
+  CHECK(wrist_wifi_nack(cmd, 8, 1, 1, 200) == 8 && cmd[2] == 1);
+  CHECK(!wrist_wifi_nack(cmd, 8, 1, 1, 201));
+
+  uint8_t map[37] = {0xdd, 1, 0x44, 255, 255};
+  int64_t offset = 1700000000000000LL;
+  put(map + 5, 1000, 8);
+  put(map + 13, offset, 8);
+  put(map + 21, 50000, 8);
+  put(map + 29, offset + 1000, 8);
+  CHECK(wrist_receive(&ctx, 3, map, 37, 0, 1, 0) == WRIST_INVALID);
+  map[2] = 0x43;
+  CHECK(wrist_receive(&ctx, 3, map, 37, 0, 1, 0) == WRIST_INVALID);
+  put(map + 21, 5000, 8);
+  CHECK(wrist_ble_feed(&ctx, 3, map, 37, 0, 1) == WRIST_INVALID);
+  CHECK(wrist_receive(&ctx, 3, map, 37, 0, 1, 1) == WRIST_INVALID);
+  CHECK(!wrist_receive(&ctx, 3, map, 37, 0, 1, 0));
+  CHECK(wrist_receive(&ctx, 3, map, 37, 0, 5, 0) == WRIST_INVALID);
+  map[2] = 0x44;
+  put(map + 3, 0, 2);
+  put(map + 5, 1001000, 8);
+  put(map + 21, 50000, 8);
+  put(map + 29, offset + 1001000, 8);
+  CHECK(!wrist_receive(&ctx, 3, map, 37, 0, 1000001, 0));
+  CHECK(ctx.sync_source == 0x44 && ctx.quality_at == 1);
+  uint8_t raw[64] = {0xaa, 2};
+  raw[8] = 2;
+  raw[63] = 0x55;
+  valid_count = 0;
+  put(raw + 4, 1002000, 4);
+  CHECK(!wrist_receive(&ctx, 1, raw, 64, 0, 1002001, 0));
+  CHECK(valid_count == 1 && mapped == offset + 1002000);
+  raw[2] = 1;
+  CHECK(!wrist_receive(&ctx, 1, raw, 64, 0, 4000001, 0) && valid_count == 1);
+
+  uint8_t replay[777] = {'I', 'R', 1};
+  for (unsigned i = 0; i < 2; ++i) {
+    uint8_t *f = replay + 5 + 387 * i;
+    put(f - 2, 385, 2);
+    memcpy(f, "\xbb\6\x20", 3);
+    put(f + 3, 65535 + i, 2);
+    f[9] = 5;
+    f[384] = 85;
+  }
+  CHECK(wrist_receive(&ctx, 2, replay, 776, 0, 0, 0) == WRIST_INVALID);
+  CHECK(ctx.imu_samples == 0);
+  CHECK(!wrist_receive(&ctx, 2, replay, 777, 0, 0, 0) && ctx.imu_samples == 10);
+  return 0;
+}
+
 int main(void) {
+  CHECK(wifi_tests() == 0);
   uint8_t mode[2];
   CHECK(wrist_ble_mode_request(mode, 2, 3) == 2 && mode[0] == 1 && mode[1] == 3);
   CHECK(wrist_ble_mode_request(mode, 2, 0) == 2 && mode[1] == 0);

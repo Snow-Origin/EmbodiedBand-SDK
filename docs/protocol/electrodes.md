@@ -4,7 +4,7 @@
 
 [Fit](../sop/wearing_EN.md) · [Timing](data-model.md) · [ROS 2](../../ros2/README.md)
 
-**Scope**　XJ002 V1.68 with reference firmware 0.3.7. The current Viewer supplies candidate electrode labels and nominal scales. Assembly orientation, continuity, P/N polarity, gain and positive axes on the wearer still need physical checks.
+**Scope**　XJ002 V1.68 with reference firmware 0.3.10. The current Viewer supplies candidate electrode labels and nominal scales. Assembly orientation, continuity, P/N polarity, gain and positive axes on the wearer still need physical checks.
 
 ![Strap and case electrode pairs by channel](../assets/en/electrodes.svg)
 
@@ -69,7 +69,7 @@ CH1 maps to S16. The first −8 counts give about −0.190735 µV. The reordered
 
 [佩戴检查](../sop/wearing.md) · [采样时间](data-model.md#简体中文) · [ROS 2](../../ros2/README_ZH.md)
 
-**适用范围**　XJ002 V1.68，参考固件 0.3.7。以下为现行 Viewer 的候选电极标签和标称换算。装配方向、逐路导通、P/N 极性、增益与佩戴后的正轴仍需实机核对。
+**适用范围**　XJ002 V1.68，参考固件 0.3.10。以下为现行 Viewer 的候选电极标签和标称换算。装配方向、逐路导通、P/N 极性、增益与佩戴后的正轴仍需实机核对。
 
 ![表带和机壳底板的电极对与通道编号](../assets/electrodes.svg)
 

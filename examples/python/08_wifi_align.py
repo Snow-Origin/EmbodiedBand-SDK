@@ -42,6 +42,7 @@ class Stream:
 
 def load(root):
     streams = {}
+    domains = set()
     if root:
         meta = json.loads((root / "session.json").read_text(encoding="utf8"))
         if meta["transport"] != "wifi":
@@ -53,6 +54,11 @@ def load(root):
             with (root / side / (kind + ".csv")).open(encoding="utf-8-sig") as f:
                 for row in csv.DictReader(f):
                     raw = row["host_time_us"]
+                    if raw:
+                        source = row.get("sync_source", "legacy")
+                        domains.add("ptp" if source == "ptp_holdover" else source)
+                        if source not in ("legacy", "ptp", "ptp_holdover") or len(domains) > 1:
+                            raise ValueError("Mixed or unknown time sources. Split by clock domain before alignment.")
                     stream.add(int(raw) if raw else None, int(row["gap_before"]) != 0)
         else:
             step = 500 if kind == "emg" else 5000

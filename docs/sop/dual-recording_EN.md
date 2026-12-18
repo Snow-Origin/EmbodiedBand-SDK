@@ -70,7 +70,8 @@ The default folder is `recordings/pair-*/`. Each side has its own `left/` or `ri
 | `complete` | Checks interruptions, absent streams, rejected frames, sequence and time errors. Check electrode contact and timing separately. |
 | `aligned_samples` / `samples` | Coverage per stream. Raw rows are retained while alignment is unavailable. |
 | `host_time_us` | Estimated host time per sample in microseconds. Exclude empty values from cross-device matching. |
-| `sync_rtt_us` | Round-trip delay of the last valid exchange. This does not measure synchronization error. |
+| `sync_source` | For a shared master distinguish `ptp` from `ptp_holdover` predictions. Skip `invalid`. Split mixed `legacy` and PTP sessions before alignment. Their report leaves synchronized false. |
+| `sync_rtt_us` | Maximum mapping RTT in the block. This does not measure synchronization error. |
 | `synchronized` / `overlap_us` | Whether all four aligned time ranges overlap and by how much. The range can contain gaps. |
 
 Exclude invalid periods, then associate samples by `host_time_us` with a tolerance appropriate to your application. Do not align by row number or raw clock values from different bands. The mapping expires after three seconds without a fresh result. Very short recordings may end before the first exchange. Verify drift and error using a shared event on real devices.

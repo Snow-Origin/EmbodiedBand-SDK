@@ -12,8 +12,8 @@ Choose the instructions that match your ZIP. Extract the whole archive before ru
 
 | Download | How to install the Python SDK |
 | --- | --- |
-| `EmbodiedBand-SDK-0.4.16.zip` | Band edition. Install the wheel below and pySerial. |
-| `EmbodiedBand-Ego-SDK-0.4.16.zip` | Combined edition. Includes the band SDK. See `ego/README.md` inside this edition for camera dependencies. |
+| `EmbodiedBand-SDK-0.4.17.zip` | Band edition. Install the wheel below and pySerial. |
+| `EmbodiedBand-Ego-SDK-0.4.17.zip` | Combined edition. Includes the band SDK. See `ego/README.md` inside this edition for camera dependencies. |
 | [ZK source ZIP](https://github.com/Snow-Origin/EmbodiedBand-SDK/archive/refs/heads/ZK.zip) | Run `python -m pip install ./sdk/python`. Source archives contain no prebuilt wheel. |
 
 The ZK branch can change. Record the commit and firmware for reproducible results. [SDK index](../sdk/README.md) · [Viewer quick start](quick-start_EN.md)
@@ -21,7 +21,7 @@ The ZK branch can change. Record the commit and firmware for reproducible result
 ### Install the wheel from the packaged SDK
 
 ```powershell
-python -m pip install ./sdk/python/dist/embodiedband-0.4.16-py3-none-any.whl
+python -m pip install ./sdk/python/dist/embodiedband-0.4.17-py3-none-any.whl
 python examples/python/01_replay.py
 ```
 
@@ -42,8 +42,8 @@ Use Python 3.12 in a clean checkout with Git. Choose an unused output directory.
 ```powershell
 py -3.12 -m pip install ./sdk/python
 py -3.12 -m unittest discover -s sdk/python/tests
-py -3.12 tools/build_release.py --tag v0.4.16 --out dist/0.4.16
-py -3.12 tools/verify_release.py dist/0.4.16 --tag v0.4.16 --commit (git rev-parse HEAD)
+py -3.12 tools/build_release.py --tag v0.4.17 --out dist/0.4.17
+py -3.12 tools/verify_release.py dist/0.4.17 --tag v0.4.17 --commit (git rev-parse HEAD)
 ```
 
 Before publication, check licensing, test a clean installation and document hardware results. Keep unverified items marked `pending`.

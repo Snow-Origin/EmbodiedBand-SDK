@@ -67,9 +67,9 @@ py -3.12 tools/viewer/EMGIMUViewer.py
 
 ![Python 双手录制流程。先核对左右手标记，再分别保存两路数据，并按有效的主机时间对齐](docs/assets/dual-recording.svg)
 
-**手环版 0.4.16** · [单手环采集](examples/python/README_ZH.md#单腕带采集)或[双手环采集](examples/python/README_ZH.md#双腕带采集)。Python 双手录制把数据分别写入 `left/` 和 `right/`，用 `session.json` [检查时间覆盖与完整性](docs/sop/dual-recording.md#检查录制和同步)。 <!-- band -->
+**手环版 0.4.17** · [单手环采集](examples/python/README_ZH.md#单腕带采集)或[双手环采集](examples/python/README_ZH.md#双腕带采集)。Python 双手录制把数据分别写入 `left/` 和 `right/`，用 `session.json` [检查时间覆盖与完整性](docs/sop/dual-recording.md#检查录制和同步)。 <!-- band -->
 
-**手环 + Ego 版 0.4.16** · 包含手环版功能，另支持 [Python 联合录制](ego/README_ZH.md)。手环通过 USB 直连，相机默认使用 [UVC](ego/README_ZH.md#方式一--uvc-实机录制默认)，也可选 [Orbbec 原生 SDK](ego/README_ZH.md#方式二--orbbec-ego-原生录制)。通过 [`alignment.csv`](ego/README_ZH.md#按时间取样) 查找每帧对应的肌电和运动样本。 <!-- ego -->
+**手环 + Ego 版 0.4.17** · 包含手环版功能，另支持 [Python 联合录制](ego/README_ZH.md)。手环通过 USB 直连，相机默认使用 [UVC](ego/README_ZH.md#方式一--uvc-实机录制默认)，也可选 [Orbbec 原生 SDK](ego/README_ZH.md#方式二--orbbec-ego-原生录制)。通过 [`alignment.csv`](ego/README_ZH.md#按时间取样) 查找每帧对应的肌电和运动样本。 <!-- ego -->
 
 比较左右手信号时，按 `host_time_us` 对齐，跳过该字段为空的样本。两份 CSV 的行号不能用来判断是否同时采样。实际同步精度需用目标设备验证。
 

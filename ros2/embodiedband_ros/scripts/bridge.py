@@ -45,7 +45,7 @@ class Topics:
 
     def publish_block(self, b):
         header = self.header()
-        common = dict(header=header, gap_before=b.gap_before,
+        common = dict(header=header, gap_before=b.gap_before, sync_source=b.sync_source,
                       device_time_us=list(b.device_time_us), host_time_us=list(b.host_time_us),
                       sync_rtt_us=b.sync_rtt_us if b.sync_rtt_us is not None else -1,
                       codes=[x for row in b.values for x in row])

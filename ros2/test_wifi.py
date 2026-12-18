@@ -17,7 +17,8 @@ from embodiedband_ros.msg import BandStatus, EmgBlock, ImuBlock
 
 
 class Peer:
-    def __init__(self, index, stack):
+    def __init__(self, index, stack, ptp):
+        self.ptp = ptp
         self.index = index
         self.mac = bytes.fromhex(f"02000000000{index+1}")
         self.sock = stack.enter_context(socket.socket(socket.AF_INET, socket.SOCK_DGRAM))
@@ -50,7 +51,11 @@ class Peer:
             return
         stamp = 100000 + self.index*1000000 + k*20000
         if k % 5 == 0:
-            self.send(struct.pack("<BBBHq", 221, 1, 64, k, stamp), 3340)
+            if self.ptp:
+                offset = 1700000000000000 - self.index*1000000
+                self.send(struct.pack("<BBBH4q", 221, 1, 67, k, stamp, offset, 5000, stamp+offset), 3340)
+            else:
+                self.send(struct.pack("<BBBHq", 221, 1, 64, k, stamp), 3340)
         struct.pack_into("<HII", self.emg, 8, (100+16*k) % 65536, stamp, 0)
         struct.pack_into("<I", self.emg, 14, crc32(self.emg))
         struct.pack_into("<HI", self.imu, 3, (200+k) % 65536, stamp)
@@ -64,7 +69,7 @@ class Peer:
 def check(mode):
     sides = ["left"] if mode == "single" else ["left", "right"]
     with ExitStack() as stack:
-        peers = [Peer(i, stack) for i in range(len(sides))]
+        peers = [Peer(i, stack, mode == "dual") for i in range(len(sides))]
         node = rclpy.create_node("verify_wifi")
         stack.callback(node.destroy_node)
         received = {}
@@ -110,6 +115,9 @@ def check(mode):
                     for i, side in enumerate(sides):
                         assert received[side, "emg"].codes[0] == -8
                         assert received[side, "imu_raw"].codes[0] == 10+i
+                        if mode == "dual":
+                            assert received[side, "emg"].sync_source == "ptp"
+                            assert received[side, "imu_raw"].sync_source == "ptp"
                         status = received[side, "status"]
                         assert status.source == "wifi" and status.hand == side
                         assert status.emg_aligned and status.imu_aligned and not status.rejected

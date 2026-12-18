@@ -1,10 +1,12 @@
-# XJ002 V1.68 · C SDK 0.4.16
+# XJ002 V1.68 · C SDK 0.4.17
 
 [English](README.md) · **简体中文**
 
 [SDK 总览](../README_ZH.md) · [全部文档](../../docs/README_ZH.md) · [C 接口头文件](include/wrist_sdk.h) · [测试样本](../../samples/README_ZH.md)
 
 基于 wrist-c-sdk 0.4.4 的本地适配版。C99 接收库可以从 C++ 调用。默认使用腕带 USB 直连。示例不烧录、不写入身份、不切换无线模式。
+
+0.4.17 扩展了 `wrist_context`，请重新编译。核对普通 Wi-Fi 来源后用 `wrist_receive` 处理 43 / 44 映射及 IMU 合包。`sync_source` 是最近的映射类型，逐点以回调的有效标志为准。C 只使用最新映射，旧补包可能无时间。应用可通过 `wrist_wifi_nack` 和 `wrist_wifi_imu_group` 构造 UDP 3335 请求，自行管理重试和重排。
 
 ## 1 · 编译与回放
 

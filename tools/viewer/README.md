@@ -6,6 +6,8 @@
 
 The Qt Quick Viewer has **Single**, **Dual** and **Firmware** tabs. Direct USB is selected initially. The public build excludes the factory workstation, serial-number erasure and hand identity writes.
 
+For live 200 Hz Wi-Fi, stop recording and open **IMU settings** to select 20 or 5 samples per packet for this connection. Clock status distinguishes PTP from PTP holdover. Wi-Fi IMU CSV includes per-sample timing. Viewer requests missing EMG ranges. For automatic IMU recovery use the Python SDK.
+
 ## Run in English
 
 Use Windows and Python 3.12. From the repository root, run the following commands.

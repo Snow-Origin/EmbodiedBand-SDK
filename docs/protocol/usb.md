@@ -119,6 +119,8 @@ rf wifi-result <token> <factory_mac> <request>
 R6RF1 <token> <status> <boot> <factory_mac> <sn> <active> <delivery> <ble_mac> <sta_mac> <trial>
 ```
 
+On compatible builds, charging standby accepts directed stream 10 status and mode queries only, plus supported orientation (`01 08` with a four-byte request ID) and U8 maintenance. Broadcast discovery and capture remain off. U8 `01 10` queries with a nonzero u32 request ID. `01 11` adds the 64-byte lowercase ASCII digest. Replies echo six bytes, the embedded digest and ASCII status. Use a fresh ID per request. Only attempt a single authorized write after `READY`. Never retry an uncertain write. Firmware 0.3.7 lacks these U8 operations.
+
 ## 8. Optional HID envelope
 
 This R6 HID extension only applies to builds that explicitly enable it. The SDK defaults to CDC. A 64 B input report carries `seq:u16 index:u8 flags:u8 data`. Keep the same sequence and increment indices from 0. Bit 7 marks the final fragment and bits 0–6 give 0–60 valid bytes. Assemble at most 24 fragments into one NBU1 of up to 1436 B. Output carries a one-byte length, complete NBC1 and zero padding. Exclude the OS report-ID placeholder zero from the payload.
@@ -245,6 +247,8 @@ SDK 核对来源、序号、应答时限和时间关系。双腕带使用同一�
 rf wifi-result <token> <factory_mac> <request>
 R6RF1 <token> <status> <boot> <factory_mac> <sn> <active> <delivery> <ble_mac> <sta_mac> <trial>
 ```
+
+配套构建在充电待机时仅接受定向流 10 的身份、模式查询及支持的插向（`01 08` 加四字节请求号）和 U8 维护，不响应广播发现或启动采集。U8 查询 `01 10` 带非零 u32 请求号，`01 11` 另附 64 字节小写 ASCII 摘要。回执回显前六字节，再附内置摘要和 ASCII 状态。每次请求换号，收到 `READY` 后仅允许一次授权写入，结果未知禁止自动重发。0.3.7 不支持上述 U8 操作。
 
 ### 8. 可选 HID 封装
 

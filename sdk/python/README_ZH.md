@@ -48,7 +48,7 @@ with Band.connect(transport="usb", port="COM5") as band:
 
 ![连接路径和 transport 参数](../../docs/assets/paths.svg)
 
-默认 USB 无需传 transport。只有电脑直连 BLE 需要额外安装 `python -m pip install "./sdk/python[ble]"`。使用发行包也可执行 `python -m pip install "./sdk/python/dist/embodiedband-0.4.16-py3-none-any.whl[ble]"`。
+默认 USB 无需传 transport。只有电脑直连 BLE 需要额外安装 `python -m pip install "./sdk/python[ble]"`。使用发行包也可执行 `python -m pip install "./sdk/python/dist/embodiedband-0.4.17-py3-none-any.whl[ble]"`。
 
 | transport | port | address |
 | --- | --- | --- |
@@ -81,7 +81,7 @@ with Band.connect(transport="wifi", address="020000000001") as band:
 - BLE 直连在 Windows 或 Linux 上按服务 UUID 和地址筛选，使用实时 R6F2、20 点 IMU 与 F2/F3。保持蓝牙开启，Linux 需要 BlueZ。扫描采用同步调用。
 - Wi-Fi 实时采集使用 UDP。腕带须已配网并与电脑同一局域网。允许入站 3399、3333、3334、3340 和腕带 3335 控制应答。同一主机仅运行一个 Wi-Fi 接收进程，关闭占用端口的 Viewer。此接口不下载历史批次。
 - 接收器按串口扫描，例如 `discover(['COM6'], transport='ble_dongle')`。BLE 接收器读取已保存的配对地址，ESP-NOW 接收器按诊断源筛选。两者均需独占串口并持续迭代，关闭时自动释放。
-- Wi-Fi 和 ESP-NOW 遇到肌电缺口时请求最近最多 200 点，等待最多约 80 ms 后保留缺口。无线设备不一定返回 SN、固件或手别，缺失字段为 None 或 unknown。未获得有效对时时保留设备时间。详见[协议](../../docs/protocol/README_ZH.md)
+- 普通 Wi-Fi 按段补传 EMG 和 IMU，遇缺口最多等 8 秒。连接后可调用 `band.set_wifi_imu_group(5)` 或传入 20，按后续 IMU 块的 `len(block.values)` 确认。仅对当前 200 Hz 实时租约有效。ESP-NOW 仍只请求最近 200 个肌电点，等待约 80 ms。无线设备不一定返回 SN、固件或手别，缺失字段为 None 或 unknown。未获得有效对时时保留设备时间。详见[协议](../../docs/protocol/README_ZH.md)
 
 ## 同机双腕带录制
 

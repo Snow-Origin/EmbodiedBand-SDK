@@ -45,6 +45,7 @@ def frames():
     v1 = b"\x01\x03" + STA
     query = b"\x01\x0f" + TOKEN
     nack = bytes.fromhex("EE 01 01 FE FF 01 00 55")
+    offset = 1700000000000000
     return {
         "usb": {"probe": down(4, bytes(6), b""), "hand_query": down(10, STA, query),
                 "hand_reply": up(10, STA, query + v2), "nack_wrap": down(5, STA, nack)},
@@ -54,7 +55,12 @@ def frames():
                  "discovery_reply": b"EMG_HOST_V1", "udp_3333": er,
                  "hand_query": b"XJHC" + TOKEN + STA, "hand_reply": b"XJHC" + TOKEN + v2,
                  "id_query": b"XJHG" + TOKEN + STA, "id_reply": b"XJHG" + TOKEN + v1,
-                 "batch_status": b"STAT" + TOKEN + STA + bytes(8)},
+                 "batch_status": b"STAT" + TOKEN + STA + bytes(8),
+                 "ptp": pack("<BBBH4q", 221, 1, 67, 65535, 100000, offset, 5000, offset+100000),
+                 "ptp_holdover": pack("<BBBH4q", 221, 1, 68, 0, 1100000, offset, 50000, offset+1100000),
+                 "imu_group_5": b"IMUB\1\5" + STA,
+                 "imu_nack": pack("<BBBHHB", 238, 1, 2, 9, 9, 85),
+                 "imu_range": pack("<BBBHHB", 238, 1, 4, 65535, 0, 85)},
         "ble_dongle": {"info_query": down(4, BLE, b"BLEI" + TOKEN),
                        "info_reply": up(4, BLE, b"BLI1" + TOKEN + info),
                        "hand_query": down(14, BLE, TOKEN), "hand_reply": up(14, BLE, TOKEN + v2)},

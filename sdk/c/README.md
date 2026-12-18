@@ -1,10 +1,12 @@
 # XJ002 V1.68 C SDK
 
-**English** · [简体中文](README_ZH.md)　｜　Version 0.4.16
+**English** · [简体中文](README_ZH.md)　｜　Version 0.4.17
 
 [SDK index](../README.md) · [Documentation](../../docs/README.md) · [C API](include/wrist_sdk.h) · [Sample files](../../samples/README.md)
 
 Local adaptation of wrist-c-sdk 0.4.4. The C99 receiver exposes a C++ compatible API. Use direct USB. The example does not flash, provision a device or switch radio modes.
+
+Recompile for the extended `wrist_context` in 0.4.17. After checking the Wi-Fi peer, feed 43/44 reports and IMU replay envelopes to `wrist_receive`. `sync_source` identifies the latest mapping. Check the callback validity flag for each sample. C retains only the latest mapping, so older samples can lack time. Use `wrist_wifi_nack` and `wrist_wifi_imu_group` for UDP 3335. The application owns retry and reordering.
 
 ## 1 · Build and replay
 

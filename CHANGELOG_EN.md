@@ -4,6 +4,12 @@
 
 ![Viewer live and firmware controls](docs/assets/en/viewer-guide.svg)
 
+## 0.4.17 · V1.68 Wi-Fi protocol
+
+- Track firmware 0.3.10 with PTP UTC reports, holdover and legacy host sync. Synchronized Python CSV files and raw ROS 2 messages add `sync_source`. Rebuild ROS 2 subscribers and C clients using `wrist_context`.
+- Python requests missing EMG samples and IMU packets and applies historical clock mappings. C adds control builders and IMU replay parsing. Viewer adds clock status, Wi-Fi IMU timing columns and 5/20-sample grouping.
+- Offline and simulated checks only. Live recovery and cross-device accuracy remain unverified.
+
 ## 0.4.16 · Viewer language switch
 
 - Open `EMGIMUViewer.cmd` on Windows. Select **中文** or **English** in the top bar to change the interface immediately. The Viewer starts in Chinese on first use and remembers your choice.

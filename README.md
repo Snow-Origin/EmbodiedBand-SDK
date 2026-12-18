@@ -67,9 +67,9 @@ When opening a bottle, one hand steadies it while the other turns the cap. Recor
 
 ![Python dual recording checks each band’s side, saves separate streams and aligns samples using valid host timestamps](docs/assets/en/dual-recording.svg)
 
-**Band edition 0.4.16** · Record [one band](examples/python/README.md#one-band) or [two bands](examples/python/README.md#two-bands). The dual Python example writes separate `left/` and `right/` folders. Use `session.json` to [check timing and completeness](docs/sop/dual-recording_EN.md#check-timing-and-completeness). <!-- band -->
+**Band edition 0.4.17** · Record [one band](examples/python/README.md#one-band) or [two bands](examples/python/README.md#two-bands). The dual Python example writes separate `left/` and `right/` folders. Use `session.json` to [check timing and completeness](docs/sop/dual-recording_EN.md#check-timing-and-completeness). <!-- band -->
 
-**Band + Ego edition 0.4.16** · Includes the band features and [joint recording in Python](ego/README.md) with one USB band and one camera. Use [UVC](ego/README.md#option-1--record-with-uvc-default) by default or select the [native Orbbec SDK](ego/README.md#option-2--record-with-the-native-orbbec-ego-sdk). Use [`alignment.csv`](ego/README.md#read-the-timeline) to find the EMG and IMU samples for each frame. <!-- ego -->
+**Band + Ego edition 0.4.17** · Includes the band features and [joint recording in Python](ego/README.md) with one USB band and one camera. Use [UVC](ego/README.md#option-1--record-with-uvc-default) by default or select the [native Orbbec SDK](ego/README.md#option-2--record-with-the-native-orbbec-ego-sdk). Use [`alignment.csv`](ego/README.md#read-the-timeline) to find the EMG and IMU samples for each frame. <!-- ego -->
 
 To compare wrists, match samples by `host_time_us` and skip rows where it is empty. Equal row numbers in the two CSV files do not imply simultaneous sampling. Verify synchronization accuracy on your hardware.
 

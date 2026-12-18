@@ -36,7 +36,7 @@
 
 导入 WPS 表格时请把 `status_hex` 列指定为文本，保留前导零。只收到一种信号时仅生成一份文件。录制目录可能包含个人运动数据，提交问题时建议用合成数据复现。
 
-启用同步录制时，CSV 额外保存 `host_time_us` 和 `sync_rtt_us`。详见[双腕带录制](sop/dual-recording.md)。
+启用同步录制时，CSV 额外保存 `host_time_us`、`sync_rtt_us`、`sync_source`。来源为 `legacy`（主机对时）、`ptp`（UTC）、`ptp_holdover`（守时预测）或 `invalid`（无有效映射）。整块须有有效映射才填入时间，跨多条映射时取块内最大 RTT 和对应来源。详见[双腕带录制](sop/dual-recording.md)。
 
 ## 如何检查采集质量
 

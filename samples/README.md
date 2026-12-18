@@ -2,7 +2,7 @@
 
 **English** · [简体中文](README_ZH.md)
 
-[Wire examples](protocol.json) follow the [five protocol paths](../docs/protocol/README.md). Run `python samples/check_protocol.py` to rebuild and compare each byte. Cases cover USB probe and wraparound NACK, two F2 and four F3 BLE fragments, Wi-Fi ER v3, gateway envelopes and hand queries. Each case is independent with synthetic addresses and IDs. They do not form a live session.
+[Wire examples](protocol.json) follow the [five protocol paths](../docs/protocol/README.md). Run `python samples/check_protocol.py` to rebuild and compare each byte. Cases cover USB probe and wraparound NACK, two F2 and four F3 BLE fragments, Wi-Fi ER v3, UTC and holdover mappings, IMU grouping and replay requests, gateway envelopes and hand queries. Each case is independent with synthetic addresses and IDs. They do not form a live session.
 
 ## USB
 

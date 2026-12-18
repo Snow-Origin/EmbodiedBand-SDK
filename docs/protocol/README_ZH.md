@@ -12,7 +12,7 @@
 | --- | --- | --- |
 | [USB CDC](usb.md#简体中文) | NBC1 / NBU1 · 探测、认领、续租、释放 | C · Python · ROS 2 · Viewer |
 | [BLE](ble.md#简体中文) | GATT · INFO · Notify · F2 / F3 | Python · ROS 2 · Viewer · C 接收回调，需平台 BLE 层 |
-| [Wi-Fi](wifi.md#简体中文) | UDP 实时、TCP 兼容、间歇上传 | Python · ROS 2 · Viewer · C Linux 实时 UDP 参考 |
+| [Wi-Fi](wifi.md#简体中文) | UDP 实时、PTP 对时、双流补传、IMU 组包、TCP 兼容和间歇上传 | Python · ROS 2 · Viewer · C Linux 实时 UDP 参考 |
 | [BLE Dongle](gateway.md#简体中文) | USB ↔ GATT | Python · ROS 2 · Viewer · C 可解析指定源的 USB 帧与身份 |
 | [ESP-NOW Dongle](gateway.md#简体中文) | USB ↔ NBH1 / NBR1 | Python · ROS 2 · Viewer · C 可解析指定源的 USB 帧与身份 |
 

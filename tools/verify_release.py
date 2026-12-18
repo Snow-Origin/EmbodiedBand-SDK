@@ -128,7 +128,7 @@ def verify(path, tag, commit):
         with ZipFile(BytesIO(read(wheel))) as package:
             meta = BytesParser().parsebytes(package.read(f"embodiedband-{version}.dist-info/METADATA"))
             require(meta["Version"] == version and meta["Name"] == "embodiedband", "Wheel metadata mismatch")
-            for module in ("v168", "pair", "_radio", "_gateway", "_wifi", "_ble"):
+            for module in ("v168", "pair", "_radio", "_gateway", "_wifi", "_wifi_replay", "clock", "_ble"):
                 package.getinfo(f"embodiedband/{module}.py")
             require("ble" in meta.get_all("Provides-Extra", []), "Missing BLE extra")
             require(package.testzip() is None, "Corrupt wheel")

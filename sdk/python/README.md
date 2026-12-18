@@ -48,7 +48,7 @@ with Band.connect(transport="usb", port="COM5") as band:
 
 ![Connection paths and transport values](../../docs/assets/en/paths.svg)
 
-Omit transport for USB. Only direct BLE needs `python -m pip install "./sdk/python[ble]"` or `python -m pip install "./sdk/python/dist/embodiedband-0.4.16-py3-none-any.whl[ble]"` from the release.
+Omit transport for USB. Only direct BLE needs `python -m pip install "./sdk/python[ble]"` or `python -m pip install "./sdk/python/dist/embodiedband-0.4.17-py3-none-any.whl[ble]"` from the release.
 
 | transport | port | address |
 | --- | --- | --- |
@@ -81,7 +81,7 @@ with Band.connect(transport="wifi", address="020000000001") as band:
 - Direct BLE on Windows or Linux filters by service UUID and address. Use live R6F2 and 20-sample IMU with F2/F3. Enable Bluetooth and use BlueZ on Linux. Scan calls are synchronous.
 - Live Wi-Fi uses UDP on the same LAN as the provisioned band. Allow inbound 3399, 3333, 3334, 3340 and control replies from port 3335. Run one Wi-Fi receiver per host. Close any Viewer using those ports. Batch downloads are separate.
 - Scan receiver ports with `discover(['COM6'], transport='ble_dongle')`. BLE receivers report the paired address. ESP-NOW uses the diagnostic source. Use exclusive port access and consume the iterator continuously. Context exit releases the claim.
-- Wi-Fi and ESP-NOW request up to 200 missing EMG samples and wait about 80 ms before reporting a gap. Missing serial number, firmware or hand metadata remains None or unknown. Device time is preserved without a valid clock mapping. See [protocols](../../docs/protocol/README.md)
+- Wi-Fi requests missing EMG and IMU ranges and can wait up to 8 s at a gap. On a live 200 Hz lease, call `band.set_wifi_imu_group(5)` or pass 20. Confirm via `len(block.values)` on subsequent IMU blocks. ESP-NOW still requests only the latest 200 missing EMG samples and waits about 80 ms. Missing serial number, firmware or hand metadata remains None or unknown. Device time is preserved without a valid clock mapping. See [protocols](../../docs/protocol/README.md)
 
 ## Record two bands on one host
 

@@ -2,6 +2,12 @@
 
 [English](CHANGELOG_EN.md) · **简体中文**
 
+## 0.4.17 · V1.68 普通 Wi-Fi 协议
+
+- 对照固件 0.3.10，支持 PTP UTC 映射、短时守时和原有主机对时。Python 同步 CSV 与 ROS 2 原始消息增加 `sync_source`。ROS 2 订阅端和使用 `wrist_context` 的 C 应用需重新编译。
+- Python 分段请求 EMG 和 IMU 补包，按采样时间匹配历史映射。C 增加组包及补传请求构造和 IMU 合包解析。Viewer 增加 PTP 状态、Wi-Fi IMU 同步列和 5 / 20 点切换。
+- 仅完成离线和模拟验证。补传恢复率和跨设备同步精度待实测。
+
 ## 0.4.16 · Viewer 语言切换
 
 - Windows 统一使用 `EMGIMUViewer.cmd`。在顶栏选择「中文」或「English」可即时切换，下次启动沿用上次选择。首次启动默认中文。

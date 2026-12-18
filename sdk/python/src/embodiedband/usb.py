@@ -30,6 +30,7 @@ class Block:
     q15: tuple[tuple[int, ...], ...] = ()
     heading_unc_deg: tuple[int, ...] = ()
     mag_gain8: tuple[int, ...] = ()
+    sync_source: str = "invalid"
 
 
 def _emg_blocks(payload):

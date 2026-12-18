@@ -6,6 +6,8 @@
 
 ![一台设备或一个回放文件对应一个节点和五个话题](../docs/assets/ros2.svg)
 
+0.4.17 的 `EmgBlock` 和 `ImuBlock` 增加 `sync_source`。请重新编译订阅端。普通 Wi-Fi 可上报 `ptp` 或 `ptp_holdover`，兼容对时为 `legacy`，无有效映射为 `invalid`。
+
 ## 1 · 构建
 
 目标为 Ubuntu 24.04、ROS 2 Jazzy。先装好 ROS 2 和 colcon。在完整源码根目录用 Bash 运行。wheel 仅包含 Python SDK。

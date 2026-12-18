@@ -1,6 +1,6 @@
 # EmbodiedBand SDK
 
-**English** · [简体中文](README_ZH.md)　｜　Version 0.4.16
+**English** · [简体中文](README_ZH.md)　｜　Version 0.4.17
 
 [Home](../README.md) · [Documentation](../docs/README.md) · [Compatibility](../docs/compatibility_EN.md)
 

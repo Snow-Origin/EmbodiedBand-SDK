@@ -131,7 +131,8 @@ class Receiver:
     @staticmethod
     def _trim(block, skip):
         return replace(block, seq=(block.seq+skip) & 65535, values=block.values[skip:],
-                       status=block.status[skip:], device_time_us=block.device_time_us[skip:])
+                       status=block.status[skip:], device_time_us=block.device_time_us[skip:],
+                       host_time_us=block.host_time_us[skip:])
 
     def flush(self, now):
         result = []

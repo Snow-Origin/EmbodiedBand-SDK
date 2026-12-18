@@ -2,7 +2,7 @@
 
 [English](README.md) · **简体中文**
 
-[五种链路的报文](protocol.json) 与 [协议索引](../docs/protocol/README_ZH.md) 对应。运行 `python samples/check_protocol.py` 独立重建并逐字节核对。示例包括 USB 探测和跨回绕补发、BLE 两片 F2 与四片 F3、Wi-Fi ER v3、网关封装和手别查询。每条报文单独演示，地址和请求号为合成值，不构成真实会话。
+[五种链路的报文](protocol.json) 与 [协议索引](../docs/protocol/README_ZH.md) 对应。运行 `python samples/check_protocol.py` 独立重建并逐字节核对。示例包括 USB 探测和跨回绕补发、BLE 两片 F2 与四片 F3、Wi-Fi ER v3、UTC 与守时映射、IMU 组包和补传请求、网关封装和手别查询。每条报文单独演示，地址和请求号为合成值，不构成真实会话。
 
 ## USB
 

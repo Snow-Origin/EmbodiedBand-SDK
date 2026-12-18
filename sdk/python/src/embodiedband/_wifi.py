@@ -4,7 +4,9 @@ import re
 from threading import Event, Thread
 from select import select
 import socket
-from time import monotonic
+from time import monotonic, perf_counter_ns
+
+from ._wifi_replay import WifiReceiver
 
 from ._radio import Radio, address_bytes
 from .device import DeviceInfo
@@ -48,6 +50,7 @@ class Router:
     def __init__(self, links):
         self.targets = {b"EMG_DEVICE_V2|" + w.mac.hex().upper().encode(): w for w in links}
         self.routes = {}
+        self.renewed = {}
         # Allow control replies during pair verification. Start both data paths together.
         self.streaming = len(self.targets) == 1
         self.sockets = {}
@@ -87,6 +90,9 @@ class Router:
     def _dispatch(self, port, data, peer):
         ip = peer[0]
         link = self.routes.get(ip)
+        if link and monotonic() - self.renewed[ip] >= 6:
+            link.error = ConnectionError("Expired Wi-Fi lease. Reconnect for a new session.")
+            return
         if port == DISCOVERY:
             selected = self.targets.get(data)
             reused_ip = (link and selected is not link
@@ -96,6 +102,7 @@ class Router:
             if selected:
                 self.sockets[DISCOVERY].sendto(b"EMG_HOST_V1", peer)
                 self.routes[ip] = selected
+                self.renewed[ip] = monotonic()
                 selected.ip = ip
                 selected.ready.set()
             return
@@ -114,7 +121,7 @@ class Router:
             link.rejected += 1
             return
         try:
-            link.incoming.put_nowait((stream, data, peer))
+            link.incoming.put_nowait((stream, data, peer, perf_counter_ns() // 1000))
         except Full:
             link.error = ConnectionError("UDP consumer too slow. Restart this session.")
 
@@ -137,6 +144,7 @@ class Wifi(Radio):
         self.ready = Event()
         self.incoming = Queue(maxsize=1024)
         self.owned = False
+        self.receiver = WifiReceiver(self.nack)
 
     @property
     def sockets(self):
@@ -157,12 +165,22 @@ class Wifi(Radio):
     def packets(self):
         self._check()
         try:
-            stream, data, peer = self.incoming.get(timeout=.02)
+            stream, data, peer, self.received = self.incoming.get(timeout=.02)
         except Empty:
             return []
         if stream == 3:
             self.sync_peer = peer
         return [(stream, data)]
+
+    def read(self, clock):
+        for stream, data in self.packets():
+            if stream == 3 and clock:
+                reply = clock.handle(data, self.received)
+                if reply:
+                    self.sync(reply)
+            elif stream in (1, 2):
+                return self.receiver.feed(stream, data, monotonic(), clock, self.received)
+        return self.receiver.flush(monotonic())
 
     def request_hand(self, version, request):
         magic = b"XJHC" if version == 2 else b"XJHG"
@@ -171,8 +189,12 @@ class Wifi(Radio):
     def sync(self, data):
         self.sockets[3340].sendto(data, self.sync_peer)
 
-    def nack(self, data):
+    def control(self, data):
         self.sockets[0].sendto(data, (self.ip, CONTROL))
+
+    def nack(self, data):
+        port = 3333 if data[2] == 1 else 3334
+        self.sockets[port].sendto(data, (self.ip, CONTROL))
 
     def close(self):
         if self.owned and self.router:

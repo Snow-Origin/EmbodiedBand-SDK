@@ -6,6 +6,8 @@
 
 ![Five topics per live device or replay file](../docs/assets/en/ros2.svg)
 
+Rebuild subscribers for 0.4.17. `EmgBlock` and `ImuBlock` add `sync_source` with values `legacy`, `ptp`, `ptp_holdover` or `invalid`.
+
 ## 1 · Build
 
 Use Ubuntu 24.04 with ROS 2 Jazzy and colcon installed. Run Bash in the full source tree. The wheel contains only the Python SDK.

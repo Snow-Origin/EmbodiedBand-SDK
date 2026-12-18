@@ -10,7 +10,7 @@
 #ifdef __cplusplus
 extern "C" {
 #endif
-#define WRIST_SDK_VERSION "0.4.16"
+#define WRIST_SDK_VERSION "0.4.17"
 #define WRIST_MAX_EMG 64
 #define WRIST_MAX_IMU 24
 /** @brief 函数返回码。数据包有错时不输出样本。 */
@@ -145,6 +145,11 @@ typedef struct {
   size_t cdc_used;
   wrist_fragment emg_fragment, imu_fragment;
   uint8_t sync_valid, pending, have_t0;
+  uint8_t sync_source; /* 0=none, 0x42=legacy, 0x43=PTP, 0x44=holdover */
+  uint16_t ptp_seq;
+  int64_t quality_ref, initial_offset, effective_us, high_us;
+  uint64_t quality_at;
+  uint8_t have_quality;
   uint16_t pending_seq;
   int64_t pending_t0, anchor_us, offset_us, last_t0;
   uint64_t sync_at, pending_at;
@@ -177,12 +182,21 @@ void wrist_reset(wrist_context *ctx);
  * @param length 数据字节数。
  * @param host_us 接收端当前时间，微秒，需与图像时间使用同一时钟。
  * @param monotonic_us 只向前走的计时值，微秒，用来判断超时。
- * @param usb USB设为1，SDK给同步响应加NBC1包头；BLE/UDP设为0。
+ * @param usb USB设为1，SDK给同步响应加NBC1包头。已核对来源的普通 Wi-Fi
+ * UDP 设为0，支持 PTP 和 IMU 合并补包。BLE 通知使用 wrist_ble_feed。
  * @return 成功返回WRIST_OK，错误返回负数。
  */
 int wrist_receive(wrist_context *ctx, unsigned stream, const uint8_t *payload,
                   size_t length, int64_t host_us, uint64_t monotonic_us,
                   int usb);
+/** @brief 普通 Wi-Fi UDP 3335 请求，返回写入字节数，参数错误返回 0。
+ * stream 1 按 EMG 点计数，最多 200 点。stream 2 按 IMU 包计数，最多 4 包。
+ */
+size_t wrist_wifi_nack(uint8_t *out, size_t cap, unsigned stream,
+                       uint16_t first, uint16_t last);
+/** @brief 仅当前普通 Wi-Fi 租约，200 Hz 实时 IMU 可选 5 或 20 点。 */
+size_t wrist_wifi_imu_group(uint8_t *out, size_t cap, const uint8_t mac[6],
+                            unsigned points);
 /** @brief 接收任意长度的USB字节，只处理指定STA MAC的数据。
  * @param ctx 这只腕带的设备状态。
  * @param bytes 从USB串口读到的字节。

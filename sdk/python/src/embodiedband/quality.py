@@ -15,6 +15,7 @@ class Quality:
         self.sums = [0] * 16
         self.squares = [0] * 16
         self.aligned = dict.fromkeys(sensors, 0)
+        self.sources = {name: set() for name in sensors}
         self.first_sync = {}
         self.last_sync = {}
         self.time_errors = dict.fromkeys(sensors, 0)
@@ -48,6 +49,7 @@ class Quality:
                     self.elapsed_us[sensor] += delta
             self.previous[sensor] = t
         if block.host_time_us:
+            self.sources[sensor].add(block.sync_source)
             self.aligned[sensor] += len(block.host_time_us)
             self.first_sync.setdefault(sensor, block.host_time_us[0])
             self.last_sync[sensor] = block.host_time_us[-1]
@@ -74,7 +76,7 @@ class Quality:
                                 sample_rate_hz=rate,
                                 interruptions=self.interruptions[name], time_errors=self.time_errors[name],
                                 age_s=None if not n else round(now - self.last[name], 4),
-                                aligned_samples=self.aligned[name], first_host_us=self.first_sync.get(name),
+                                sync_sources=sorted(self.sources[name]), aligned_samples=self.aligned[name], first_host_us=self.first_sync.get(name),
                                 last_host_us=self.last_sync.get(name))
         n = self.counts.get("emg", 0)
         if n:

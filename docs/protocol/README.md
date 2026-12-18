@@ -12,7 +12,7 @@ Start with direct USB. Pick a transport below before interpreting shared payload
 | --- | --- | --- |
 | [USB CDC](usb.md) | NBC1 / NBU1 · probe, claim, renew, release | C · Python · ROS 2 · Viewer |
 | [BLE](ble.md) | GATT · INFO · Notify · F2 / F3 | Python · ROS 2 · Viewer · C callbacks with platform BLE |
-| [Wi-Fi](wifi.md) | UDP live, TCP compatibility, batch | Python · ROS 2 · Viewer · C Linux live UDP reference |
+| [Wi-Fi](wifi.md) | Live UDP, PTP, EMG/IMU recovery, IMU grouping, legacy TCP and batch | Python · ROS 2 · Viewer · C Linux live UDP reference |
 | [BLE Dongle](gateway.md) | USB ↔ GATT | Python · ROS 2 · Viewer · C frame and identity parsers |
 | [ESP-NOW Dongle](gateway.md) | USB ↔ NBH1 / NBR1 | Python · ROS 2 · Viewer · C frame and identity parsers |
 

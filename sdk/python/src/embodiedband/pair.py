@@ -101,7 +101,9 @@ def record_pair(left, right, directory, *, seconds=10, stop=None):
                 report = {side: job.result() for side, job in jobs.items()}
         streams = [side[k] for side in report.values() for k in ("emg", "imu")]
         overlap = 0
-        if all(s["aligned_samples"] for s in streams):
+        domains = {"ptp" if source == "ptp_holdover" else source
+                   for s in streams for source in s["sync_sources"]}
+        if len(domains) == 1 and all(s["aligned_samples"] for s in streams):
             overlap = max(0, min(s["last_host_us"] for s in streams)
                           - max(s["first_host_us"] for s in streams))
         report.update(transport=left.transport, overlap_us=overlap, synchronized=overlap > 0,

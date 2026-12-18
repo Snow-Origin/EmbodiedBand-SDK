@@ -12,7 +12,7 @@ from .usb import Block, Decoder, command
 
 from .device import DeviceInfo, Query
 from .quality import Quality
-from .clock import Clock
+from .clock import Clock, WifiClock
 from ._ble import request_ble_mode
 from .pair import PAIR_TRANSPORTS, open_pair, record_pair
 from ._radio import TRANSPORTS, address_bytes, link
@@ -203,6 +203,16 @@ class Band:
                 self._serial.close()
                 self._serial = None
 
+    def set_wifi_imu_group(self, points):
+        """Request 5 or 20 samples per packet for this live 200 Hz lease.
+        Confirm via len(block.values) on subsequent IMU blocks.
+        """
+        if self.transport != "wifi" or not self._active:
+            raise RuntimeError("Open a direct Wi-Fi band first")
+        if type(points) is not int or points not in (5, 20):
+            raise ValueError("Expected 5 or 20 samples")
+        self._radio.control(b"IMUB" + bytes((1, points)) + self._radio.mac)
+
     def health(self):
         """Report on the active or most recently finished stream."""
         if self._quality is None:
@@ -217,17 +227,19 @@ class Band:
         if sync and self._replay is not None:
             raise ValueError("Synchronization requires a live device")
         if sync:
-            self.clock = Clock(self.clock.epoch_offset_us if self.clock else None)
+            clock_type = WifiClock if self.transport == "wifi" else Clock
+            self.clock = clock_type(self.clock.epoch_offset_us if self.clock else None)
         else:
             self.clock = None
         self._quality = Quality(sensors, start=monotonic())
         self._end = None
         try:
             for block in self._blocks(sensors, seconds, stop):
-                if self.clock:
+                if self.clock and self.transport != "wifi":
                     times = self.clock.map_times(block.device_time_us, block.kind)
                     if times:
-                        block = replace(block, host_time_us=times, sync_rtt_us=self.clock.rtt_us)
+                        block = replace(block, host_time_us=times, sync_rtt_us=self.clock.rtt_us,
+                                        sync_source="legacy")
                 self._quality.add(block, monotonic())
                 yield block
         finally:
@@ -247,14 +259,23 @@ class Band:
             raise RuntimeError("Use 'with Band.connect(...) as band'")
         start = last = monotonic()
         chunk = b""
+        timed_out = False
         while stop is None or not stop.is_set():
             now = monotonic()
+            if self.transport == "wifi":
+                # Recovery may hold delivery for longer than the silence alarm.
+                for sensor in sensors:
+                    arrival = self._radio.receiver.buffered_since(sensor)
+                    if arrival is not None:
+                        self._quality.last[sensor] = arrival
+                        last = max(last, arrival)
             for sensor in self._quality.check(now):
                 warnings.warn(f"{sensor}: no samples for 3 seconds", RuntimeWarning)
             if seconds is not None and now - start >= seconds:
-                return
+                break
             if now - last >= 3:
-                raise TimeoutError("No valid samples for 3 seconds")
+                timed_out = True
+                break
             if self._radio:
                 for block in self._radio.read(self.clock):
                     if block.kind in sensors:
@@ -269,6 +290,12 @@ class Band:
                     last = monotonic()
                     yield block
             chunk = self._read()
+        if self.transport == "wifi":
+            for block in self._radio.receiver.flush(monotonic(), force=True):
+                if block.kind in sensors:
+                    yield block
+        if timed_out:
+            raise TimeoutError("No valid samples for 3 seconds")
 
 
 class Recorder:
@@ -299,7 +326,7 @@ class Recorder:
             if self.pose and kind == "imu":
                 fields.extend("qw qx qy qz heading_unc_deg mag_gain8".split())
             if self.sync:
-                fields.extend(("host_time_us", "sync_rtt_us"))
+                fields.extend(("host_time_us", "sync_rtt_us", "sync_source"))
             self._writers[kind].writerow(["seq", "index", "device_time_us", "gap_before", *fields])
         for i, row in enumerate(block.values):
             seq = (block.seq + i) % 65536 if kind == "emg" else block.seq
@@ -309,7 +336,8 @@ class Recorder:
             if self.pose and kind == "imu":
                 alignment.extend((*block.q15[i], block.heading_unc_deg[i], block.mag_gain8[i]))
             if self.sync:
-                alignment.extend([block.host_time_us[i] if block.host_time_us else None, block.sync_rtt_us])
+                alignment.extend([block.host_time_us[i] if block.host_time_us else None,
+                                  block.sync_rtt_us, block.sync_source])
             self._writers[kind].writerow([seq, i, block.device_time_us[i],
                                           int(i == 0 and block.gap_before), *meta, *row, *alignment])
         self.counts[kind] += len(block.values)

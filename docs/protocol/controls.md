@@ -36,7 +36,7 @@ BP1  AC 01 mode N 02 length:u16 seq0:u16 us0:u32
 
 Clock messages start with `DD 01 40 / 41 / 42` and span 13 / 29 / 37 B respectively. Use stream 3 on USB or gateways, UDP 3340 on Wi-Fi, and SYNC on BLE. The host supplies t1 and t2. Match sequence and time as in [USB clock exchange](usb.md). Track wrap per device and discard stale alignment.
 
-EMG NACK is `EE 01 01 first:u16 last:u16 55`, inclusive over 16-bit wrap for 1–200 samples. `EE 01 01 FE FF 01 00 55` requests 65534, 65535, 0 and 1. Use stream 5 on USB or ESP-NOW, UDP 3335 on Wi-Fi. Deduplicate by sample sequence and device time. Mark unrecovered gaps. Neither BLE path nor IMU supports this NACK.
+EMG NACK is `EE 01 01 first:u16 last:u16 55`, inclusive over 16-bit wrap for 1–200 samples. `EE 01 01 FE FF 01 00 55` requests 65534, 65535, 0 and 1. Use stream 5 on USB or ESP-NOW, UDP 3335 on Wi-Fi. Deduplicate by sample sequence and device time. Mark unrecovered gaps. Neither BLE path supports NACK. Ordinary [Wi-Fi](wifi.md) adds IMU requests 02/04, IMUB grouping and clock reports 43/44.
 
 ## 4 · Sample rates
 
@@ -78,6 +78,10 @@ Opcodes 1–5 are BEGIN, DATA, END, ABORT and ACK. BEGIN/END supply image size a
 
 The header is 20 B. Set request status and ack_op to zero. Only DATA carries a payload, with the starting offset and CRC32 of that block. Other opcodes use zero length. BEGIN/END place image size in offset.
 
+**Post-reboot verification** uses direct BLE OTA Write/Notify or one Wi-Fi TCP 3335 connection per request. Gateways do not forward these frames. The 144-byte little-endian layout is `OVQ1/OVR1 op:u8 status:u8 nonce:u32 MAC:6 build:32 ELF_SHA256:32 U8_hex_digest:64`. Use factory MAC on BLE and STA on Wi-Fi. Request status is zero. The nonce is nonzero, build is zero-padded UTF-8 and the U8 digest is lowercase ASCII or zeroed for app-only checks.
+
+Operation 1 queries. Only status 3 authorizes one operation 2 on the same connection generation and nonce within 15 s, with USB power and within 120 s of boot. Never retry an uncertain write. Status 10 requires reconnecting for operation 3 with the same nonce and waiting for 11. Status 0 is pending, 1 app only, 2 already matched, 4 needs USB, 5–8 unconfirmed boot, app mismatch, U8 mismatch or refusal, 9 verified without a second restart.
+
 ---
 
 ## 简体中文
@@ -118,7 +122,7 @@ BP1  AC 01 mode N 02 length:u16 seq0:u16 us0:u32
 
 对时以 `DD 01 40 / 41 / 42` 开始，分别为 13 / 29 / 37 B。USB 和网关用流 3，Wi-Fi 用 UDP 3340，BLE 用 SYNC。主机负责 t1、t2，按 [USB 时钟交换](usb.md#简体中文) 关联序号与时间。各设备独立处理回绕，超时不外推。
 
-EMG 缺口用 `EE 01 01 first:u16 last:u16 55`，含首尾，按 16 位回绕计 1–200 点。例 `EE 01 01 FE FF 01 00 55` 请求 65534、65535、0、1。USB 和 ESP-NOW 用流 5，Wi-Fi 用 UDP 3335。按采样序号和设备时间去重，超出缓存记录为缺失。BLE 两种入口和 IMU 均无此补发。
+EMG 缺口用 `EE 01 01 first:u16 last:u16 55`，含首尾，按 16 位回绕计 1–200 点。例 `EE 01 01 FE FF 01 00 55` 请求 65534、65535、0、1。USB 和 ESP-NOW 用流 5，Wi-Fi 用 UDP 3335。按采样序号和设备时间去重，超出缓存记录为缺失。BLE 两种入口均无补发。普通 [Wi-Fi](wifi.md#简体中文) 另支持 IMU 补传 02 / 04、IMUB 组包和 43 / 44 时间映射。
 
 ### 4 · 采样率
 
@@ -159,3 +163,7 @@ NBO1 01 opcode:u8 transfer_id:u16 offset:u32 length:u16 status:u8 ack_op:u8 crc3
 操作 1–5 为 BEGIN、DATA、END、ABORT、ACK。BEGIN/END 带镜像总长和镜像 CRC32，DATA 单块 ESP-NOW 为 1–1024 B，BLE 为 1–224 B。ACK 必须匹配来源、传输号、操作与下一偏移。状态 0–5 为成功、状态错、偏移错、CRC 错、写入失败、镜像错误。离线样例不发维护命令。
 
 固定头 20 B，请求的 status 和 ack_op 为零。仅 DATA 有负载，offset 为块起点，CRC32 只覆盖当前块。其余命令 length 为零，BEGIN/END 的 offset 为镜像总长。
+
+**重启核验**使用 BLE 直连 OTA Write/Notify 或普通 Wi-Fi TCP 3335（每请求一次连接），网关不转发。固定 144 字节小端布局为 `OVQ1/OVR1 op:u8 status:u8 nonce:u32 MAC:6 build:32 ELF_SHA256:32 U8_hex_digest:64`。BLE 用原厂地址，Wi-Fi 用 STA。请求状态为 0，编号非零，构建号为 UTF-8 补零，U8 摘要为小写 ASCII，仅核验应用时填零。
+
+操作 1 查询。仅状态 3 允许同一连接代次和编号在 15 秒内执行一次操作 2，须 USB 供电且启动不超过 120 秒。写入结果未知不得自动重发。状态 10 需重连后沿用编号仅发操作 3，收到 11 才算维护成功。0 等待，1 仅应用通过，2 已一致，4 需 USB，5–8 依次为启动未确认、应用不符、U8 不符、拒绝或失败，9 为无需二次重启的写入核验通过。
