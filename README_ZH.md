@@ -4,7 +4,7 @@
 
 # Snow Origin EmbodiedBand SDK
 
-[English](README.md) · **简体中文** · [全部文档](docs/README_ZH.md) · [兼容范围](docs/compatibility.md) · [MIT 许可证](#许可证)
+[English](README.md) · **简体中文** · [全部文档](docs/README_ZH.md) · [兼容范围](docs/compatibility.md) · [MIT 许可证](LICENSE)
 
 用 EmbodiedBand 采集单手或双手的肌电与运动数据。搭配 Ego 扩展，还可以把第一视角视频中的动作与手环信号按时间关联。
 
