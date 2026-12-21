@@ -8,6 +8,8 @@ XJ002 V1.68 的 Qt Quick 上位机提供「单手模式」「双手模式」和�
 
 普通 Wi-Fi 实时 200 Hz 下，停止录制后可在「设置 IMU 档位」切换每包 20 点或 5 点，仅当前连接有效。时间同步栏区分 PTP 和 PTP 守时。Wi-Fi IMU CSV 增加逐点同步列。Viewer 对 EMG 进行分段补传，IMU 自动补传见 Python SDK。
 
+> SDK 源码的 MIT 许可证不涵盖 Viewer 可执行文件。请查阅[第三方组件声明](../../docs/Viewer-Third-Party-Notices.txt)。有关 Viewer 的使用及再分发授权，请联系[雪梦未来](https://snoworigin.tech/zh)。
+
 ## 运行
 
 在 Windows x64 上解压 SDK，双击 [EMGIMUViewer.exe](EMGIMUViewer.exe)。程序自带运行环境，无需安装 Python。首次启动默认为中文。在顶栏切换 **中文** 或 **English**，下次启动沿用所选语言。`--lang en` 或 `--lang zh` 只覆盖本次启动的语言。

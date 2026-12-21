@@ -80,4 +80,6 @@ Use `wrist_parse_radio_hand` for V1.68 Wi-Fi, BLE and gateway replies to disting
 
 The original C callbacks and library name remain. Linux USB capture runs without a Python serial wrapper. The legacy `usb PORT MAC SECONDS SIDE SN` arguments are still verified. The old UDP example takes user-supplied side metadata without device confirmation. New features include ten-slot short IMU packets, stream 7 claim and release, identity checks and nominal conversions.
 
-Validation covers offline decoding, simulated serial sessions and builds. Physical devices, wireless links, timing accuracy and electrode placement remain unverified. Original usage, modification and redistribution terms remain subject to the parties’ agreement.
+Validation covers offline decoding, simulated serial sessions and builds. Physical devices, wireless links, timing accuracy and electrode placement remain unverified.
+
+This C SDK and its examples use the [MIT License](LICENSE). CMake installs the license under `share/licenses/wrist_sdk/`.

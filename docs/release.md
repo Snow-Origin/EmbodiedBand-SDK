@@ -33,7 +33,9 @@ python examples/python/01_replay.py
 
 [申请固件获取渠道](https://github.com/Snow-Origin/EmbodiedBand-SDK/issues/new?title=XJ002+%E5%9B%BA%E4%BB%B6%E7%94%B3%E8%AF%B7&body=%E8%AE%BE%E5%A4%87%EF%BC%88%E8%85%95%E5%B8%A6%E6%88%96%E6%8E%A5%E6%94%B6%E5%99%A8%EF%BC%89%0A%E7%A1%AC%E4%BB%B6%E7%89%88%E6%9C%AC%0A%E5%BD%93%E5%89%8D%E5%9B%BA%E4%BB%B6%0A%E7%9B%AE%E6%A0%87%E7%89%88%E6%9C%AC%E6%88%96%E7%94%A8%E9%80%94%0A%E8%AF%B7%E5%8B%BF%E5%A1%AB%E5%86%99%E8%AE%BE%E5%A4%87%E5%9C%B0%E5%9D%80%E3%80%81%E5%BA%8F%E5%88%97%E5%8F%B7%E3%80%81%E5%8E%9F%E5%A7%8B%E6%97%A5%E5%BF%97%E6%88%96%E4%B8%AA%E4%BA%BA%E8%81%94%E7%B3%BB%E6%96%B9%E5%BC%8F%E3%80%82)时只填设备类型、硬件和固件版本及用途。敏感日志请通过已有产品支持联系人私下提交。公开 Issue 请勿附上设备标识、地址、个人信息或固件。SDK 压缩包不含固件。拿到适配包并与支持方确认目标设备和摘要后，再按[烧录指南](sop/firmware.md)操作。
 
-本 SDK 尚未声明统一的软件许可证。SDK、Viewer、文字、图示和固件的使用与再分发范围需由权利人确认。第三方组件沿用各自许可，分发前应核对实际版本，包含 pySerial、PySide6/Qt、esptool 和 ROS 2 依赖。
+Snow Origin 的 SDK 源码、示例和配套开发文档采用 [MIT 许可证](../LICENSE)，涵盖 Python、C / C++、ROS 2 和 Ego 扩展。可用于商业或闭源产品。复制或分发全部或实质性部分时，请一并保留版权和许可声明。两个完整包的根目录均含 `LICENSE`，Python wheel、C SDK 和 ROS 2 包也各自附带一份。
+
+Viewer 可执行文件、固件、商标、品牌图像和视频不在上述授权范围内。第三方组件（包括相机运行库）按各自许可证使用。[Viewer 第三方组件声明](Viewer-Third-Party-Notices.txt)。其他授权事项请联系[雪梦未来](https://snoworigin.tech/zh)。
 
 ## 版本与打包
 

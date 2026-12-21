@@ -8,6 +8,8 @@ The Qt Quick Viewer has **Single**, **Dual** and **Firmware** tabs. Direct USB i
 
 For live 200 Hz Wi-Fi, stop recording and open **IMU settings** to select 20 or 5 samples per packet for this connection. Clock status distinguishes PTP from PTP holdover. Wi-Fi IMU CSV includes per-sample timing. Viewer requests missing EMG ranges. For automatic IMU recovery use the Python SDK.
 
+> The SDK's MIT license excludes the Viewer executable. See the [third-party notices](../../docs/Viewer-Third-Party-Notices.txt). Contact [Snow Origin](https://snoworigin.tech/zh) about permissions to use or redistribute Viewer.
+
 ## Run in English
 
 Extract the SDK on Windows x64 and double-click [EMGIMUViewer.exe](EMGIMUViewer.exe). The standalone executable includes its runtime, so no Python installation is required. The first launch uses Chinese. Choose **English** in the top bar to save your preference. Use `--lang en` or `--lang zh` for one launch.

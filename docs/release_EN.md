@@ -33,7 +33,9 @@ The root `manifest.json` identifies the build and validation scope. `SHA256SUMS.
 
 [Request the firmware channel](https://github.com/Snow-Origin/EmbodiedBand-SDK/issues/new?title=XJ002+firmware+request&body=Device+%28band+or+dongle%29%3A%0AHardware+revision%3A%0ACurrent+firmware%3A%0ARequested+version+or+use+case%3A%0ADo+not+post+addresses%2C+serial+numbers%2C+logs+or+contact+details.) with the product role, hardware revision and version only. For private logs use your existing product support contact. Do not attach device IDs, addresses, personal data or binaries to a public issue. The SDK ZIP contains no firmware. Confirm the package target and checksum with support before using the [USB guide](sop/firmware_EN.md).
 
-This SDK has no project-wide license declaration. Confirm usage and redistribution terms for the SDK, Viewer, text, artwork and firmware with the rights holder. Third-party components retain their respective terms. Check the versions you distribute, including pySerial, PySide6/Qt, esptool and ROS 2 packages.
+Snow Origin provides its SDK source code, examples and accompanying developer documentation under the [MIT License](../LICENSE). This covers Python, C/C++, ROS 2 and the Ego extension. Commercial and closed-source integration are permitted. Preserve the copyright and permission notices in all copies or substantial portions. Both ZIPs include `LICENSE` at the root. The Python wheel, C SDK and ROS 2 package also include copies.
+
+This grant excludes the Viewer executable, firmware, trademarks, brand imagery and videos. Third-party components, including camera runtimes, retain their own licenses. See the [Viewer third-party notices](Viewer-Third-Party-Notices.txt). Contact [Snow Origin](https://snoworigin.tech/zh) for other permissions.
 
 ## Versioning and packaging
 

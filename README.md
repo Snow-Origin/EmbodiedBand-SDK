@@ -4,7 +4,7 @@
 
 # Snow Origin EmbodiedBand SDK
 
-**English** · [简体中文](README_ZH.md) · [All guides](docs/README.md) · [Compatibility](docs/compatibility_EN.md)
+**English** · [简体中文](README_ZH.md) · [All guides](docs/README.md) · [Compatibility](docs/compatibility_EN.md) · [MIT license](#license)
 
 Record EMG and motion from one or both wrists. Add Ego to match wrist signals to first-person video frames.
 
@@ -139,6 +139,10 @@ You can also specify Viewer, C/C++ or ROS 2. The [SDK skill](.agents/skills/embo
 
 Start with [troubleshooting](docs/sop/troubleshooting_EN.md). If the problem persists, [open an issue](https://github.com/Snow-Origin/EmbodiedBand-SDK/issues/new) with your OS, SDK and firmware versions, connection type and steps to reproduce. Remove device identifiers, network credentials and personal recordings before sharing.
 
-For SDK licensing and partnerships, contact [Snow Origin](https://snoworigin.tech/zh).
+## License
+
+Snow Origin licenses its SDK source code and examples under the [MIT License](LICENSE), including Python, C/C++, ROS 2 and the Ego extension. You may use, modify and redistribute the code commercially, including in closed-source products. Keep the copyright and permission notices with all copies or substantial portions.
+
+This MIT grant excludes the Viewer executable, firmware, trademarks, brand imagery and videos. Third-party components retain their own licenses. See the [scope of the license](docs/release_EN.md#firmware-support-and-usage-terms) and [third-party notices](docs/Viewer-Third-Party-Notices.txt). For other permissions or partnerships, contact [Snow Origin](https://snoworigin.tech/zh).
 
 [Compatibility](docs/compatibility_EN.md) · [Changelog](CHANGELOG_EN.md) · [↑ Back to top](#snow-origin-embodiedband-sdk)

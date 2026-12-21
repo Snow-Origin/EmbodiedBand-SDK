@@ -4,7 +4,7 @@
 
 # Snow Origin EmbodiedBand SDK
 
-[English](README.md) · **简体中文** · [全部文档](docs/README_ZH.md) · [兼容范围](docs/compatibility.md)
+[English](README.md) · **简体中文** · [全部文档](docs/README_ZH.md) · [兼容范围](docs/compatibility.md) · [MIT 许可证](#许可证)
 
 用 EmbodiedBand 采集单手或双手的肌电与运动数据。搭配 Ego 扩展，还可以把第一视角视频中的动作与手环信号按时间关联。
 
@@ -139,6 +139,10 @@ python examples/python/03_record.py --port COM5 --seconds 10
 
 遇到问题时请先[按现象排查](docs/sop/troubleshooting.md)。若仍未解决，请[提交 Issue](https://github.com/Snow-Origin/EmbodiedBand-SDK/issues/new)，附上系统、SDK 与固件版本、连接方式和复现步骤。请隐去设备标识、配网信息及个人采集数据。
 
-有关 SDK 使用授权和合作，请联系[雪梦未来](https://snoworigin.tech/zh)。
+## 许可证
+
+Snow Origin 的 SDK 源码和示例采用 [MIT 许可证](LICENSE)，包括 Python、C / C++、ROS 2 和 Ego 扩展。可商用、修改、再分发，也可集成到闭源产品中。复制或分发全部或实质性部分时，请保留版权声明和许可声明。
+
+Viewer 可执行文件、固件、商标、品牌图像和视频不在上述 MIT 授权范围内。第三方组件遵循各自的许可证。详见[授权范围](docs/release.md#固件支持与使用范围)和[第三方声明](docs/Viewer-Third-Party-Notices.txt)。其他授权与合作请联系[雪梦未来](https://snoworigin.tech/zh)。
 
 [兼容范围](docs/compatibility.md) · [更新记录](CHANGELOG.md) · [↑ 返回顶部](#snow-origin-embodiedband-sdk)

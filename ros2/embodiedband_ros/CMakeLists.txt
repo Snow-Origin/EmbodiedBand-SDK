@@ -9,4 +9,5 @@ rosidl_generate_interfaces(${PROJECT_NAME}
 ament_export_dependencies(rosidl_default_runtime)
 install(PROGRAMS scripts/bridge.py DESTINATION lib/${PROJECT_NAME} RENAME bridge)
 install(DIRECTORY launch DESTINATION share/${PROJECT_NAME})
+install(FILES LICENSE DESTINATION share/${PROJECT_NAME})
 ament_package()

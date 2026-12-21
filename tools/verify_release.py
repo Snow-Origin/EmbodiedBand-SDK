@@ -21,6 +21,12 @@ EDITIONS = {"band": "EmbodiedBand-SDK", "ego": "EmbodiedBand-Ego-SDK"}
 
 def manifest_for(matrix, commit, edition):
     manifest = dict(matrix, commit=commit, edition=edition)
+    manifest["licensing"] = {
+        "sdk": "MIT", "license_file": "LICENSE",
+        "scope": "Snow Origin SDK source code, examples and accompanying developer documentation",
+        "excluded": ["Viewer executable", "firmware", "trademarks", "brand imagery", "videos", "third-party components"],
+        "viewer_notices": "docs/Viewer-Third-Party-Notices.txt",
+    }
     if edition == "ego":
         manifest["ego"] = {"camera": "UVC", "wrist": "usb", "entry": "python -m ego",
                            "backends": ["uvc", "orbbec"], "orbbec_reference": "2.10.6_202611211506_2cabec04",
@@ -78,6 +84,12 @@ def verify(path, tag, commit):
                 "Unsupported dual transport configuration")
         xml = ElementTree.fromstring(read(f"ros2/{ros['package']}/package.xml"))
         project = tomllib.loads(read("sdk/python/pyproject.toml").decode())["project"]
+        license_text = read("LICENSE")
+        require(license_text.startswith(b"MIT License\n\nCopyright (c) 2026 Snow Origin\n")
+                and project["license"] == xml.findtext("license") == "MIT",
+                "Missing or inconsistent SDK license")
+        for package in ("sdk/python", "sdk/c", f"ros2/{ros['package']}"):
+            require(read(f"{package}/LICENSE") == license_text, f"License mismatch in {package}")
         require(matrix["sdk"] == matrix["c_sdk"]["version"] == ros["version"] ==
                 xml.findtext("version") == project["version"] == version, "SDK versions disagree")
         require(f'#define WRIST_SDK_VERSION "{version}"' in read("sdk/c/include/wrist_sdk.h").decode()
@@ -139,6 +151,9 @@ def verify(path, tag, commit):
         with ZipFile(BytesIO(read(wheel))) as package:
             meta = BytesParser().parsebytes(package.read(f"embodiedband-{version}.dist-info/METADATA"))
             require(meta["Version"] == version and meta["Name"] == "embodiedband", "Wheel metadata mismatch")
+            require(meta["License-Expression"] == "MIT" and "LICENSE" in meta.get_all("License-File", [])
+                    and package.read(f"embodiedband-{version}.dist-info/licenses/LICENSE").splitlines()
+                    == license_text.splitlines(), "Wheel must include the SDK MIT license")
             for module in ("v168", "pair", "_radio", "_gateway", "_wifi", "_wifi_replay", "clock", "_ble"):
                 package.getinfo(f"embodiedband/{module}.py")
             require("ble" in meta.get_all("Provides-Extra", []), "Missing BLE extra")
