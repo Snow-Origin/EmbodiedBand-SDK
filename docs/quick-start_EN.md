@@ -32,16 +32,14 @@ The first two commands install and test the Viewer. Installation requires intern
 
 ## 3. Check both streams
 
-![Select USB wired, scan, connect, check both counters and record](assets/en/viewer-guide.svg)
+![Viewer waiting for a USB connection with the EMG and IMU tabs above the plots](assets/en/viewer-single.png)
 
-The diagram shows both views together. The Viewer has separate EMG and IMU tabs.
+Under **Current device**, select **USB wired**, click **Scan**, select the band, then click **Connect**. For a receiver, choose the matching [connection](sop/connection_EN.md).
 
-Under **Device**, select **USB wired**, click **Scan**, select the band, then click **Connect**. For a receiver, choose the matching [connection](sop/connection_EN.md).
-
-Confirm that **EMG samples** and **IMU samples** both rise under **Stream status**. Rest, grip gently, then relax while watching **EMG · 16 ch**. Select **IMU · 9 axes** and turn your wrist to check acceleration, angular velocity and magnetic field.
+Rest, grip gently and relax while watching the EMG traces and RMS readings. Select **IMU · 9 axes** and turn your wrist to check acceleration, angular velocity and magnetic field. If the traces stop moving, look for **Resume** at the top right. Freezing the display leaves capture and recording running.
 
 ## 4. Save a short recording
 
 ![Record for ten seconds, stop, then open the folder in Settings](assets/en/recording.svg)
 
-Click **Record**. After about ten seconds, click **Stop recording** and wait for writing to finish. Open **Settings → Open folder** under **Recording folder**. Check for `emg_*.csv` and `emg_*.imu.csv` with the same prefix, then click **Disconnect**. [Check the files](sop/recording_EN.md).
+Click **Record**. After about ten seconds, click **Stop recording** and wait for writing to finish. Open the recording folder in **Settings**. Check for `emg_*.csv`, `emg_*.imu.csv` and `emg_*.quality.json` with the same prefix, then click **Disconnect**. [Check the files](sop/recording_EN.md).

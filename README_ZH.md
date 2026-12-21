@@ -24,7 +24,7 @@ https://github.com/user-attachments/assets/68df306d-b472-4968-b8f0-5586251f26e1
 | --- | --- |
 | **SDK** | 用 [Python](#python-接入) 读取和录制信号，在 C / C++ 应用中调用 [C99 接收库](sdk/c/README_ZH.md)，或用 [ROS 2 Jazzy](ros2/README_ZH.md) 订阅话题并录包。 |
 | **协议** | 开发接收端时，按[通信协议](docs/protocol/README_ZH.md)解析数据帧和控制命令，再用[序号与时间戳](docs/protocol/data-model.md#简体中文)检查数据连续性。 |
-| **上位机** | 用 [Windows Viewer](#viewer-录制) 查看波形、录制 CSV。兼容的手环可通过 BLE 直连或普通 Wi-Fi 进行 [OTA 无线升级](docs/sop/firmware.md#腕带-ota-无线升级)。 |
+| **上位机** | 用 [Windows Viewer](#viewer-录制) 比较肌电波形、录制 CSV、检查采集质量。兼容手环可通过 BLE 直连或普通 Wi-Fi 进行 [OTA 无线升级](docs/sop/firmware.md#腕带-ota-无线升级)。 |
 | **Skills** | 内置的 [SDK Skill](.agents/skills/embodiedband-sdk/SKILL.md) 指导 AI 助手检查环境、安装所需组件并验证结果。[查看指令示例](#使用-ai-助手安装) |
 | **连接** | 默认用 USB 有线直连，也可通过 BLE 或 Wi-Fi 无线采集。固件支持时，可通过 Wi-Fi [每分钟上传一次](#wi-fi-实时传输与间歇上传)。 |
 
@@ -45,6 +45,10 @@ https://github.com/user-attachments/assets/68df306d-b472-4968-b8f0-5586251f26e1
 
 ## Viewer 录制
 
+单手采集时，用矩阵视图逐路检查肌电，切到[对齐视图](tools/viewer/README_ZH.md#比较肌电通道)比较各通道的变化时间。双手采集时，可以分屏观察左右手，独立选择录制范围。
+
+![Viewer 单手模式。左侧选择连接方式，右侧显示肌电矩阵，右上角可冻结画面或开始录制](docs/assets/viewer-single.png)
+
 准备一根 USB-C 数据线和一台装有 Python 3.12 的 Windows 电脑。完整解压后，在包含 `tools` 的目录打开 PowerShell。首次安装依赖需要联网。
 
 ```powershell
@@ -54,8 +58,9 @@ py -3.12 tools/viewer/EMGIMUViewer.py
 ```
 
 1. **连接手环。** 接上数据线并开机。在「单手模式」选择「USB 有线」，点击「扫描」，选中手环后点击「连接」。
-2. **检查信号。** 确认 EMG 和 IMU 的样本计数都在增长。轻握、放松时观察肌电，缓慢转腕时观察 IMU。
-3. **录制 10 秒。** 点击「开始录制」，约 10 秒后停止。等待写入完成，从「设置」打开录制目录，找到前缀相同的 `emg_*.csv` 和 `emg_*.imu.csv`。
+2. **检查信号。** 轻握再放松，观察肌电波形和当前时间窗的 RMS（均方根值）。切换到「IMU · 九轴」，缓慢转腕，确认运动数据随之变化。
+3. **录制 10 秒。** 点击「开始录制」，约 10 秒后点击「停止录制」。需要仔细看波形时可用「冻结画面」，采集和写盘仍会继续。
+4. **核对文件。** 等待写入完成，从「设置」打开录制目录。按同一前缀找到肌电和 IMU 文件，再查看 [`*.quality.json` 质量报告](docs/data-files.md#v168-viewer-实时录制)。两只手环同时录制时，另查 `pair.quality.json` 中的有效重叠区间。
 
 下次可直接双击 [EMGIMUViewer.cmd](tools/viewer/EMGIMUViewer.cmd)。切换到其他采集程序前，先在 Viewer 中断开连接。
 

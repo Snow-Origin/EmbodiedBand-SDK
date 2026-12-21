@@ -10,7 +10,8 @@
 | --- | --- |
 | 戴好手环，确认方向 | [佩戴和信号检查](sop/wearing.md) · [按键与灯显](sop/buttons-leds.md) · [充电与关机](sop/charging.md) |
 | 选用有线、蓝牙、Wi-Fi 或接收器 | [五种连接方式](sop/connection.md) · [兼容范围](compatibility.md) |
-| 查看波形，导出一只手环的数据 | [Viewer 使用说明](../tools/viewer/README_ZH.md) · [录制与导出](sop/recording.md) |
+| 查看波形，比较肌电通道 | [Viewer 使用说明](../tools/viewer/README_ZH.md) · [对齐视图、RMS 与冻结画面](../tools/viewer/README_ZH.md#比较肌电通道) |
+| 保存数据并检查缺口 | [录制与导出](sop/recording.md) · [Viewer 质量报告](data-files.md#v168-viewer-实时录制) |
 | 同时录制两只手环 | [Viewer 双手模式](sop/dual-recording.md#viewer-双手录制) · [Python 双腕带](sop/dual-recording.md#python-sdk-录制) · [ROS 2 双手启动](../ros2/README_ZH.md#同机双腕带) |
 
 双腕带请选择双 USB 直连或双普通 Wi-Fi UDP。两只手环须使用同一种连接方式。[检查时间同步和完整性](sop/dual-recording.md#检查录制和同步)

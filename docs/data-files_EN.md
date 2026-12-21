@@ -13,8 +13,13 @@
 | `emg_*.csv` | Sequence, device time, EMG channels and sync fields. Normal capture uses µV. |
 | `emg_*.imu.csv` | Created when IMU data arrives. Raw axes, Q15 quaternions and time fields. |
 | `emg_*.device.json` | Initial link, address and hand. Redact identifiers before sharing. |
+| `emg_*.ads.csv` | Raw status words from both chips and a channel validity mask per sample. An empty mask means validity is unknown. |
+| `emg_*.quality.json` | Per-band row counts, gaps, recovery and synchronization. Redact device identifiers before sharing. |
+| `pair.quality.json` | Created after both reports close when recording both wrists. `overlap` lists valid intervals shared by both wrists with the same clock source. |
 
 Match files by prefix. Confirm units from headers and capture mode. Display mean removal and peak envelopes do not change normal recordings. [Recording guide](sop/recording_EN.md)
+
+In a Viewer quality report, check that `state` is `closed`, then inspect `error` and `integrity`. A report still marked `running` has yet to close successfully. An integrity value of `incomplete` indicates a detected problem. With `unknown`, completeness remains unverified. Compare `recovered` and `unrecovered` for EMG sample counts. IMU gaps count missing packets.
 
 In [Dual mode](sop/dual-recording_EN.md), each session gets a `hands_<timestamp>/` folder with one prefix per recorded device. Check the device identity files before assigning sides.
 

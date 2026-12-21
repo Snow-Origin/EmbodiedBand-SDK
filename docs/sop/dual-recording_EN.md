@@ -13,11 +13,13 @@ Dual mode accepts **two direct USB connections** (default) or **two ordinary Wi-
 1. [Launch the Viewer](../../tools/viewer/README.md), disconnect any session and select **Dual**. Connect both bands directly by USB or provision each for standard Wi-Fi on the same LAN as the computer.
 2. Choose **USB wired** or **Wi-Fi UDP**, then **Scan**. Check the addresses in A and B, select two different bands and click **Connect both**. Switch any band using batch upload to live mode.
 3. Recording requires EMG and IMU from both devices and distinct verified factory MAC addresses. Left (ID 3) and right (ID 4) follow device reports. A and B identify the selection slots only.
-4. Select both or one device next to the timer, then click **Record**. Changing **EMG view** leaves the recording scope unchanged. Stop, check the files and click **Disconnect both**.
+4. Choose one or both bands in the **Record** dropdown above the plots. Click **Record** in the top bar. Changing **EMG view** or freezing the display leaves the recording scope unchanged. Stop, check the files and click **Disconnect both**.
 
-![Synthetic signals in Dual mode with A on the right and B on the left](../assets/en/viewer-dual.png)
+![Dual mode with A and B device selectors above the two wrist panels and the recording selector on the right](../assets/en/viewer-dual.png)
 
-Open `hands_<timestamp>/` under the recording folder in **Settings**. Each selected band has an EMG CSV, a corresponding `.imu.csv` and a `.device.json`. Redact identifiers before sharing.
+Open `hands_<timestamp>/` under the recording folder in **Settings**. Each selected band has an EMG CSV, `.ads.csv`, `.device.json` and `.quality.json` with a shared prefix. Receiving IMU data also creates `.imu.csv`. Redact identifiers in device files and reports before sharing.
+
+After both [quality reports](../data-files_EN.md#viewer-live-recordings) close, inspect `overlap` in `pair.quality.json`. Each interval lists a shared clock source and its start and end host times in microseconds. An empty list means the reports could not establish a valid overlap.
 
 | Reported sides | EMG filenames |
 | --- | --- |

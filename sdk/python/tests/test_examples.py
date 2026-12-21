@@ -57,6 +57,9 @@ class PublicFiles(unittest.TestCase):
             for path in bundle.namelist():
                 self.assertTrue(path.startswith(("tools/host/", "tools/device/qml_flasher/"))
                                 and ".." not in path)
+                if path == "tools/host/qml_viewer/wristband.png":
+                    self.assertTrue(bundle.read(path).startswith(b"\x89PNG\r\n\x1a\n"))
+                    continue
                 source = bundle.read(path).decode("utf-8")
                 if path.endswith(".py"):
                     compile(source, path, "exec")
@@ -64,6 +67,7 @@ class PublicFiles(unittest.TestCase):
             prefix = "tools/host/qml_viewer/"
             qml = bundle.read(prefix + "Main.qml").decode("utf-8")
             for name in ("transportSelector", "imuTab", "spectrumTab", "recordButton", "openFlasherButton",
+                         "gridButton", "alignButton", "freezeButton", "rmsToggle",
                          "dualModeButton", "pairTransportSelector", "pairConnectButton", "pairRecordScope",
                          "pairRecordButton", "leftPlot", "rightPlot"):
                 self.assertIn(name, qml)
@@ -86,6 +90,40 @@ class PublicFiles(unittest.TestCase):
                 self.assertNotIn(name, page)
             for name in ("main.py", "job.py", "flash.py"):
                 self.assertIn(flash + name, bundle.namelist())
+
+    def test_public_viewer_excludes_identity_maintenance(self):
+        """Allow read-only identity checks, but keep factory controls out of the distribution."""
+        forbidden = re.compile(
+            r"erase_?sn|sn_?erase|擦除(?:腕带)?\s*SN|写入[左右]+手\s*ID|"
+            r"write(?:Left|Right)Id|rewrite_hand_fields|hand_worker|esp-idf-nvs-partition-gen",
+            re.IGNORECASE)
+        launcher = (ROOT / "tools/viewer/EMGIMUViewer.py").read_text(encoding="utf-8")
+        self.assertNotRegex(launcher, forbidden)
+        with viewer_bundle() as bundle:
+            for path in bundle.namelist():
+                self.assertNotRegex(path, forbidden)
+                if not path.endswith(".png"):
+                    self.assertNotRegex(bundle.read(path).decode("utf-8"), forbidden)
+
+    def test_viewer_pair_quality_requires_matching_valid_intervals(self):
+        import json
+        quality = ModuleType("viewer_quality")
+        path = "tools/host/qml_viewer/quality.py"
+        with viewer_bundle() as bundle:
+            exec(compile(bundle.read(path), path, "exec"), quality.__dict__)
+        with TemporaryDirectory() as tmp:
+            folder = Path(tmp)
+            index = quality.PairIndex(folder)
+            for side, windows in (("left", [["ptp", 10, 20], ["ptp", 30, 40]]),
+                                  ("right", [["ptp", 15, 25], ["host", 30, 40]])):
+                csv = folder / f"emg_{side}.csv"
+                report = dict(state="closed", truncated=False, error="", record_drop=0,
+                              clock_windows=windows)
+                csv.with_suffix(".quality.json").write_text(json.dumps(report), encoding="utf-8")
+                self.assertFalse((folder / "pair.quality.json").exists())
+                index.closed(csv)
+            pair = json.loads((folder / "pair.quality.json").read_text(encoding="utf-8"))
+            self.assertEqual(pair["overlap"], [["ptp", 15, 20]])
 
     def test_viewer_language_and_recording_preferences(self):
         import json

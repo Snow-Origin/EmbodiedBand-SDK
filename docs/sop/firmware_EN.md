@@ -24,7 +24,7 @@ Use Windows and Python 3.12 and follow the [Viewer setup](../../tools/viewer/REA
 2. Stop recording and click **Disconnect** in **Single** or **Disconnect both** in **Dual**. Close other serial applications. Keep the device connected directly over USB. Prefer one target at a time.
 3. Click **Firmware**. Use **Select package** or drop the `.sofw` file onto the page. Check the target versions for the band and dongle.
 
-![Firmware controls with a simulated band and example version](../assets/en/viewer-flash.png)
+![Firmware page before connecting a device, with package selection, USB flashing and band OTA controls](../assets/en/viewer-flash.png)
 
 ## Write and check
 

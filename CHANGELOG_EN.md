@@ -2,9 +2,12 @@
 
 **English** · [简体中文](CHANGELOG.md)
 
-![Viewer live and firmware controls](docs/assets/en/viewer-guide.svg)
+![Viewer with the EMG grid and single-band controls](docs/assets/en/viewer-single.png)
 
-## 0.4.17 · V1.68 Wi-Fi protocol
+## 0.4.17 · Viewer capture and Wi-Fi protocol
+
+- Viewer updates the single and dual dashboards with an aligned EMG view, window RMS and display freeze. Live recordings add per-sample ADS status, per-band quality reports and valid overlap intervals for both wrists.
+- Direct BLE separates discovery and connection timeouts, counts startup samples separately and checks final fragments on disconnect. Wi-Fi improves gap recovery at recording stop and checks saved data before resuming batch uploads.
 
 - Track firmware 0.3.10 with PTP UTC reports, holdover and legacy host sync. Synchronized Python CSV files and raw ROS 2 messages add `sync_source`. Rebuild ROS 2 subscribers and C clients using `wrist_context`.
 - Python requests missing EMG samples and IMU packets and applies historical clock mappings. C adds control builders and IMU replay parsing. Viewer adds clock status, Wi-Fi IMU timing columns and 5/20-sample grouping.

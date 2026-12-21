@@ -26,14 +26,22 @@ py -3.12 tools/viewer/EMGIMUViewer.py
 
 ## Capture and inspect
 
-![Viewer control locations](../../docs/assets/en/viewer-guide.svg)
-
-The diagram combines two tabs for reference.
+![EMG grid in Single mode with device and stream status on the left and recording controls above](../../docs/assets/en/viewer-single.png)
 
 1. Power on the band, select **USB wired**, click **Scan**, choose your device, then **Connect**. Other options include USB BLE gateway, Direct BLE, Wi-Fi UDP and Wi-Fi private.
-2. Switch between **EMG · 16 ch** and **IMU · 9 axes**. Set a 3, 5 or 10 second window and adjust the vertical scale. Explore single-channel or all-channel spectra, SNR and 3D pose.
+2. Switch between **EMG** and **IMU · 9 axes**. Select a 3, 5 or 10 second window and adjust the vertical scale. Click an EMG plot to inspect that channel’s spectrum. You can also view all 16 spectra, measure SNR or inspect 3D pose.
 3. Check the recording folder in **Settings**. Click **Record** and then **Stop recording**. Normal live EMG recordings use µV. IMU values remain raw. [File details](../../docs/data-files_EN.md)
 4. Disconnect before running an SDK example. Network provisioning and USB startup settings can change the next boot mode. Leave them unchanged for routine USB capture.
+
+### Compare EMG channels
+
+![Aligned view stacks the EMG channels on a shared time axis](../../docs/assets/en/viewer-aligned.png)
+
+In **Single** mode, use the upper-right controls on the EMG page to switch between **Grid view** for individual channels and **Aligned view** for a shared time axis. Choose the same fixed range when comparing amplitudes.
+
+Enable **Show RMS for the visible time window** in **Settings** to see each channel’s root mean square. **Freeze** pauses the time-domain display while data reception and recording continue. Resume to return to the latest samples.
+
+Direct BLE tracks startup data separately and excludes those samples from recordings. After stopping, wait for the files to finish writing, then check the matching [`*.quality.json` report](../../docs/data-files_EN.md).
 
 ## Dual mode
 

@@ -24,7 +24,7 @@ https://github.com/user-attachments/assets/d288c141-b7b4-4be7-90e6-34096e42c120
 | --- | --- |
 | **SDK** | Record in [Python](#python-integration), use the [C99 library](sdk/c/README.md) from C or C++, or subscribe to topics and record bags in [ROS 2 Jazzy](ros2/README.md). |
 | **Protocols** | Decode [frames and commands](docs/protocol/README.md) in your receiver. Check [sequence numbers and timestamps](docs/protocol/data-model.md) for gaps. |
-| **Viewer** | Watch waveforms and save CSV files in [Windows Viewer](#record-in-viewer). Compatible bands support [OTA firmware updates](docs/sop/firmware_EN.md#band-ota-update) via direct BLE or standard Wi-Fi. |
+| **Viewer** | Compare EMG traces, record CSV files and check recording quality in [Windows Viewer](#record-in-viewer). Compatible bands support [OTA firmware updates](docs/sop/firmware_EN.md#band-ota-update) via direct BLE or standard Wi-Fi. |
 | **AI skills** | The [SDK skill](.agents/skills/embodiedband-sdk/SKILL.md) helps a coding assistant check your environment, install components and verify the setup. [Example prompt](#install-with-an-ai-assistant) |
 | **Transport** | Stream over USB (default), BLE or Wi-Fi. Compatible firmware also supports [one upload per minute](#live-streaming-and-batch-uploads-over-wi-fi) over Wi-Fi. |
 
@@ -45,6 +45,10 @@ Choose live streaming to watch waveforms in Viewer as you move. If your firmware
 
 ## Record in Viewer
 
+In **Single** mode, inspect individual EMG channels in the grid or switch to [Aligned view](tools/viewer/README.md#compare-emg-channels) to compare when they change. In **Dual** mode, view both wrists side by side and choose which ones to record.
+
+![Viewer in Single mode with connection controls on the left, the EMG grid on the right and recording controls above](docs/assets/en/viewer-single.png)
+
 Use a USB-C data cable and a Windows computer with Python 3.12. Extract the ZIP and open PowerShell in the folder containing `tools`. The first installation needs internet access.
 
 ```powershell
@@ -54,8 +58,9 @@ py -3.12 tools/viewer/EMGIMUViewer.py
 ```
 
 1. **Connect the band.** Plug it in and power it on. Choose **English** in the top bar. In **Single** mode, select **USB wired**, click **Scan**, choose your band and click **Connect**.
-2. **Check the signals.** Both EMG and IMU sample counts should increase. Watch EMG as you grip and relax, then watch the IMU as you slowly turn your wrist.
-3. **Record 10 seconds.** Click **Record**, then **Stop recording** after about 10 seconds. Wait for writing to finish. Open the recording folder in **Settings** and find `emg_*.csv` and `emg_*.imu.csv` with the same prefix.
+2. **Check the signals.** Grip gently and relax. Watch the EMG traces and the root mean square (RMS) for the visible time window. Switch to **IMU · 9 axes** and turn your wrist slowly to check the motion data.
+3. **Record 10 seconds.** Click **Record**, then **Stop recording** after about 10 seconds. Use **Freeze** to inspect a waveform while capture and recording continue.
+4. **Check the files.** Wait for writing to finish. Open the recording folder in **Settings** and match the EMG and IMU files by prefix. Inspect the [`*.quality.json` report](docs/data-files_EN.md#viewer-live-recordings). When recording both wrists, check `pair.quality.json` for valid overlap intervals.
 
 For later sessions, double-click [EMGIMUViewer.cmd](tools/viewer/EMGIMUViewer.cmd). Disconnect in Viewer before opening the port in another application.
 

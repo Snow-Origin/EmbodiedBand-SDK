@@ -10,7 +10,8 @@ Start by [recording 10 seconds in the Viewer](quick-start_EN.md).
 | --- | --- |
 | Check fit and orientation | [Fit and signal checks](sop/wearing_EN.md) · [Buttons and LEDs](sop/buttons-leds_EN.md) · [Charging and shutdown](sop/charging_EN.md) |
 | Choose wired, Bluetooth, Wi-Fi or a receiver | [Five connections](sop/connection_EN.md) · [Compatibility](compatibility_EN.md) |
-| View signals and export data from one band | [Viewer guide](../tools/viewer/README.md) · [Recording and export](sop/recording_EN.md) |
+| Inspect and compare EMG channels | [Viewer guide](../tools/viewer/README.md) · [Aligned view, RMS and Freeze](../tools/viewer/README.md#compare-emg-channels) |
+| Save data and check gaps | [Recording and export](sop/recording_EN.md) · [Viewer quality reports](data-files_EN.md#viewer-live-recordings) |
 | Record two bands | [Viewer dual mode](sop/dual-recording_EN.md#dual-recording-in-the-viewer) · [Python](sop/dual-recording_EN.md#python-sdk-recording) · [ROS 2 dual launch](../ros2/README.md#two-bands-on-one-computer) |
 
 Use two direct USB connections or two standard Wi-Fi UDP connections. Both bands must use the same transport. [Check timing and completeness](sop/dual-recording_EN.md#check-timing-and-completeness)
