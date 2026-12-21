@@ -4,7 +4,7 @@
 
 # Snow Origin EmbodiedBand SDK
 
-**English** · [简体中文](README_ZH.md) · [All guides](docs/README.md) · [Compatibility](docs/compatibility_EN.md) · [MIT license](LICENSE)
+**English** · [简体中文](README_ZH.md) · [All guides](docs/README.md) · [Compatibility](docs/compatibility_EN.md)
 
 Record EMG and motion from one or both wrists. Add Ego to match wrist signals to first-person video frames.
 
