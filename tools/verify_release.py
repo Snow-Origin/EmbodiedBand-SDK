@@ -85,7 +85,8 @@ def verify(path, tag, commit):
         xml = ElementTree.fromstring(read(f"ros2/{ros['package']}/package.xml"))
         project = tomllib.loads(read("sdk/python/pyproject.toml").decode())["project"]
         license_text = read("LICENSE")
-        require(license_text.startswith(b"MIT License\n\nCopyright (c) 2026 Snow Origin\n")
+        header = [line.strip() for line in license_text.splitlines() if line.strip()][:2]
+        require(header == [b"MIT License", b"Copyright (c) 2026 Snow Origin"]
                 and project["license"] == xml.findtext("license") == "MIT",
                 "Missing or inconsistent SDK license")
         for package in ("sdk/python", "sdk/c", f"ros2/{ros['package']}"):
