@@ -8,6 +8,8 @@
 
 ## Download and install
 
+To view or record signals on Windows x64, extract either edition and double-click [EMGIMUViewer.exe](../tools/viewer/EMGIMUViewer.exe). The Viewer includes its runtime. [Third-party notices](Viewer-Third-Party-Notices.txt)
+
 Choose the instructions that match your ZIP. Extract the whole archive before running commands from its root.
 
 | Download | How to install the Python SDK |

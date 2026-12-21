@@ -10,19 +10,16 @@ For live 200 Hz Wi-Fi, stop recording and open **IMU settings** to select 20 or 
 
 ## Run in English
 
-Use Windows and Python 3.12. From the repository root, run the following commands.
+Extract the SDK on Windows x64 and double-click [EMGIMUViewer.exe](EMGIMUViewer.exe). The standalone executable includes its runtime, so no Python installation is required. The first launch uses Chinese. Choose **English** in the top bar to save your preference. Use `--lang en` or `--lang zh` for one launch.
+
+To check the interface, transport libraries and firmware page without accessing a device, run this optional self-test from the SDK root in PowerShell. Exit code `0` means it passed.
 
 ```powershell
-py -3.12 tools/viewer/EMGIMUViewer.py --install-deps
-py -3.12 tools/viewer/EMGIMUViewer.py --lang en --selftest
-py -3.12 tools/viewer/EMGIMUViewer.py
+$p = Start-Process -FilePath .\tools\viewer\EMGIMUViewer.exe -ArgumentList '--lang','en','--selftest' -PassThru -Wait
+$p.ExitCode
 ```
 
-- The first command needs internet access and creates `.emgimuviewer-venv` next to the launcher. It installs PySide6, NumPy, Bleak, pySerial and esptool 4.13.0. Rerun it when upgrading from a capture-only version.
-- Self-test loads the interface, connection modes, network setup, USB settings and firmware page without accessing hardware.
-- Double-click [EMGIMUViewer.cmd](EMGIMUViewer.cmd). The first launch uses Chinese. Choose **English** or **中文** next to Settings in the top bar. The interface updates immediately and remembers your choice for your Windows account. Use `--lang en` or `--lang zh` to override the saved language for one launch.
-- The [standalone script](EMGIMUViewer.py) works without the SDK. Reinstall dependencies if you move it to a new folder.
-- Logs, device-provided strings, some diagnostics and native dialogs may retain the original or system language.
+Logs, device messages, some diagnostics and native dialogs may use the original or system language.
 
 ## Capture and inspect
 

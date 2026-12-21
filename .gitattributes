@@ -11,4 +11,5 @@ CMakeLists.txt text eol=lf
 *.hex text eol=lf
 *.csv text eol=lf
 *.png binary
+*.exe binary
 *.svg text eol=lf

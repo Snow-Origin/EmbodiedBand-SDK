@@ -23,7 +23,9 @@
   ],
   "viewer": "V1.68",
   "viewer_ota_transports": ["ble", "wifi"],
-  "viewer_python": "3.12",
+  "viewer_executable": "tools/viewer/EMGIMUViewer.exe",
+  "viewer_platform": "windows-x64",
+  "viewer_sha256": "1d8614ed6bc43b069e7d529250b931aadd9d7c849637c9afe0d287daf5da9f02",
   "viewer_dual_transports": ["usb", "wifi"],
   "hardware_validation": {
     "single_usb": "pending",

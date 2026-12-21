@@ -6,6 +6,7 @@
 
 ## 0.4.17 · Viewer capture and Wi-Fi protocol
 
+- On Windows x64, launch the standalone `tools/viewer/EMGIMUViewer.exe` directly after extraction. No Python installation is needed.
 - Viewer updates the single and dual dashboards with an aligned EMG view, window RMS and display freeze. Live recordings add per-sample ADS status, per-band quality reports and valid overlap intervals for both wrists.
 - Direct BLE separates discovery and connection timeouts, counts startup samples separately and checks final fragments on disconnect. Wi-Fi improves gap recovery at recording stop and checks saved data before resuming batch uploads.
 

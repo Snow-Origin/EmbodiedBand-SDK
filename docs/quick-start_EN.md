@@ -4,21 +4,15 @@
 
 [Home](../README.md) · [Documentation](README.md) · [Button and LED reference](sop/buttons-leds_EN.md) · [Troubleshooting](sop/troubleshooting_EN.md)
 
-Use an XJ002 V1.68 band, a USB-C **data** cable and a Windows computer with Python 3.12. Direct USB needs no receiver, pairing or Wi-Fi.
+Use an XJ002 V1.68 band, a USB-C **data** cable and a Windows x64 computer. Direct USB needs no receiver, pairing or Wi-Fi.
 
 For two bands, see [Dual recording](sop/dual-recording_EN.md). This walkthrough uses **Single**.
 
-## 1. Install and launch
+## 1. Open the Viewer
 
-Extract the [SDK ZIP](https://github.com/Snow-Origin/EmbodiedBand-SDK/releases). Open PowerShell in the directory containing `sdk`, `tools` and `examples`.
+Extract the [SDK ZIP](https://github.com/Snow-Origin/EmbodiedBand-SDK/releases). Open `tools/viewer/` and double-click [EMGIMUViewer.exe](../tools/viewer/EMGIMUViewer.exe). Choose **English** in the top bar. Viewer remembers your choice and runs without a separate Python installation.
 
-```powershell
-py -3.12 tools/viewer/EMGIMUViewer.py --install-deps
-py -3.12 tools/viewer/EMGIMUViewer.py --lang en --selftest
-py -3.12 tools/viewer/EMGIMUViewer.py
-```
-
-The first two commands install and test the Viewer. Installation requires internet access. You can skip the SDK. Choose **English** in the top bar on first launch. The Viewer remembers your choice. For later sessions, double-click [EMGIMUViewer.cmd](../tools/viewer/EMGIMUViewer.cmd). Only use the [firmware guide](sop/firmware_EN.md) if you need an update.
+You can run a [self-test](../tools/viewer/README.md#run-in-english) before connecting. See the [firmware guide](sop/firmware_EN.md) only if you need an update.
 
 > New firmware may breathe in the same mode colors in place of rapid flashes. Confirm the mode by connecting.
 

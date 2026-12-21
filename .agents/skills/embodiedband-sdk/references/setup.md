@@ -29,14 +29,14 @@ Expect `EMG 16 / IMU 10 samples OK`. To verify file export, run `examples/python
 
 ## Windows Viewer
 
-Use Python 3.12 on a Windows desktop. The standalone Viewer creates its own environment in `tools/viewer/.emgimuviewer-venv`; it does not need the Python SDK venv.
+The Windows x64 Viewer includes its runtime. From the extracted SDK root, run the self-test first.
 
 ```powershell
-py -3.12 tools/viewer/EMGIMUViewer.py --install-deps
-py -3.12 tools/viewer/EMGIMUViewer.py --lang en --selftest
+$p = Start-Process -FilePath .\tools\viewer\EMGIMUViewer.exe -ArgumentList '--selftest' -PassThru -Wait
+if ($p.ExitCode -ne 0) { throw "Viewer self-test failed ($($p.ExitCode))" }
 ```
 
-The self-test must exit successfully without accessing a band. Then open `tools/viewer/EMGIMUViewer.cmd` and select **English** or **中文** in the top bar. The Viewer remembers this choice. Use `--lang en` or `--lang zh` for a one-time override. On a headless host distinguish a missing GUI runtime from an SDK failure. Use Python replay if no GUI is needed. See the [Viewer guide](../../../../tools/viewer/README.md) ([中文](../../../../tools/viewer/README_ZH.md)).
+The self-test does not access a band. Open `tools/viewer/EMGIMUViewer.exe` and select **English** or **中文** in the top bar. Use `--lang en` or `--lang zh` for a one-time override. See the [Viewer guide](../../../../tools/viewer/README.md) ([中文](../../../../tools/viewer/README_ZH.md)).
 
 ## C/C++ SDK
 

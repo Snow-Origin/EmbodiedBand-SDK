@@ -119,9 +119,20 @@ def verify(path, tag, commit):
                             "Expected SDK logo, title, download and product image: " + name)
         bundle.getinfo(f"{root}/docs/assets/snow-origin-on-black.svg")
         bundle.getinfo(f"{root}/docs/assets/wearing.png")
+        viewer = "tools/viewer/EMGIMUViewer.exe"
+        require(matrix["viewer_executable"] == viewer and matrix["viewer_platform"] == "windows-x64",
+                "Expected standalone Windows x64 Viewer")
+        require({n for n in paths if n.startswith("tools/viewer/")} ==
+                {viewer, "tools/viewer/README.md", "tools/viewer/README_ZH.md"},
+                "Only the Viewer EXE and its two guides may be shipped")
+        exe = read(viewer)
+        offset = int.from_bytes(exe[60:64], "little")
+        require(exe.startswith(b"MZ") and exe[offset:offset+6] == b"PE\0\0\x64\x86"
+                and sha256(exe).hexdigest() == matrix["viewer_sha256"],
+                "Viewer binary or checksum mismatch")
         for file in ("sdk/c/examples/replay.c", "sdk/c/examples/capture.c",
                      "sdk/c/src/v168.c", "sdk/c/tests/vectors.h", "samples/session-01.hex",
-                     "samples/protocol.json", "samples/check_protocol.py", "tools/viewer/EMGIMUViewer.py"):
+                     "samples/protocol.json", "samples/check_protocol.py", "docs/Viewer-Third-Party-Notices.txt"):
             bundle.getinfo(f"{root}/{file}")
         wheel = f"sdk/python/dist/embodiedband-{version}-py3-none-any.whl"
         require([n for n in paths if n.endswith(".whl")] == [wheel], "Unexpected wheel")

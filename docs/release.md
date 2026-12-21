@@ -8,6 +8,8 @@
 
 ## 下载和安装
 
+只用 Viewer 查看波形或录制 CSV 时，在 Windows x64 上解压任一完整包，双击 [EMGIMUViewer.exe](../tools/viewer/EMGIMUViewer.exe) 即可。程序已包含运行环境。[第三方组件说明](Viewer-Third-Party-Notices.txt)
+
 先确认下载的是哪一种 ZIP。完整解压后，在包含 `sdk` 和 `examples` 的目录执行命令。
 
 | 下载内容 | Python SDK 安装方式 |

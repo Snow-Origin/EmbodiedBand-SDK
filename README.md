@@ -49,20 +49,14 @@ In **Single** mode, inspect individual EMG channels in the grid or switch to [Al
 
 ![Viewer in Single mode with connection controls on the left, the EMG grid on the right and recording controls above](docs/assets/en/viewer-single.png)
 
-Use a USB-C data cable and a Windows computer with Python 3.12. Extract the ZIP and open PowerShell in the folder containing `tools`. The first installation needs internet access.
-
-```powershell
-py -3.12 tools/viewer/EMGIMUViewer.py --install-deps
-py -3.12 tools/viewer/EMGIMUViewer.py --selftest
-py -3.12 tools/viewer/EMGIMUViewer.py
-```
+Extract the SDK on Windows x64 and double-click [`tools/viewer/EMGIMUViewer.exe`](tools/viewer/EMGIMUViewer.exe). The Viewer includes its runtime and needs no Python installation. Have a USB-C data cable ready.
 
 1. **Connect the band.** Plug it in and power it on. Choose **English** in the top bar. In **Single** mode, select **USB wired**, click **Scan**, choose your band and click **Connect**.
 2. **Check the signals.** Grip gently and relax. Watch the EMG traces and the root mean square (RMS) for the visible time window. Switch to **IMU · 9 axes** and turn your wrist slowly to check the motion data.
 3. **Record 10 seconds.** Click **Record**, then **Stop recording** after about 10 seconds. Use **Freeze** to inspect a waveform while capture and recording continue.
 4. **Check the files.** Wait for writing to finish. Open the recording folder in **Settings** and match the EMG and IMU files by prefix. Inspect the [`*.quality.json` report](docs/data-files_EN.md#viewer-live-recordings). When recording both wrists, check `pair.quality.json` for valid overlap intervals.
 
-For later sessions, double-click [EMGIMUViewer.cmd](tools/viewer/EMGIMUViewer.cmd). Disconnect in Viewer before opening the port in another application.
+Disconnect in Viewer before opening the port in another application.
 
 [Illustrated guide](docs/quick-start_EN.md) · [Dual mode](docs/sop/dual-recording_EN.md#dual-recording-in-the-viewer) · [Missing ports and timeouts](docs/sop/troubleshooting_EN.md)
 

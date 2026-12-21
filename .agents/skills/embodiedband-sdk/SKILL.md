@@ -16,7 +16,7 @@ Set up only the component the user needs. Default to Python if no component is s
    | User goal | Route | Offline pass criterion |
    | --- | --- | --- |
    | SDK integration or no hardware | Python 3.10+ | `EMG 16 / IMU 10 samples OK` |
-   | Waveforms or desktop CSV capture | Viewer on Windows with Python 3.12 | `--selftest` exits successfully |
+   | Waveforms or desktop CSV capture | Standalone Viewer on Windows x64 | `--selftest` exits successfully |
    | Native integration | C99/C++ with a C compiler and CMake 3.16+ | CTest passes, C replay prints `EMG 16 / IMU 10 samples` |
    | ROS integration | ROS 2 Jazzy on Ubuntu 24.04 | The built bridge delivers a bundled replay to `/xj002/single/emg` |
 
