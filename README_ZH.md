@@ -12,9 +12,11 @@
 
 ## EmgForce–4D · 多模态力感知
 
-这段 24 秒的视频展示了从抓取到插拔的五个动作。先看左上角的手部动作，再对照下方的腕部肌电波形和右侧的指尖受力变化。
+观察手部动作时，可以对照左下方的腕部肌电波形和右侧的指尖受力变化。
 
-https://github.com/user-attachments/assets/68df306d-b472-4968-b8f0-5586251f26e1
+| 抓取与搬运 | 旋拧与按压 | 转动与倾倒 |
+| :---: | :---: | :---: |
+| <picture><img src="docs/assets/emgforce-grasp.gif" width="280" alt="抓起并移动水瓶时的腕部肌电和指尖受力"></picture> | <picture><img src="docs/assets/emgforce-twist.gif" width="280" alt="旋拧瓶盖时的腕部肌电和指尖受力"></picture> | <picture><img src="docs/assets/emgforce-pour.gif" width="280" alt="倾斜杯子时的腕部肌电和指尖受力"></picture> |
 
 > 指尖力来自[雪梦未来官网原片](https://snoworigin.tech/zh)。SDK 提供手环采集的肌电与运动数据，不推算指尖力。
 

@@ -12,9 +12,11 @@ Record EMG and motion from one or both wrists. Add Ego to match wrist signals to
 
 ## EmgForce–4D · Multimodal force sensing
 
-Follow five tasks in 24 seconds. Compare the hand movements and wrist EMG on the left with the fingertip forces on the right.
+Watch how wrist EMG (lower left) and fingertip forces (right) change as the hand grips, twists and tilts each object.
 
-https://github.com/user-attachments/assets/d288c141-b7b4-4be7-90e6-34096e42c120
+| Grasp & move | Twist & press | Turn & pour |
+| :---: | :---: | :---: |
+| <picture><img src="docs/assets/emgforce-grasp.gif" width="280" alt="Moving a bottle with the corresponding wrist EMG and fingertip forces"></picture> | <picture><img src="docs/assets/emgforce-twist.gif" width="280" alt="Twisting a lid with the corresponding wrist EMG and fingertip forces"></picture> | <picture><img src="docs/assets/emgforce-pour.gif" width="280" alt="Tilting a cup with the corresponding wrist EMG and fingertip forces"></picture> |
 
 > The fingertip forces come from the [Snow Origin film](https://snoworigin.tech/zh). The SDK provides EMG and motion data from the band. It does not estimate fingertip forces.
 
