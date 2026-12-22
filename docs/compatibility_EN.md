@@ -19,7 +19,7 @@ SDK **0.4.17** follows the communication protocol of XJ002 **V1.68** firmware **
 | Two USB ports | Left/right IDs, clock exchange and separate files | Simulated timing. Drift and accuracy need measurement. |
 | Windows and Ubuntu SDK | Python 3.10 and 3.12 | Offline CI. Hardware and permissions require verification. |
 | XJ002 V1.68 direct USB | EMG R6F2 / v2, IMU v6–v11 | Decoders implemented. Hardware pending. |
-| Viewer, standalone Windows x64 EXE | USB wired, BLE, Wi-Fi UDP and two receiver modes | Offline interface checks |
+| Viewer, Windows, Python 3.12, PySide6 6.8.3 | USB wired, BLE, Wi-Fi UDP and two receiver modes | Offline interface checks |
 | [Dual Viewer](sop/dual-recording_EN.md) | Two USB or two ordinary Wi-Fi UDP links, left/right or A/B recording | Simulated bands and two-IP loopback tested. Hardware pending. |
 | [Viewer OTA](sop/firmware_EN.md) | Direct BLE or ordinary Wi-Fi on compatible bands, boot self-test and optional U8 checks | Simulated BLE, TCP loopback and UI tests. Hardware validation of this edition pending |
 | [Firmware](sop/firmware_EN.md), esptool 4.13.0 | V1.68 format 2 `.sofw` for band and dongle | Imported 0.3.7 USB package offline. Simulated writes and readback. |

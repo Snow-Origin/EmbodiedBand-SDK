@@ -8,7 +8,7 @@
 
 ## Download and install
 
-To view or record signals on Windows x64, extract either edition and double-click [EMGIMUViewer.exe](../tools/viewer/EMGIMUViewer.exe). The Viewer includes its runtime. [Third-party notices](Viewer-Third-Party-Notices.txt)
+Both editions include the [Viewer Python source](../tools/viewer/EMGIMUViewer.py). On Windows, use Python 3.12 and follow the [Viewer guide](../tools/viewer/README.md) to install dependencies and run the self-test. You can then double-click [EMGIMUViewer.cmd](../tools/viewer/EMGIMUViewer.cmd).
 
 Choose the instructions that match your ZIP. Extract the whole archive before running commands from its root.
 
@@ -35,7 +35,7 @@ The root `manifest.json` identifies the build and validation scope. `SHA256SUMS.
 
 Snow Origin provides its SDK source code, examples and accompanying developer documentation under the [MIT License](../LICENSE). This covers Python, C/C++, ROS 2 and the Ego extension. Commercial and closed-source integration are permitted. Preserve the copyright and permission notices in all copies or substantial portions. Both ZIPs include `LICENSE` at the root. The Python wheel, C SDK and ROS 2 package also include copies.
 
-This grant excludes the Viewer executable, firmware, trademarks, brand imagery and videos. Third-party components, including camera runtimes, retain their own licenses. See the [Viewer third-party notices](Viewer-Third-Party-Notices.txt). Contact [Snow Origin](https://snoworigin.tech/zh) for other permissions.
+This grant excludes the Viewer source code and launcher, firmware, trademarks, brand imagery and videos. Third-party components, including camera runtimes, retain their own licenses. See the [Viewer third-party notices](Viewer-Third-Party-Notices.txt). Contact [Snow Origin](https://snoworigin.tech/zh) for other permissions.
 
 ## Versioning and packaging
 

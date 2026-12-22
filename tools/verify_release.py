@@ -24,7 +24,7 @@ def manifest_for(matrix, commit, edition):
     manifest["licensing"] = {
         "sdk": "MIT", "license_file": "LICENSE",
         "scope": "Snow Origin SDK source code, examples and accompanying developer documentation",
-        "excluded": ["Viewer executable", "firmware", "trademarks", "brand imagery", "videos", "third-party components"],
+        "excluded": ["Viewer", "firmware", "trademarks", "brand imagery", "videos", "third-party components"],
         "viewer_notices": "docs/Viewer-Third-Party-Notices.txt",
     }
     if edition == "ego":
@@ -56,7 +56,7 @@ def verify(path, tag, commit):
         for name in names:
             require(name.startswith(root + "/") and ".." not in PurePosixPath(name).parts
                     and "\\" not in name and not name.lower().endswith(
-                        (".zip", ".h264", ".dll", ".lib", ".so", ".dylib")), "Unexpected ZIP entry")
+                        (".zip", ".h264", ".exe", ".dll", ".lib", ".so", ".dylib")), "Unexpected ZIP entry")
         def read(rel):
             return bundle.read(root + "/" + rel)
         paths = [n[len(root)+1:] for n in names if not n.endswith("/")]
@@ -132,17 +132,15 @@ def verify(path, tag, commit):
                             "Expected SDK logo, title, download and product image: " + name)
         bundle.getinfo(f"{root}/docs/assets/snow-origin-on-black.svg")
         bundle.getinfo(f"{root}/docs/assets/wearing.png")
-        viewer = "tools/viewer/EMGIMUViewer.exe"
-        require(matrix["viewer_executable"] == viewer and matrix["viewer_platform"] == "windows-x64",
-                "Expected standalone Windows x64 Viewer")
+        viewer = "tools/viewer/EMGIMUViewer.py"
+        launcher = "tools/viewer/EMGIMUViewer.cmd"
+        require(matrix["viewer_python"] == "3.12", "Unexpected Viewer Python version")
         require({n for n in paths if n.startswith("tools/viewer/")} ==
-                {viewer, "tools/viewer/README.md", "tools/viewer/README_ZH.md"},
-                "Only the Viewer EXE and its two guides may be shipped")
-        exe = read(viewer)
-        offset = int.from_bytes(exe[60:64], "little")
-        require(exe.startswith(b"MZ") and exe[offset:offset+6] == b"PE\0\0\x64\x86"
-                and sha256(exe).hexdigest() == matrix["viewer_sha256"],
-                "Viewer binary or checksum mismatch")
+                {viewer, launcher, "tools/viewer/README.md", "tools/viewer/README_ZH.md"},
+                "Expected the public Viewer source, Windows launcher and both guides")
+        require(b'py -3.12 "EMGIMUViewer.py"' in read(launcher) and b"--selftest" in read(viewer),
+                "Missing Viewer launcher or self-test")
+        compile(read(viewer), viewer, "exec")
         for file in ("sdk/c/examples/replay.c", "sdk/c/examples/capture.c",
                      "sdk/c/src/v168.c", "sdk/c/tests/vectors.h", "samples/session-01.hex",
                      "samples/protocol.json", "samples/check_protocol.py", "docs/Viewer-Third-Party-Notices.txt"):

@@ -8,7 +8,7 @@ Routine capture requires no update. Obtain an XJ002 V1.68 format 2 `.sofw` file 
 
 ## Band OTA update
 
-Use Windows x64 and follow the [Viewer guide](../../tools/viewer/README.md). Check that the band supports OTA and post-boot verification on the selected link. Save data before restarting to avoid losing buffered samples.
+Use Windows and Python 3.12 and follow the [Viewer setup](../../tools/viewer/README.md). Check that the band supports OTA and post-boot verification on the selected link. Save data before restarting to avoid losing buffered samples.
 
 1. Stop recording and disconnect both capture modes. Under **Firmware**, select or drop a trusted `.sofw` file. Use the OTA section below the two USB cards. OTA transfers the band app only (up to 2 MiB), leaving partitions and the bootloader unchanged. Use USB for dongles.
 2. Choose **Direct BLE** or **Wi-Fi** and click **Scan bands**. BLE needs an MTU of at least 247. Use the same trusted LAN for Wi-Fi. Resolve address conflicts before scanning again. Neither receiver mode supports OTA.
@@ -20,7 +20,7 @@ Use Windows x64 and follow the [Viewer guide](../../tools/viewer/README.md). Che
 
 ![Disconnect the session, load the package and choose the correct target](../assets/en/flash-target.svg)
 
-1. Extract the SDK, double-click [EMGIMUViewer.exe](../../tools/viewer/EMGIMUViewer.exe) under `tools/viewer/` and select **English** in the top bar.
+1. Install or update dependencies with `py -3.12 tools/viewer/EMGIMUViewer.py --install-deps`. Open `tools/viewer/EMGIMUViewer.cmd` and select **English** in the top bar.
 2. Stop recording and click **Disconnect** in **Single** or **Disconnect both** in **Dual**. Close other serial applications. Keep the device connected directly over USB. Prefer one target at a time.
 3. Click **Firmware**. Use **Select package** or drop the `.sofw` file onto the page. Check the target versions for the band and dongle.
 

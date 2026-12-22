@@ -8,7 +8,7 @@
 
 ## 下载和安装
 
-只用 Viewer 查看波形或录制 CSV 时，在 Windows x64 上解压任一完整包，双击 [EMGIMUViewer.exe](../tools/viewer/EMGIMUViewer.exe) 即可。程序已包含运行环境。[第三方组件说明](Viewer-Third-Party-Notices.txt)
+两个完整包均包含 [Viewer Python 源码](../tools/viewer/EMGIMUViewer.py)。在 Windows 上使用 Python 3.12，先按 [Viewer 指南](../tools/viewer/README_ZH.md)安装依赖并自检，之后可双击 [EMGIMUViewer.cmd](../tools/viewer/EMGIMUViewer.cmd) 启动。
 
 先确认下载的是哪一种 ZIP。完整解压后，在包含 `sdk` 和 `examples` 的目录执行命令。
 
@@ -35,7 +35,7 @@ python examples/python/01_replay.py
 
 Snow Origin 的 SDK 源码、示例和配套开发文档采用 [MIT 许可证](../LICENSE)，涵盖 Python、C / C++、ROS 2 和 Ego 扩展。可用于商业或闭源产品。复制或分发全部或实质性部分时，请一并保留版权和许可声明。两个完整包的根目录均含 `LICENSE`，Python wheel、C SDK 和 ROS 2 包也各自附带一份。
 
-Viewer 可执行文件、固件、商标、品牌图像和视频不在上述授权范围内。第三方组件（包括相机运行库）按各自许可证使用。[Viewer 第三方组件声明](Viewer-Third-Party-Notices.txt)。其他授权事项请联系[雪梦未来](https://snoworigin.tech/zh)。
+Viewer 源码和启动脚本、固件、商标、品牌图像和视频不在上述授权范围内。第三方组件（包括相机运行库）按各自许可证使用。[Viewer 第三方组件声明](Viewer-Third-Party-Notices.txt)。其他授权事项请联系[雪梦未来](https://snoworigin.tech/zh)。
 
 ## 版本与打包
 

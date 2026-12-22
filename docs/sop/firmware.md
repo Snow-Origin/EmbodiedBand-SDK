@@ -8,7 +8,7 @@
 
 ## 腕带 OTA 无线升级
 
-在 Windows x64 上按[启动说明](../../tools/viewer/README_ZH.md)运行 Viewer。确认腕带支持所选链路的 OTA 和重启核验。请先保存数据，重启可能清空尚未上传的缓存。
+使用 Windows 和 Python 3.12，先按[安装说明](../../tools/viewer/README_ZH.md)运行 Viewer。确认腕带支持所选链路的 OTA 和重启核验。请先保存数据，重启可能清空尚未上传的缓存。
 
 1. 停止录制，断开单手和双手采集。在「固件烧录」顶部选择或拖入可信的 `.sofw`。USB 两张卡片下方为无线升级区。无线升级只发送腕带应用，最大 2 MiB，不迁移分区或更新引导程序。Dongle 走下方 USB 流程。
 2. 选择「BLE 直连」或「Wi-Fi」，点击「扫描腕带」。BLE 要求 MTU 至少 247。普通 Wi-Fi 需在同一可信局域网。遇到地址冲突时先排查并重新扫描。两种网关均不支持此入口。
@@ -20,7 +20,7 @@
 
 ![断开采集并保持插线，选择固件包后在腕带或 Dongle 栏核对端口和版本，只操作要更新的一栏](../assets/flash-target.svg)
 
-1. 解压 SDK，在 `tools/viewer/` 下双击 [EMGIMUViewer.exe](../../tools/viewer/EMGIMUViewer.exe)。
+1. 首次使用或从旧版升级时，在仓库根目录运行 `py -3.12 tools/viewer/EMGIMUViewer.py --install-deps`。安装后双击 `tools/viewer/EMGIMUViewer.cmd`。
 2. 停止录制，在「单手模式」点击「断开」，双手模式下点击「全部断开」，关闭其他占用串口的程序。用数据线将要更新的设备直接接到电脑。建议一次只接一台。
 3. 点击顶部「固件烧录」。点击「选择固件包」或将 `.sofw` 文件拖入页面。查看腕带和 Dongle 各自的目标版本。
 

@@ -4,8 +4,8 @@
 
 ## 0.4.17 · Viewer 采集与普通 Wi-Fi 协议
 
-- 自有 SDK 源码和示例采用 [MIT 许可证](LICENSE)，覆盖 Python、C / C++、ROS 2 与 Ego 扩展。Viewer 可执行文件另行授权。
-- Windows x64 的 Viewer 改为独立程序 `tools/viewer/EMGIMUViewer.exe`，解压后双击即可使用，无需安装 Python。
+- 自有 SDK 源码和示例采用 [MIT 许可证](LICENSE)，覆盖 Python、C / C++、ROS 2 与 Ego 扩展。Viewer 单独授权。
+- 两个 SDK 包均提供 [Viewer Python 源码](tools/viewer/EMGIMUViewer.py)和 Windows 启动脚本。首次使用请按[运行说明](tools/viewer/README_ZH.md)安装依赖。
 - Viewer 更新单手和双手界面，增加肌电对齐视图、时间窗 RMS 和冻结显示。实时录制新增逐点 ADS 状态、每只手环的质量报告和双手有效重叠区间。
 - BLE 直连分别处理发现和连接超时，单独统计启动阶段的样本，并在主动断开时核对尾帧。普通 Wi-Fi 改进了停录补传和间歇上传的续传检查。
 

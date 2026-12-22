@@ -49,14 +49,20 @@ https://github.com/user-attachments/assets/68df306d-b472-4968-b8f0-5586251f26e1
 
 ![Viewer 单手模式。左侧选择连接方式，右侧显示肌电矩阵，右上角可冻结画面或开始录制](docs/assets/viewer-single.png)
 
-在 Windows x64 电脑上解压 SDK，双击 [`tools/viewer/EMGIMUViewer.exe`](tools/viewer/EMGIMUViewer.exe)。Viewer 自带运行环境，无需安装 Python。准备一根支持数据传输的 USB-C 线。
+准备一根 USB-C 数据线和一台装有 Python 3.12 的 Windows 电脑。完整解压后，在包含 `tools` 的目录打开 PowerShell。首次安装依赖需要联网。
+
+```powershell
+py -3.12 tools/viewer/EMGIMUViewer.py --install-deps
+py -3.12 tools/viewer/EMGIMUViewer.py --selftest
+py -3.12 tools/viewer/EMGIMUViewer.py
+```
 
 1. **连接手环。** 接上数据线并开机。在「单手模式」选择「USB 有线」，点击「扫描」，选中手环后点击「连接」。
 2. **检查信号。** 轻握再放松，观察肌电波形和当前时间窗的 RMS（均方根值）。切换到「IMU · 九轴」，缓慢转腕，确认运动数据随之变化。
 3. **录制 10 秒。** 点击「开始录制」，约 10 秒后点击「停止录制」。需要仔细看波形时可用「冻结画面」，采集和写盘仍会继续。
 4. **核对文件。** 等待写入完成，从「设置」打开录制目录。按同一前缀找到肌电和 IMU 文件，再查看 [`*.quality.json` 质量报告](docs/data-files.md#v168-viewer-实时录制)。两只手环同时录制时，另查 `pair.quality.json` 中的有效重叠区间。
 
-切换到其他采集程序前，先在 Viewer 中断开连接。
+下次可直接双击 [EMGIMUViewer.cmd](tools/viewer/EMGIMUViewer.cmd)。切换到其他采集程序前，先在 Viewer 中断开连接。
 
 [图解首次录制](docs/quick-start.md) · [双手模式](docs/sop/dual-recording.md#viewer-双手录制) · [找不到串口或连接超时](docs/sop/troubleshooting.md)
 
@@ -143,6 +149,6 @@ python examples/python/03_record.py --port COM5 --seconds 10
 
 Snow Origin 的 SDK 源码和示例采用 [MIT 许可证](LICENSE)，包括 Python、C / C++、ROS 2 和 Ego 扩展。可商用、修改、再分发，也可集成到闭源产品中。复制或分发全部或实质性部分时，请保留版权声明和许可声明。
 
-Viewer 可执行文件、固件、商标、品牌图像和视频不在上述 MIT 授权范围内。第三方组件遵循各自的许可证。详见[授权范围](docs/release.md#固件支持与使用范围)和[第三方声明](docs/Viewer-Third-Party-Notices.txt)。其他授权与合作请联系[雪梦未来](https://snoworigin.tech/zh)。
+Viewer 源码和启动脚本、固件、商标、品牌图像和视频不在上述 MIT 授权范围内。第三方组件遵循各自的许可证。详见[授权范围](docs/release.md#固件支持与使用范围)和[第三方声明](docs/Viewer-Third-Party-Notices.txt)。其他授权与合作请联系[雪梦未来](https://snoworigin.tech/zh)。
 
 [兼容范围](docs/compatibility.md) · [更新记录](CHANGELOG.md) · [↑ 返回顶部](#snow-origin-embodiedband-sdk)

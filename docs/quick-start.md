@@ -4,13 +4,21 @@
 
 [首页](../README_ZH.md) · [全部文档](README_ZH.md) · [按键灯显速查](sop/buttons-leds.md) · [遇到问题](sop/troubleshooting.md)
 
-准备 XJ002 V1.68、支持数据传输的 Type-C 线和Windows x64 电脑。默认流程不需要接收器、蓝牙配对或 Wi-Fi 配网。
+准备 XJ002 V1.68、支持数据传输的 Type-C 线和装有 Python 3.12 的 Windows 电脑。默认流程不需要接收器、蓝牙配对或 Wi-Fi 配网。
 
 以下步骤使用「单手模式」。同时连接两只腕带时，请参阅[双手录制指南](sop/dual-recording.md)。
 
-## 1. 打开 Viewer
+## 1. 安装并试运行
 
-[下载 SDK 完整包](https://github.com/Snow-Origin/EmbodiedBand-SDK/releases)并解压。在 `tools/viewer/` 下双击 [EMGIMUViewer.exe](../tools/viewer/EMGIMUViewer.exe)。首次启动默认为中文，顶栏可切换 **中文** 或 **English**。无需另装 Python。可在接入前运行[可选自检](../tools/viewer/README_ZH.md#运行)。
+[下载 SDK 完整包](https://github.com/Snow-Origin/EmbodiedBand-SDK/releases) 并解压，在能看到 `sdk`、`examples` 和 `tools` 的目录打开 PowerShell。以下命令使用单独的环境，无需修改系统脚本执行策略。
+
+```powershell
+py -3.12 tools/viewer/EMGIMUViewer.py --install-deps
+py -3.12 tools/viewer/EMGIMUViewer.py --selftest
+py -3.12 tools/viewer/EMGIMUViewer.py
+```
+
+前两条用于首次安装和界面自检。安装依赖需要联网，无需提前安装 SDK。以后可直接双击 [EMGIMUViewer.cmd](../tools/viewer/EMGIMUViewer.cmd)。在顶栏选择 **中文** 或 **English** 即时切换，下次启动会记住选择。
 
 如需更新腕带或 Dongle，请先阅读[USB 固件烧录指南](sop/firmware.md)。日常采集无需烧录。
 

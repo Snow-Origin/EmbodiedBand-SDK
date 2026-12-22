@@ -1,5 +1,14 @@
-EmbodiedBand Viewer 0.4.17 for Windows x64
-Third-party runtime components and notices
+EmbodiedBand Viewer 0.4.17 for Windows
+Third-party notices for the reference environment
+
+The SDK includes the Viewer Python script and its Windows launcher.
+Python and third-party packages are installed separately. The versions below
+describe a reference environment. Check the installed packages for the exact
+versions and applicable notices. PyInstaller is not required to run the script.
+
+SDK 提供 Viewer Python 脚本和 Windows 启动脚本。Python 和第三方依赖需单独安装。
+下列版本来自参考环境，实际版本和许可声明请查看本机安装的组件。运行脚本无需 PyInstaller。
+
 Python 3.12.10  https://www.python.org/
 Qt 6.8.3  https://download.qt.io/archive/qt/6.8/6.8.3/
 Qt for Python 6.8.3  https://code.qt.io/cgit/pyside/pyside-setup.git/tag/?h=v6.8.3

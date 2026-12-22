@@ -19,7 +19,7 @@ SDK **0.4.17** 对照 XJ002 **V1.68** 腕带固件 **0.3.10** 的通信协议开
 | SDK · 两个原生 USB 串口 | 左右手 ID、双路时钟交换与分目录录制 | 模拟时序已测，同步精度与长期漂移待实测 |
 | SDK · Windows 和 Ubuntu | Python 3.10、3.12 持续集成 | 仅离线，串口权限和硬件兼容需另验 |
 | XJ002 V1.68 · 腕带 USB 直连 · 无接收器 | EMG R6F2 / v2，IMU v6–v11 | 已实现接收，实机待验 |
-| V1.68 Viewer · Windows x64 独立 EXE | 默认 USB 有线，另有 BLE、Wi-Fi UDP 和两种接收器入口 | 已离线检查 QML 加载和选项切换，实机待验 |
+| V1.68 Viewer · Windows · Python 3.12 · PySide6 6.8.3 | 默认 USB 有线，另有 BLE、Wi-Fi UDP 和两种接收器入口 | 已离线检查 QML 加载和选项切换，实机待验 |
 | [Viewer 双手模式](sop/dual-recording.md) | 双 USB 直连或双普通 Wi-Fi UDP，按左右手或 A/B 录制 | 模拟设备与双 IP 回环已测，双腕带实机待验 |
 | [Viewer 无线升级](sop/firmware.md) | 兼容腕带的 BLE 直连和普通 Wi-Fi，支持启动自检与可选 U8 核验 | 模拟 BLE、TCP 回环和界面测试通过。对外版实机升级待验 |
 | [Viewer 烧录](sop/firmware.md) · esptool 4.13.0 | V1.68 格式 2 的 `.sofw`，腕带与 Dongle 分别通过 USB 写入 | 已离线导入 0.3.7 USB 包，模拟写入与回读，实机待验 |

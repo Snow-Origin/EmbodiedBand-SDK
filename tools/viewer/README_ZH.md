@@ -8,20 +8,23 @@ XJ002 V1.68 的 Qt Quick 上位机提供「单手模式」「双手模式」和�
 
 普通 Wi-Fi 实时 200 Hz 下，停止录制后可在「设置 IMU 档位」切换每包 20 点或 5 点，仅当前连接有效。时间同步栏区分 PTP 和 PTP 守时。Wi-Fi IMU CSV 增加逐点同步列。Viewer 对 EMG 进行分段补传，IMU 自动补传见 Python SDK。
 
-> SDK 源码的 MIT 许可证不涵盖 Viewer 可执行文件。请查阅[第三方组件声明](../../docs/Viewer-Third-Party-Notices.txt)。有关 Viewer 的使用及再分发授权，请联系[雪梦未来](https://snoworigin.tech/zh)。
+> SDK 源码的 MIT 许可证不涵盖 Viewer 源码和启动脚本。请查阅[第三方组件声明](../../docs/Viewer-Third-Party-Notices.txt)。有关 Viewer 的使用及再分发授权，请联系[雪梦未来](https://snoworigin.tech/zh)。
 
 ## 运行
 
-在 Windows x64 上解压 SDK，双击 [EMGIMUViewer.exe](EMGIMUViewer.exe)。程序自带运行环境，无需安装 Python。首次启动默认为中文。在顶栏切换 **中文** 或 **English**，下次启动沿用所选语言。`--lang en` 或 `--lang zh` 只覆盖本次启动的语言。
+首次启动显示中文。在顶栏「设置」旁选择 **中文** 或 **English**，界面立即切换，下次启动会沿用当前 Windows 用户的选择。命令行参数 `--lang en` 或 `--lang zh` 仅覆盖本次启动的语言。原始日志、设备回报、部分诊断和系统对话框可能保留原文或使用系统语言。
 
-如需在接入手环前自检，在 SDK 根目录打开 PowerShell，运行以下命令。退出码为 `0` 表示通过。自检会加载界面、通信组件和固件页，不访问设备。
+在装有 Python 3.12 的 Windows 电脑上打开仓库根目录，执行以下命令。
 
 ```powershell
-$p = Start-Process -FilePath .\tools\viewer\EMGIMUViewer.exe -ArgumentList '--selftest' -PassThru -Wait
-$p.ExitCode
+py -3.12 tools/viewer/EMGIMUViewer.py --install-deps
+py -3.12 tools/viewer/EMGIMUViewer.py --selftest
+py -3.12 tools/viewer/EMGIMUViewer.py
 ```
 
-日志、设备回报、部分诊断和系统对话框可能保留原文或使用系统语言。
+- 首次安装需要联网，程序会在脚本旁创建 `.emgimuviewer-venv`，安装 PySide6、NumPy、Bleak、pySerial 和 esptool 4.13.0。旧版用户请重新执行第一条命令补齐烧录依赖。
+- 自检加载 QML、连接方式、配网、USB 模式工具和固件烧录页，不连接或写入设备。
+- 后续可直接双击 [EMGIMUViewer.cmd](EMGIMUViewer.cmd)。单独复制 [EMGIMUViewer.py](EMGIMUViewer.py) 到其他目录使用时，请重新安装依赖。Viewer 无需安装本仓库 Python SDK。
 
 ## 采集和分析
 
