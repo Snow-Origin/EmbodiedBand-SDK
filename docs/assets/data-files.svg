@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 216" width="900" height="216" role="img" aria-labelledby="title desc" font-family="Segoe UI, Microsoft YaHei, PingFang SC, Noto Sans CJK SC, sans-serif">
+  <title id="title">两种录制方式的输出文件</title>
+  <desc id="desc">Viewer 以同一个文件名前缀关联肌电、IMU 和设备信息。SDK 在同一目录中按收到的信号保存 emg.csv 和 imu.csv。</desc>
+  <rect x="1" y="1" width="898" height="214" rx="15" fill="#f5f8fc" stroke="#cbd9e7"/>
+  <rect x="24" y="25" width="144" height="36" rx="7" fill="#e5efff" stroke="none"/>
+  <text x="96" y="50" text-anchor="middle" font-size="18" font-weight="700" fill="#1e57c6">Viewer</text>
+  <rect x="24" y="124" width="144" height="36" rx="7" fill="#efeafe" stroke="none"/>
+  <text x="96" y="149" text-anchor="middle" font-size="18" font-weight="700" fill="#6844bc">Python SDK</text>
+  <path d="M183 43L216 43" stroke="#415874" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+  <path d="M209 38L216 43L209 48" stroke="#415874" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+  <rect x="229" y="25" width="188" height="36" rx="6" fill="#ffffff" stroke="#cbd9e7"/>
+  <text x="323" y="49" text-anchor="middle" font-size="18" font-weight="600" fill="#00796b" font-family="Consolas, Menlo, monospace">emg_*.csv</text>
+  <text x="323" y="93" text-anchor="middle" font-size="17" font-weight="500" fill="#415874">肌电 · 通常为 µV</text>
+  <rect x="434" y="25" width="188" height="36" rx="6" fill="#ffffff" stroke="#cbd9e7"/>
+  <text x="528" y="49" text-anchor="middle" font-size="18" font-weight="600" fill="#6844bc" font-family="Consolas, Menlo, monospace">emg_*.imu.csv</text>
+  <text x="528" y="93" text-anchor="middle" font-size="17" font-weight="500" fill="#415874">九轴码值</text>
+  <rect x="639" y="25" width="218" height="36" rx="6" fill="#ffffff" stroke="#cbd9e7"/>
+  <text x="748" y="49" text-anchor="middle" font-size="18" font-weight="600" fill="#162940" font-family="Consolas, Menlo, monospace">emg_*.device.json</text>
+  <text x="748" y="93" text-anchor="middle" font-size="17" font-weight="500" fill="#415874">设备信息 · 分享前脱敏</text>
+  <path d="M183 142L216 142" stroke="#415874" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+  <path d="M209 137L216 142L209 147" stroke="#415874" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+  <rect x="229" y="124" width="188" height="36" rx="6" fill="#ffffff" stroke="#cbd9e7"/>
+  <text x="323" y="148" text-anchor="middle" font-size="18" font-weight="600" fill="#00796b" font-family="Consolas, Menlo, monospace">emg.csv</text>
+  <text x="323" y="192" text-anchor="middle" font-size="17" font-weight="500" fill="#415874">肌电码值</text>
+  <rect x="434" y="124" width="188" height="36" rx="6" fill="#ffffff" stroke="#cbd9e7"/>
+  <text x="528" y="148" text-anchor="middle" font-size="18" font-weight="600" fill="#6844bc" font-family="Consolas, Menlo, monospace">imu.csv</text>
+  <text x="528" y="192" text-anchor="middle" font-size="17" font-weight="500" fill="#415874">九轴码值</text>
+  <path d="M24 106L876 106" stroke="#cbd9e7" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+</svg>

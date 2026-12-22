@@ -1,0 +1,36 @@
+# EmbodiedBand guides
+
+[Home](../README.md) · **English** · [简体中文](README_ZH.md)　｜　[SDK index](../sdk/README.md) · [Compatibility](compatibility_EN.md) · [Troubleshooting](sop/troubleshooting_EN.md)
+
+Start by [recording 10 seconds in the Viewer](quick-start_EN.md).
+
+## Connect and record
+
+| Goal | Guide |
+| --- | --- |
+| Check fit and orientation | [Fit and signal checks](sop/wearing_EN.md) · [Buttons and LEDs](sop/buttons-leds_EN.md) · [Charging and shutdown](sop/charging_EN.md) |
+| Choose wired, Bluetooth, Wi-Fi or a receiver | [Five connections](sop/connection_EN.md) · [Compatibility](compatibility_EN.md) |
+| Inspect and compare EMG channels | [Viewer guide](../tools/viewer/README.md) · [Aligned view, RMS and Freeze](../tools/viewer/README.md#compare-emg-channels) |
+| Save data and check gaps | [Recording and export](sop/recording_EN.md) · [Viewer quality reports](data-files_EN.md#viewer-live-recordings) |
+| Record two bands | [Viewer dual mode](sop/dual-recording_EN.md#dual-recording-in-the-viewer) · [Python](sop/dual-recording_EN.md#python-sdk-recording) · [ROS 2 dual launch](../ros2/README.md#two-bands-on-one-computer) |
+
+Use two direct USB connections or two standard Wi-Fi UDP connections. Both bands must use the same transport. [Check timing and completeness](sop/dual-recording_EN.md#check-timing-and-completeness)
+
+## Development and examples
+
+| Integration | Start here | Next steps |
+| --- | --- | --- |
+| Python | [Installation](../sdk/python/README.md#installation-and-self-check) · [API reference](../sdk/python/README.md#api-reference) | [USB](../examples/python/README.md#one-band) · [Wireless](../examples/python/README.md#wireless-examples) · [Two bands](../examples/python/README.md#two-bands) |
+| C / C++ | [Build with CMake](../sdk/c/README.md) | [C header](../sdk/c/include/wrist_sdk.h) · [Desktop capture example](../sdk/c/examples/capture.c) |
+| ROS 2 Jazzy | [Build and record](../ros2/README.md) | [Wireless startup](../ros2/README.md#wireless-startup) · [EMG message](../ros2/embodiedband_ros/msg/EmgBlock.msg) |
+
+## Data and protocols
+
+- **Read CSV files.** Standard Viewer recordings store EMG in µV. The Python SDK stores integer counts. [Fields and quality reports](data-files_EN.md) · [Electrodes and nominal conversions](protocol/electrodes.md)
+- **Align streams.** Match EMG and IMU by sample time because their sampling intervals differ. [Timing example](protocol/data-model.md) · [Samples and expected output](../samples/README.md)
+- **Build a receiver.** [Protocol index](protocol/README.md) · [USB](protocol/usb.md) · [BLE](protocol/ble.md) · [Wi-Fi](protocol/wifi.md) · [Receivers](protocol/gateway.md) · [Payloads and controls](protocol/controls.md)
+
+## Maintenance and support
+
+- [Downloads and verification](release_EN.md) · [Changelog](../CHANGELOG_EN.md) · [Firmware updates](sop/firmware_EN.md). Routine capture requires no update. Obtain firmware separately.
+- If [troubleshooting](sop/troubleshooting_EN.md) does not solve the issue, [report it](https://github.com/Snow-Origin/EmbodiedBand-SDK/issues/new). Remove device identifiers, network settings and personal recordings before sharing.

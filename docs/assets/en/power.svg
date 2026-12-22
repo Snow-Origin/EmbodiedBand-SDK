@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 200" width="900" height="200" role="img" aria-labelledby="title desc" font-family="Segoe UI, Microsoft YaHei, PingFang SC, Noto Sans CJK SC, sans-serif">
+  <title id="title">Power and charging</title>
+  <desc id="desc">On battery · USB unplugged · Press · Keep holding · ~1.5 s · Slow white · release to cancel · ~3 s · LED off · release · Off + USB · Slow green · charging · Steady green · full</desc>
+  <rect x="1" y="1" width="898" height="198" rx="15" fill="#f5f8fc" stroke="#cbd9e7"/>
+  <text x="26" y="44" text-anchor="start" font-size="18" font-weight="700" fill="#162940">On battery</text>
+  <text x="26" y="71" text-anchor="start" font-size="15" font-weight="500" fill="#415874">USB unplugged</text>
+  <path d="M225 58L833 58" stroke="#cbd9e7" stroke-width="6" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+  <path d="M225 58L528 58" stroke="#1e57c6" stroke-width="6" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+  <path d="M528 58L833 58" stroke="#6844bc" stroke-width="6" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+  <circle cx="225" cy="58" r="10" fill="#1e57c6" stroke="#162940" stroke-width="2"/>
+  <text x="225" y="35" text-anchor="middle" font-size="16" font-weight="700" fill="#162940">Press</text>
+  <text x="225" y="98" text-anchor="middle" font-size="15" font-weight="500" fill="#415874">Keep holding</text>
+  <circle cx="529" cy="58" r="10" fill="#ffffff" stroke="#162940" stroke-width="2"/>
+  <text x="529" y="35" text-anchor="middle" font-size="16" font-weight="700" fill="#162940">~1.5 s</text>
+  <text x="529" y="98" text-anchor="middle" font-size="15" font-weight="500" fill="#415874">Slow white · release to cancel</text>
+  <circle cx="833" cy="58" r="10" fill="#162940" stroke="#162940" stroke-width="2"/>
+  <text x="833" y="35" text-anchor="middle" font-size="16" font-weight="700" fill="#162940">~3 s</text>
+  <text x="833" y="98" text-anchor="middle" font-size="15" font-weight="500" fill="#415874">LED off · release</text>
+  <path d="M24 122L876 122" stroke="#cbd9e7" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+  <text x="26" y="166" text-anchor="start" font-size="18" font-weight="700" fill="#162940">Off + USB</text>
+  <circle cx="225" cy="159" r="10" fill="#08b485" stroke="#00796b" stroke-width="2"/>
+  <text x="249" y="166" text-anchor="start" font-size="16" font-weight="600" fill="#00796b">Slow green · charging</text>
+  <path d="M455 159L560 159" stroke="#415874" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+  <path d="M553 154L560 159L553 164" stroke="#415874" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+  <circle cx="606" cy="159" r="10" fill="#08b485" stroke="#00796b" stroke-width="2"/>
+  <text x="630" y="166" text-anchor="start" font-size="16" font-weight="600" fill="#00796b">Steady green · full</text>
+</svg>

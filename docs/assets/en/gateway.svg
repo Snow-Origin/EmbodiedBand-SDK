@@ -1,0 +1,36 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 236" width="900" height="236" role="img" aria-labelledby="title desc" font-family="Segoe UI, Microsoft YaHei, PingFang SC, Noto Sans CJK SC, sans-serif">
+  <title id="title">Receiver paths</title>
+  <desc id="desc">Band · BLE notify · BLE receiver · USB BLE gateway · PC · Band · ESP-NOW receiver · Wi-Fi private · PC</desc>
+  <rect x="1" y="1" width="898" height="234" rx="15" fill="#f5f8fc" stroke="#cbd9e7"/>
+  <rect x="26" y="46" width="112" height="36" rx="7" fill="#dcf5ef" stroke="none"/>
+  <text x="82" y="71" text-anchor="middle" font-size="16" font-weight="700" fill="#00796b">Band</text>
+  <path d="M151 64L334 64" stroke="#00796b" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+  <path d="M327 59L334 64L327 69" stroke="#00796b" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+  <text x="241" y="51" text-anchor="middle" font-size="15" font-weight="600" fill="#00796b">BLE notify</text>
+  <text x="241" y="90" text-anchor="middle" font-size="16" font-weight="500" fill="#415874">GATT</text>
+  <rect x="346" y="25" width="204" height="79" rx="9" fill="#dcf5ef" stroke="none"/>
+  <text x="448" y="56" text-anchor="middle" font-size="18" font-weight="700" fill="#00796b">BLE receiver</text>
+  <text x="448" y="84" text-anchor="middle" font-size="15" font-weight="500" fill="#415874">USB BLE gateway</text>
+  <path d="M565 64L735 64" stroke="#00796b" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+  <path d="M728 59L735 64L728 69" stroke="#00796b" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+  <text x="650" y="50" text-anchor="middle" font-size="17" font-weight="600" fill="#00796b">USB</text>
+  <rect x="749" y="46" width="125" height="36" rx="7" fill="#dcf5ef" stroke="none"/>
+  <text x="811.5" y="71" text-anchor="middle" font-size="16" font-weight="700" fill="#00796b">PC</text>
+  <rect x="26" y="153" width="112" height="36" rx="7" fill="#efeafe" stroke="none"/>
+  <text x="82" y="178" text-anchor="middle" font-size="16" font-weight="700" fill="#6844bc">Band</text>
+  <path d="M151 171L334 171" stroke="#6844bc" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+  <path d="M327 166L334 171L327 176" stroke="#6844bc" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+  <text x="241" y="158" text-anchor="middle" font-size="17" font-weight="600" fill="#6844bc">ESP-NOW</text>
+  <text x="241" y="197" text-anchor="middle" font-size="16" font-weight="500" fill="#415874">NBH1 / NBR1</text>
+  <rect x="346" y="132" width="204" height="79" rx="9" fill="#efeafe" stroke="none"/>
+  <text x="448" y="163" text-anchor="middle" font-size="18" font-weight="700" fill="#6844bc">ESP-NOW receiver</text>
+  <text x="448" y="191" text-anchor="middle" font-size="15" font-weight="500" fill="#415874">Wi-Fi private</text>
+  <path d="M565 171L735 171" stroke="#6844bc" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+  <path d="M728 166L735 171L728 176" stroke="#6844bc" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+  <text x="650" y="157" text-anchor="middle" font-size="17" font-weight="600" fill="#6844bc">USB · NBU1</text>
+  <path d="M735 184L565 184" stroke="#415874" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+  <path d="M572 179L565 184L572 189" stroke="#415874" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+  <text x="650" y="207" text-anchor="middle" font-size="16" font-weight="500" fill="#415874">NBC1</text>
+  <rect x="749" y="153" width="125" height="36" rx="7" fill="#efeafe" stroke="none"/>
+  <text x="811.5" y="178" text-anchor="middle" font-size="16" font-weight="700" fill="#6844bc">PC</text>
+</svg>

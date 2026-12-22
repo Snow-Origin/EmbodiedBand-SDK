@@ -1,0 +1,50 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 243" width="900" height="243" role="img" aria-labelledby="title desc" font-family="Segoe UI, Microsoft YaHei, PingFang SC, Noto Sans CJK SC, sans-serif">
+  <title id="title">依据设备时间关联两路数据</title>
+  <desc id="desc">样例中 EMG 有 16 个点，IMU 有 10 个点。102500 微秒对应第 6 个 EMG 点和第 3 个 IMU 点。</desc>
+  <rect x="1" y="1" width="898" height="241" rx="15" fill="#f5f8fc" stroke="#cbd9e7"/>
+  <text x="29" y="37" text-anchor="start" font-size="19" font-weight="700" fill="#162940">同一设备的采样时间</text>
+  <text x="871" y="37" text-anchor="end" font-size="17" font-weight="500" fill="#415874">合成样例  ·  单位 µs</text>
+  <path d="M147 65L147 185" stroke="#cbd9e7" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" fill="none" stroke-dasharray="4 4"/>
+  <text x="147" y="214" text-anchor="middle" font-size="16" font-weight="600" fill="#415874" font-family="Consolas, Menlo, monospace">100000</text>
+  <path d="M299.5 65L299.5 185" stroke="#cbd9e7" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" fill="none" stroke-dasharray="4 4"/>
+  <text x="299.5" y="214" text-anchor="middle" font-size="16" font-weight="600" fill="#415874" font-family="Consolas, Menlo, monospace">102500</text>
+  <path d="M452 65L452 185" stroke="#cbd9e7" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" fill="none" stroke-dasharray="4 4"/>
+  <text x="452" y="214" text-anchor="middle" font-size="16" font-weight="600" fill="#415874" font-family="Consolas, Menlo, monospace">105000</text>
+  <path d="M604.5 65L604.5 185" stroke="#cbd9e7" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" fill="none" stroke-dasharray="4 4"/>
+  <text x="604.5" y="214" text-anchor="middle" font-size="16" font-weight="600" fill="#415874" font-family="Consolas, Menlo, monospace">107500</text>
+  <path d="M757 65L757 185" stroke="#cbd9e7" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" fill="none" stroke-dasharray="4 4"/>
+  <text x="757" y="214" text-anchor="middle" font-size="16" font-weight="600" fill="#415874" font-family="Consolas, Menlo, monospace">110000</text>
+  <text x="30" y="100" text-anchor="start" font-size="20" font-weight="700" fill="#00796b">EMG</text>
+  <path d="M147 94L833 94" stroke="#cbd9e7" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+  <circle cx="147" cy="94" r="6" fill="#00796b" stroke="none" stroke-width="1"/>
+  <circle cx="177.5" cy="94" r="6" fill="#00796b" stroke="none" stroke-width="1"/>
+  <circle cx="208" cy="94" r="6" fill="#00796b" stroke="none" stroke-width="1"/>
+  <circle cx="238.5" cy="94" r="6" fill="#00796b" stroke="none" stroke-width="1"/>
+  <circle cx="269" cy="94" r="6" fill="#00796b" stroke="none" stroke-width="1"/>
+  <circle cx="299.5" cy="94" r="6" fill="#00796b" stroke="none" stroke-width="1"/>
+  <circle cx="330" cy="94" r="6" fill="#00796b" stroke="none" stroke-width="1"/>
+  <circle cx="360.5" cy="94" r="6" fill="#00796b" stroke="none" stroke-width="1"/>
+  <circle cx="391" cy="94" r="6" fill="#00796b" stroke="none" stroke-width="1"/>
+  <circle cx="421.5" cy="94" r="6" fill="#00796b" stroke="none" stroke-width="1"/>
+  <circle cx="452" cy="94" r="6" fill="#00796b" stroke="none" stroke-width="1"/>
+  <circle cx="482.5" cy="94" r="6" fill="#00796b" stroke="none" stroke-width="1"/>
+  <circle cx="513" cy="94" r="6" fill="#00796b" stroke="none" stroke-width="1"/>
+  <circle cx="543.5" cy="94" r="6" fill="#00796b" stroke="none" stroke-width="1"/>
+  <circle cx="574" cy="94" r="6" fill="#00796b" stroke="none" stroke-width="1"/>
+  <circle cx="604.5" cy="94" r="6" fill="#00796b" stroke="none" stroke-width="1"/>
+  <text x="30" y="164" text-anchor="start" font-size="20" font-weight="700" fill="#6844bc">IMU</text>
+  <path d="M147 158L833 158" stroke="#cbd9e7" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+  <rect x="141" y="152" width="12" height="12" rx="1" fill="#6844bc" stroke="none"/>
+  <rect x="217.25" y="152" width="12" height="12" rx="1" fill="#6844bc" stroke="none"/>
+  <rect x="293.5" y="152" width="12" height="12" rx="1" fill="#6844bc" stroke="none"/>
+  <rect x="369.75" y="152" width="12" height="12" rx="1" fill="#6844bc" stroke="none"/>
+  <rect x="446" y="152" width="12" height="12" rx="1" fill="#6844bc" stroke="none"/>
+  <rect x="522.25" y="152" width="12" height="12" rx="1" fill="#6844bc" stroke="none"/>
+  <rect x="598.5" y="152" width="12" height="12" rx="1" fill="#6844bc" stroke="none"/>
+  <rect x="674.75" y="152" width="12" height="12" rx="1" fill="#6844bc" stroke="none"/>
+  <rect x="751" y="152" width="12" height="12" rx="1" fill="#6844bc" stroke="none"/>
+  <rect x="827.25" y="152" width="12" height="12" rx="1" fill="#6844bc" stroke="none"/>
+  <path d="M299.5 94L299.5 158" stroke="#1e57c6" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" fill="none" stroke-dasharray="3 4"/>
+  <circle cx="299.5" cy="94" r="11" fill="none" stroke="#1e57c6" stroke-width="2"/>
+  <circle cx="299.5" cy="158" r="11" fill="none" stroke="#1e57c6" stroke-width="2"/>
+</svg>

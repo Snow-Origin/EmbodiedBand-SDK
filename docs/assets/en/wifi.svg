@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 245" width="900" height="245" role="img" aria-labelledby="title desc" font-family="Segoe UI, Microsoft YaHei, PingFang SC, Noto Sans CJK SC, sans-serif">
+  <title id="title">Wi-Fi UDP ports</title>
+  <desc id="desc">Wi-Fi / UDP · Band and PC on the same LAN · Discovery · Time sync · EMG data · IMU data · EMG retry · Separate sessions and track each stream's sequence numbers</desc>
+  <rect x="1" y="1" width="898" height="243" rx="15" fill="#f5f8fc" stroke="#cbd9e7"/>
+  <text x="27" y="37" text-anchor="start" font-size="17" font-weight="700" fill="#162940">Wi-Fi / UDP</text>
+  <text x="870" y="37" text-anchor="end" font-size="15" font-weight="500" fill="#415874">Band and PC on the same LAN</text>
+  <rect x="28" y="60" width="156" height="94" rx="9" fill="#e5efff" stroke="none"/>
+  <text x="106" y="101" text-anchor="middle" font-size="28" font-weight="600" fill="#1e57c6" font-family="Consolas, Menlo, monospace">3399</text>
+  <text x="106" y="135" text-anchor="middle" font-size="16" font-weight="600" fill="#1e57c6">Discovery</text>
+  <path d="M106 154L106 175" stroke="#1e57c6" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+  <rect x="200" y="60" width="156" height="94" rx="9" fill="#e5efff" stroke="none"/>
+  <text x="278" y="101" text-anchor="middle" font-size="28" font-weight="600" fill="#1e57c6" font-family="Consolas, Menlo, monospace">3340</text>
+  <text x="278" y="135" text-anchor="middle" font-size="16" font-weight="600" fill="#1e57c6">Time sync</text>
+  <path d="M278 154L278 175" stroke="#1e57c6" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+  <rect x="372" y="60" width="156" height="94" rx="9" fill="#dcf5ef" stroke="none"/>
+  <text x="450" y="101" text-anchor="middle" font-size="28" font-weight="600" fill="#00796b" font-family="Consolas, Menlo, monospace">3333</text>
+  <text x="450" y="135" text-anchor="middle" font-size="16" font-weight="600" fill="#00796b">EMG data</text>
+  <path d="M450 154L450 175" stroke="#00796b" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+  <rect x="544" y="60" width="156" height="94" rx="9" fill="#efeafe" stroke="none"/>
+  <text x="622" y="101" text-anchor="middle" font-size="28" font-weight="600" fill="#6844bc" font-family="Consolas, Menlo, monospace">3334</text>
+  <text x="622" y="135" text-anchor="middle" font-size="16" font-weight="600" fill="#6844bc">IMU data</text>
+  <path d="M622 154L622 175" stroke="#6844bc" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+  <rect x="716" y="60" width="156" height="94" rx="9" fill="#dcf5ef" stroke="none"/>
+  <text x="794" y="101" text-anchor="middle" font-size="28" font-weight="600" fill="#00796b" font-family="Consolas, Menlo, monospace">3335</text>
+  <text x="794" y="135" text-anchor="middle" font-size="16" font-weight="600" fill="#00796b">EMG retry</text>
+  <path d="M794 154L794 175" stroke="#00796b" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+  <path d="M106 175L794 175" stroke="#415874" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+  <path d="M450 175L450 190" stroke="#415874" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+  <path d="M445 184l5 6 5 -6" stroke="#415874" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+  <text x="450" y="221" text-anchor="middle" font-size="16" font-weight="700" fill="#162940">Separate sessions and track each stream's sequence numbers</text>
+</svg>

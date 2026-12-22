@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 235" width="900" height="235" role="img" aria-labelledby="title desc" font-family="Segoe UI, Microsoft YaHei, PingFang SC, Noto Sans CJK SC, sans-serif">
+  <title id="title">Select a flash target</title>
+  <desc id="desc">Disconnect · Keep USB in · Select package · Check .sofw · Band · Port and version · Flash Band · Port and version · Flash Dongle</desc>
+  <rect x="1" y="1" width="898" height="233" rx="15" fill="#f5f8fc" stroke="#cbd9e7"/>
+  <rect x="23" y="78" width="160" height="79" rx="9" fill="#e5efff" stroke="none"/>
+  <text x="103" y="109" text-anchor="middle" font-size="18" font-weight="700" fill="#1e57c6">Disconnect</text>
+  <text x="103" y="137" text-anchor="middle" font-size="15" font-weight="500" fill="#415874">Keep USB in</text>
+  <path d="M195 117L227 117" stroke="#415874" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+  <path d="M220 112L227 117L220 122" stroke="#415874" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+  <rect x="240" y="78" width="177" height="79" rx="9" fill="#e5efff" stroke="none"/>
+  <text x="328.5" y="109" text-anchor="middle" font-size="18" font-weight="700" fill="#1e57c6">Select package</text>
+  <text x="328.5" y="137" text-anchor="middle" font-size="15" font-weight="500" fill="#415874">Check .sofw</text>
+  <path d="M429 117H450V64H474M450 117V170H474" stroke="#415874" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+  <path d="M462 64L481 64" stroke="#415874" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+  <path d="M474 59L481 64L474 69" stroke="#415874" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+  <rect x="492" y="25" width="164" height="79" rx="9" fill="#dcf5ef" stroke="none"/>
+  <text x="574" y="56" text-anchor="middle" font-size="18" font-weight="700" fill="#00796b">Band</text>
+  <text x="574" y="84" text-anchor="middle" font-size="15" font-weight="500" fill="#415874">Port and version</text>
+  <path d="M666 64L697 64" stroke="#415874" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+  <path d="M690 59L697 64L690 69" stroke="#415874" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+  <rect x="708" y="46" width="167" height="36" rx="7" fill="#dcf5ef" stroke="none"/>
+  <text x="791.5" y="71" text-anchor="middle" font-size="16" font-weight="700" fill="#00796b">Flash Band</text>
+  <path d="M462 170L481 170" stroke="#415874" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+  <path d="M474 165L481 170L474 175" stroke="#415874" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+  <rect x="492" y="131" width="164" height="79" rx="9" fill="#efeafe" stroke="none"/>
+  <text x="574" y="162" text-anchor="middle" font-size="20" font-weight="700" fill="#6844bc">Dongle</text>
+  <text x="574" y="190" text-anchor="middle" font-size="15" font-weight="500" fill="#415874">Port and version</text>
+  <path d="M666 170L697 170" stroke="#415874" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+  <path d="M690 165L697 170L690 175" stroke="#415874" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+  <rect x="708" y="152" width="167" height="36" rx="7" fill="#efeafe" stroke="none"/>
+  <text x="791.5" y="177" text-anchor="middle" font-size="16" font-weight="700" fill="#6844bc">Flash Dongle</text>
+</svg>

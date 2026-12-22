@@ -1,0 +1,88 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1120 333" font-family="Arial, Microsoft YaHei, sans-serif" role="img">
+<title>V1.68  /  电极与数据通道对照（待实机核对）</title>
+<rect x="0" y="0" width="1120" height="333" rx="20" fill="#f3f7fa"/>
+<text x="32" y="48" text-anchor="start" font-size="28" fill="#102f49" font-weight="600">V1.68  /  电极与数据通道对照（待实机核对）</text>
+<text x="34" y="96" text-anchor="start" font-size="22" fill="#096861" font-weight="600">表带  ·  S1–S13</text>
+<text x="880" y="96" text-anchor="start" font-size="22" fill="#2954a3" font-weight="600">底板  ·  S14–S16</text>
+<rect x="32" y="116" width="59" height="145" rx="10" fill="#086f68"/>
+<text x="61.5" y="146" text-anchor="middle" font-size="20" fill="white" font-weight="600">S1</text>
+<circle cx="61.5" cy="172" r="10" fill="#ffffff" opacity="0.82"/>
+<circle cx="61.5" cy="199" r="10" fill="#ffffff" opacity="0.82"/>
+<text x="61.5" y="242" text-anchor="middle" font-size="17" fill="white" font-weight="600">CH10</text>
+<rect x="97" y="116" width="59" height="145" rx="10" fill="#086f68"/>
+<text x="126.5" y="146" text-anchor="middle" font-size="20" fill="white" font-weight="600">S2</text>
+<circle cx="126.5" cy="172" r="10" fill="#ffffff" opacity="0.82"/>
+<circle cx="126.5" cy="199" r="10" fill="#ffffff" opacity="0.82"/>
+<text x="126.5" y="242" text-anchor="middle" font-size="17" fill="white" font-weight="600">CH4</text>
+<rect x="162" y="116" width="59" height="145" rx="10" fill="#086f68"/>
+<text x="191.5" y="146" text-anchor="middle" font-size="20" fill="white" font-weight="600">S3</text>
+<circle cx="191.5" cy="172" r="10" fill="#ffffff" opacity="0.82"/>
+<circle cx="191.5" cy="199" r="10" fill="#ffffff" opacity="0.82"/>
+<text x="191.5" y="242" text-anchor="middle" font-size="17" fill="white" font-weight="600">CH11</text>
+<rect x="227" y="116" width="59" height="145" rx="10" fill="#086f68"/>
+<text x="256.5" y="146" text-anchor="middle" font-size="20" fill="white" font-weight="600">S4</text>
+<circle cx="256.5" cy="172" r="10" fill="#ffffff" opacity="0.82"/>
+<circle cx="256.5" cy="199" r="10" fill="#ffffff" opacity="0.82"/>
+<text x="256.5" y="242" text-anchor="middle" font-size="17" fill="white" font-weight="600">CH5</text>
+<rect x="292" y="116" width="59" height="145" rx="10" fill="#086f68"/>
+<text x="321.5" y="146" text-anchor="middle" font-size="20" fill="white" font-weight="600">S5</text>
+<circle cx="321.5" cy="172" r="10" fill="#ffffff" opacity="0.82"/>
+<circle cx="321.5" cy="199" r="10" fill="#ffffff" opacity="0.82"/>
+<text x="321.5" y="242" text-anchor="middle" font-size="17" fill="white" font-weight="600">CH12</text>
+<rect x="357" y="116" width="59" height="145" rx="10" fill="#086f68"/>
+<text x="386.5" y="146" text-anchor="middle" font-size="20" fill="white" font-weight="600">S6</text>
+<circle cx="386.5" cy="172" r="10" fill="#ffffff" opacity="0.82"/>
+<circle cx="386.5" cy="199" r="10" fill="#ffffff" opacity="0.82"/>
+<text x="386.5" y="242" text-anchor="middle" font-size="17" fill="white" font-weight="600">CH6</text>
+<rect x="422" y="116" width="59" height="145" rx="10" fill="#086f68"/>
+<text x="451.5" y="146" text-anchor="middle" font-size="20" fill="white" font-weight="600">S7</text>
+<circle cx="451.5" cy="172" r="10" fill="#ffffff" opacity="0.82"/>
+<circle cx="451.5" cy="199" r="10" fill="#ffffff" opacity="0.82"/>
+<text x="451.5" y="242" text-anchor="middle" font-size="17" fill="white" font-weight="600">CH13</text>
+<rect x="487" y="116" width="59" height="145" rx="10" fill="#086f68"/>
+<text x="516.5" y="146" text-anchor="middle" font-size="20" fill="white" font-weight="600">S8</text>
+<circle cx="516.5" cy="172" r="10" fill="#ffffff" opacity="0.82"/>
+<circle cx="516.5" cy="199" r="10" fill="#ffffff" opacity="0.82"/>
+<text x="516.5" y="242" text-anchor="middle" font-size="17" fill="white" font-weight="600">CH7</text>
+<rect x="552" y="116" width="59" height="145" rx="10" fill="#086f68"/>
+<text x="581.5" y="146" text-anchor="middle" font-size="20" fill="white" font-weight="600">S9</text>
+<circle cx="581.5" cy="172" r="10" fill="#ffffff" opacity="0.82"/>
+<circle cx="581.5" cy="199" r="10" fill="#ffffff" opacity="0.82"/>
+<text x="581.5" y="242" text-anchor="middle" font-size="17" fill="white" font-weight="600">CH14</text>
+<rect x="617" y="116" width="59" height="145" rx="10" fill="#086f68"/>
+<text x="646.5" y="146" text-anchor="middle" font-size="20" fill="white" font-weight="600">S10</text>
+<circle cx="646.5" cy="172" r="10" fill="#ffffff" opacity="0.82"/>
+<circle cx="646.5" cy="199" r="10" fill="#ffffff" opacity="0.82"/>
+<text x="646.5" y="242" text-anchor="middle" font-size="17" fill="white" font-weight="600">CH8</text>
+<rect x="682" y="116" width="59" height="145" rx="10" fill="#086f68"/>
+<text x="711.5" y="146" text-anchor="middle" font-size="20" fill="white" font-weight="600">S11</text>
+<circle cx="711.5" cy="172" r="10" fill="#ffffff" opacity="0.82"/>
+<circle cx="711.5" cy="199" r="10" fill="#ffffff" opacity="0.82"/>
+<text x="711.5" y="242" text-anchor="middle" font-size="17" fill="white" font-weight="600">CH15</text>
+<rect x="747" y="116" width="59" height="145" rx="10" fill="#086f68"/>
+<text x="776.5" y="146" text-anchor="middle" font-size="20" fill="white" font-weight="600">S12</text>
+<circle cx="776.5" cy="172" r="10" fill="#ffffff" opacity="0.82"/>
+<circle cx="776.5" cy="199" r="10" fill="#ffffff" opacity="0.82"/>
+<text x="776.5" y="242" text-anchor="middle" font-size="17" fill="white" font-weight="600">CH9</text>
+<rect x="812" y="116" width="59" height="145" rx="10" fill="#086f68"/>
+<text x="841.5" y="146" text-anchor="middle" font-size="20" fill="white" font-weight="600">S13</text>
+<circle cx="841.5" cy="172" r="10" fill="#ffffff" opacity="0.82"/>
+<circle cx="841.5" cy="199" r="10" fill="#ffffff" opacity="0.82"/>
+<text x="841.5" y="242" text-anchor="middle" font-size="17" fill="white" font-weight="600">CH16</text>
+<rect x="895" y="116" width="59" height="145" rx="10" fill="#2954a3"/>
+<text x="924.5" y="146" text-anchor="middle" font-size="20" fill="white" font-weight="600">S14</text>
+<circle cx="924.5" cy="172" r="10" fill="#ffffff" opacity="0.82"/>
+<circle cx="924.5" cy="199" r="10" fill="#ffffff" opacity="0.82"/>
+<text x="924.5" y="242" text-anchor="middle" font-size="17" fill="white" font-weight="600">CH3</text>
+<rect x="960" y="116" width="59" height="145" rx="10" fill="#2954a3"/>
+<text x="989.5" y="146" text-anchor="middle" font-size="20" fill="white" font-weight="600">S15</text>
+<circle cx="989.5" cy="172" r="10" fill="#ffffff" opacity="0.82"/>
+<circle cx="989.5" cy="199" r="10" fill="#ffffff" opacity="0.82"/>
+<text x="989.5" y="242" text-anchor="middle" font-size="17" fill="white" font-weight="600">CH2</text>
+<rect x="1025" y="116" width="59" height="145" rx="10" fill="#2954a3"/>
+<text x="1054.5" y="146" text-anchor="middle" font-size="20" fill="white" font-weight="600">S16</text>
+<circle cx="1054.5" cy="172" r="10" fill="#ffffff" opacity="0.82"/>
+<circle cx="1054.5" cy="199" r="10" fill="#ffffff" opacity="0.82"/>
+<text x="1054.5" y="242" text-anchor="middle" font-size="17" fill="white" font-weight="600">CH1</text>
+<text x="32" y="302" text-anchor="start" font-size="20" fill="#465d72" font-weight="400">按 S 编号分组，左右手同序。圆点表示差分对，不表示实际装配方向或极性。</text>
+</svg>

@@ -1,0 +1,55 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 220" width="900" height="220" role="img" aria-labelledby="title desc" font-family="Segoe UI, Microsoft YaHei, PingFang SC, Noto Sans CJK SC, sans-serif">
+  <title id="title">USB setup</title>
+  <desc id="desc">Band · USB-C data cable · No receiver needed · Computer · Hold ~1 s · Release to start · Fast yellow · Ready for USB</desc>
+  <rect x="1" y="1" width="898" height="218" rx="15" fill="#f5f8fc" stroke="#cbd9e7"/>
+  <rect x="60" y="41" width="84" height="111" rx="22" fill="#162940" stroke="none"/>
+  <path d="M78 48L78 142" stroke="#364968" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+  <path d="M93 48L93 142" stroke="#364968" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+  <path d="M108 48L108 142" stroke="#364968" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+  <path d="M123 48L123 142" stroke="#364968" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+  <path d="M138 48L138 142" stroke="#364968" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+  <rect x="42" y="62" width="120" height="72" rx="13" fill="#b96027" stroke="#162940"/>
+  <rect x="42" y="56" width="120" height="64" rx="12" fill="#ffffff" stroke="#162940"/>
+  <rect x="71" y="62" width="52" height="52" rx="3" fill="#162940" stroke="none"/>
+  <rect x="77" y="68" width="8" height="8" rx="0" fill="#ffffff" stroke="none"/>
+  <rect x="85" y="68" width="8" height="8" rx="0" fill="#ffffff" stroke="none"/>
+  <rect x="109" y="68" width="8" height="8" rx="0" fill="#ffffff" stroke="none"/>
+  <rect x="85" y="76" width="8" height="8" rx="0" fill="#ffffff" stroke="none"/>
+  <rect x="101" y="76" width="8" height="8" rx="0" fill="#ffffff" stroke="none"/>
+  <rect x="109" y="76" width="8" height="8" rx="0" fill="#ffffff" stroke="none"/>
+  <rect x="93" y="84" width="8" height="8" rx="0" fill="#ffffff" stroke="none"/>
+  <rect x="77" y="92" width="8" height="8" rx="0" fill="#ffffff" stroke="none"/>
+  <rect x="85" y="92" width="8" height="8" rx="0" fill="#ffffff" stroke="none"/>
+  <rect x="101" y="92" width="8" height="8" rx="0" fill="#ffffff" stroke="none"/>
+  <rect x="109" y="92" width="8" height="8" rx="0" fill="#ffffff" stroke="none"/>
+  <rect x="77" y="100" width="8" height="8" rx="0" fill="#ffffff" stroke="none"/>
+  <rect x="109" y="100" width="8" height="8" rx="0" fill="#ffffff" stroke="none"/>
+  <circle cx="142" cy="72" r="4" fill="#00a49a" stroke="none" stroke-width="1"/>
+  <path d="M163 92H222C278 92 255 127 312 127H373C420 127 397 92 449 92H483" stroke="#162940" stroke-width="5" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+  <rect x="158" y="82" width="28" height="20" rx="4" fill="#415874" stroke="none"/>
+  <rect x="462" y="82" width="28" height="20" rx="4" fill="#415874" stroke="none"/>
+  <rect x="489" y="47" width="134" height="86" rx="8" fill="#162940" stroke="none"/>
+  <rect x="496" y="54" width="120" height="72" rx="3" fill="#daeaff" stroke="none"/>
+  <path d="M472 135H640L630 144H482Z" stroke="#162940" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" fill="#415874"/>
+  <path d="M509 91h14l7 -10 8 22 9 -36 10 47 7 -23h18l6 -10 6 10h10" stroke="#1e57c6" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+  <text x="101" y="188" text-anchor="middle" font-size="19" font-weight="700" fill="#162940">Band</text>
+  <text x="329" y="65" text-anchor="middle" font-size="19" font-weight="700" fill="#1e57c6">USB-C data cable</text>
+  <text x="329" y="188" text-anchor="middle" font-size="15" font-weight="500" fill="#415874">No receiver needed</text>
+  <text x="556" y="188" text-anchor="middle" font-size="19" font-weight="700" fill="#162940">Computer</text>
+  <path d="M663 28L663 192" stroke="#cbd9e7" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+  <circle cx="706" cy="67" r="24" fill="#162940" stroke="none" stroke-width="1"/>
+  <path d="M699 57a13 13 0 1 0 14 0M706 51V66" stroke="#ffffff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+  <text x="746" y="64" text-anchor="start" font-size="17" font-weight="700" fill="#162940">Hold ~1 s</text>
+  <text x="746" y="88" text-anchor="start" font-size="15" font-weight="500" fill="#415874">Release to start</text>
+  <circle cx="706" cy="149" r="14" fill="#ffd254" stroke="#9c6400" stroke-width="2"/>
+  <path d="M725 149L731 149" stroke="#b47b09" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+  <path d="M719.4350288425444 162.4350288425444L723.6776695296637 166.6776695296637" stroke="#b47b09" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+  <path d="M706 168L706 174" stroke="#b47b09" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+  <path d="M692.5649711574556 162.4350288425444L688.3223304703363 166.6776695296637" stroke="#b47b09" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+  <path d="M687 149L681 149" stroke="#b47b09" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+  <path d="M692.5649711574556 135.5649711574556L688.3223304703363 131.3223304703363" stroke="#b47b09" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+  <path d="M706 130L706 124" stroke="#b47b09" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+  <path d="M719.4350288425444 135.5649711574556L723.6776695296637 131.3223304703363" stroke="#b47b09" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+  <text x="746" y="146" text-anchor="start" font-size="17" font-weight="700" fill="#995000">Fast yellow</text>
+  <text x="746" y="170" text-anchor="start" font-size="15" font-weight="500" fill="#415874">Ready for USB</text>
+</svg>
